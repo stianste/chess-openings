@@ -6,6 +6,17 @@ no server: open `index.html` in a browser.
 **Live:** https://stianste.github.io/chess-openings/ – served by GitHub Pages from the
 root of `main`. Every push to `main` redeploys within a minute or two.
 
+## Offline / home screen
+
+The page installs as an app ("Add to Home Screen") and works offline – everything except
+the Lichess explorer. `sw.js` caches the app files on first visit, then always serves
+from cache while refreshing it in the background. So after a deploy, the change shows
+up the **second** time the app is opened.
+
+When adding a new file the app loads, add it to `APP_FILES` in `sw.js` so it is
+available offline from the very first visit. The icons in `assets/icons/` are rendered
+from `icon.svg`.
+
 ## Features
 
 - **Explore** – free board (drag or click to move, both colours). Shows the current
