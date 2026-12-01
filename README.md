@@ -20,7 +20,9 @@ from `icon.svg`.
 ## Features
 
 - **Explore** – free board (drag or click to move, both colours). Shows the current
-  opening + variation (ECO code), whether you are still in book, and where you left it.
+  opening + variation (ECO code) from the bundled named-openings list, and where the moves
+  left that list. "Past the named openings" only means the position has no name there – it
+  does not mean the moves are not theory.
   Lists all book continuations from the current position (hover to preview, click to play).
   Transpositions are detected because lookups are by position, not move order.
 - **Lichess explorer (optional, online)** – win/draw/loss stats from Lichess or Masters
@@ -50,6 +52,15 @@ different repertoire moves in the same position):
 ```sh
 pip install chess
 python3 tools/validate_courses.py
+```
+
+Without a global install: `uv run --no-project --with chess python3 tools/validate_courses.py`.
+
+Also check that every line ends in a position reached in at least 10 Lichess master
+games (needs internet; run it whenever course moves change):
+
+```sh
+node tools/check_master_games.js
 ```
 
 To refresh the opening database: `python3 tools/build_openings.py`.

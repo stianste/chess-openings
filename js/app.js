@@ -132,7 +132,7 @@
         status.textContent = 'In book';
         status.className = 'status book';
       } else {
-        status.textContent = `Out of book since ${moveLabel(d.leftAt, sans[d.leftAt])}`;
+        status.textContent = `Past the named openings since ${moveLabel(d.leftAt, sans[d.leftAt])}`;
         status.className = 'status out';
       }
     }

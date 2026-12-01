@@ -1,6 +1,6 @@
 # PR 0 – Verify lines against master games
 
-**Status:** ☐ · **Depends on:** – · **Spine:** [learn-ideas-plan.md](learn-ideas-plan.md)
+**Status:** ☑ · **Depends on:** – · **Spine:** [learn-ideas-plan.md](learn-ideas-plan.md)
 
 Background:
 - All course moves were written by Claude, not taken from a database.
@@ -31,8 +31,8 @@ Background:
 
 **Files:** Create `tools/check_master_games.js`.
 
-- [ ] **Step 1: Branch.** You should already be on `learn/pr-00-verify-lines` (it holds the spec + plan commit). If not, run `git switch learn/pr-00-verify-lines`.
-- [ ] **Step 2: Implement `tools/check_master_games.js`** (Node ≥ 18, no dependencies):
+- [x] **Step 1: Branch.** You should already be on `learn/pr-00-verify-lines` (it holds the spec + plan commit). If not, run `git switch learn/pr-00-verify-lines`.
+- [x] **Step 2: Implement `tools/check_master_games.js`** (Node ≥ 18, no dependencies):
   - **Loading.** Load `data/courses.js` with `vm.runInNewContext(source, { window: {} })`. Load chess with `require('../vendor/chess.js').Chess`, and convert each line's SAN to UCI.
   - **Requests.**
     - Use `https://explorer.lichess.ovh/masters?moves=0&topGames=0&play=<uci,uci,…>`.
@@ -46,30 +46,30 @@ Background:
     - Below the threshold, binary-search for the last ply that still has ≥ 10 games, and report the first rare move in `3...e6`-style notation.
   - **Output.** Follow the user's script style: emoji and colour. Print `✅ <count> master games  <course> · <line>`, or `⚠️` plus the first rare move. Print a summary line at the end.
   - **Exit code.** 1 if any line is below the threshold, otherwise 0.
-- [ ] **Step 3: Run** `node tools/check_master_games.js`. Expected: exactly one ⚠️, for the Fantasy line, naming `7.fxe4` as the first rare move. Exit code 1.
-- [ ] **Step 4: Commit** `tools: check course lines against Lichess master games`.
+- [x] **Step 3: Run** `node tools/check_master_games.js`. Expected: exactly one ⚠️, for the Fantasy line, naming `7.fxe4` as the first rare move. Exit code 1.
+- [x] **Step 4: Commit** `tools: check course lines against Lichess master games`.
 
 ### Task 2: Fix the Fantasy line
 
 **Files:** Modify `data/courses.js` (only the Fantasy line's `pgn`; don't reorder `lines`).
 
-- [ ] **Step 1: Change the moves.**
+- [x] **Step 1: Change the moves.**
   - Replace `7.fxe4 e5 {…}` with `7.Qe2 c5`.
   - You may extend by up to two more move pairs along the masters' most common moves, as long as the final position keeps ≥ 10 master games. Check with the tool.
   - Give the new moves short comments, and mention once (on 6...dxe4) that if White recaptures with `fxe4`, …e5! strikes at the centre while White's king is still in the middle.
-- [ ] **Step 2: Run the checks.**
+- [x] **Step 2: Run the checks.**
   - `python3 tools/validate_courses.py`: no `!!` lines.
   - `node tools/check_master_games.js`: all ✅, exit 0.
-- [ ] **Step 3: Commit** `content: follow master practice in the Caro-Kann Fantasy line`.
+- [x] **Step 3: Commit** `content: follow master practice in the Caro-Kann Fantasy line`.
 
 ### Task 3: Relabel the opening-card status
 
 **Files:** Modify `js/app.js` (`renderOpeningCard`) and `README.md`.
 
-- [ ] **Step 1: Change the text.** Replace `Out of book since ${…}` with `Past the named openings since ${…}`. Leave the "In book" and "Unknown opening" states as they are.
-- [ ] **Step 2: README.**
+- [x] **Step 1: Change the text.** Replace `Out of book since ${…}` with `Past the named openings since ${…}`. Leave the "In book" and "Unknown opening" states as they are.
+- [x] **Step 2: README.**
   - Explain that the opening card follows the named-openings list.
   - Note that "past the named openings" does not mean "not theory".
   - Document `node tools/check_master_games.js` (needs internet) as the check to run whenever course moves change.
-- [ ] **Step 3: Browser check.** Study the London main line; at 2…Nf6 the card shows the new label. In Explore, playing 1.a3 still shows "Unknown opening"/"In book" as before.
-- [ ] **Step 4: Commit** `fix: clarify that leaving the named openings is not leaving theory`. Tick PR 0 in the spine index. Ask the user before pushing and opening the PR.
+- [x] **Step 3: Browser check.** Study the London main line; at 2…Nf6 the card shows the new label. In Explore, playing 1.a3 still shows "Unknown opening"/"In book" as before.
+- [x] **Step 4: Commit** `fix: clarify that leaving the named openings is not leaving theory`. Tick PR 0 in the spine index. Ask the user before pushing and opening the PR.
