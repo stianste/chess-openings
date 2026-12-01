@@ -1,6 +1,6 @@
 # PR 0 – Verify lines against master games
 
-**Status:** ☑ · **Depends on:** – · **Spine:** [learn-ideas-plan.md](learn-ideas-plan.md)
+**Status:** ☑ · **Depends on:** – · **Spine:** [learn-ideas-plan.md](../in-progress/learn-ideas-plan.md)
 
 Background:
 - All course moves were written by Claude, not taken from a database.
@@ -71,5 +71,5 @@ Background:
   - Explain that the opening card follows the named-openings list.
   - Note that "past the named openings" does not mean "not theory".
   - Document `node tools/check_master_games.js` (needs internet) as the check to run whenever course moves change.
-- [x] **Step 3: Browser check.** Study the London main line; at 2…Nf6 the card shows the new label. In Explore, playing 1.a3 still shows "Unknown opening"/"In book" as before.
-- [x] **Step 4: Commit** `fix: clarify that leaving the named openings is not leaving theory`. Tick PR 0 in the spine index. Ask the user before pushing and opening the PR.
+- [x] **Step 3: Browser check.** Study the London main line; at 2…Nf6 the card shows the new label. In Explore, playing 1.a3 still shows "Unknown opening"/"In book" as before. *(Done as a Node replay of app.js's own detect/label logic; the phone visual check is left to the user.)*
+- [x] **Step 4: Commit** `fix: clarify that leaving the named openings is not leaving theory`. Tick PR 0 in the spine index. Ask the user before pushing and opening the PR. *(Push/PR awaits the user's go-ahead.)*

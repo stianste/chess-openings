@@ -54,7 +54,7 @@ function fetchExplorer(uciMoves) {
   const url = `${EXPLORER_URL}?moves=0&topGames=0&play=${uciMoves.join(',')}`;
   const output = execFileSync(
     'curl',
-    ['-s', '-w', '\n%{http_code}', '-H', 'Accept: application/json', url],
+    ['-sS', '--max-time', '30', '-w', '\n%{http_code}', '-H', 'Accept: application/json', url],
     { encoding: 'utf8' }
   );
   const splitAt = output.lastIndexOf('\n');
@@ -89,7 +89,8 @@ function requestGameCount(uciMoves) {
 
 const gamesAtPly = (moves, ply) => masterGamesAfter(moves.slice(0, ply).map((move) => move.uci));
 
-// Largest ply with enough games; counts only fall as the line gets longer.
+// Finds a ply where the count drops from >= MIN_MASTER_GAMES to below it. When counts
+// fall monotonically (the usual case) that is the first rare move; a transposition can break this.
 function lastCommonPly(moves) {
   let low = 0;
   let high = moves.length;
@@ -101,10 +102,18 @@ function lastCommonPly(moves) {
   return low;
 }
 
+function movesOf(label, pgn) {
+  try {
+    return toMoves(parseSans(pgn));
+  } catch (error) {
+    throw new Error(`${label}: ${error.message}`);
+  }
+}
+
 function checkLine(course, line) {
-  const moves = toMoves(parseSans(line.pgn));
-  const games = gamesAtPly(moves, moves.length);
   const label = `${course.name} · ${line.name}`;
+  const moves = movesOf(label, line.pgn);
+  const games = gamesAtPly(moves, moves.length);
 
   if (games >= MIN_MASTER_GAMES) {
     console.log(`✅ ${GREEN}${games} master games${RESET}  ${label}`);

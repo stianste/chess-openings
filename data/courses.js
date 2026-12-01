@@ -1,6 +1,7 @@
 // Opening courses. Each line is a PGN-like string: move numbers are optional,
 // {comments} attach to the move before them. Validate with:
 //   python3 tools/validate_courses.py
+// When moves change, also run `node tools/check_master_games.js` (needs internet).
 window.COURSES = [
   {
     "id": "caro-kann",

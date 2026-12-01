@@ -48,6 +48,7 @@
   - Validate items strictly (`^[GRYB][a-h][1-8][a-h][1-8]$` / `^[GRYB][a-h][1-8]$`).
   - Collapse the leftover whitespace.
   - Switch `app.js` to `Notation.parseLine`.
+    - Also switch `tools/check_master_games.js` to `require('../js/notation.js').parseLine` and delete its local `parseSans` copy, so the tool uses the app's own parser.
 - [ ] **Step 5: Run** both test commands. Expected: pass. **Commit** `feat: parse PGN arrow and circle annotations`.
 
 ### Task 2: Draw annotations, toggle, timing, masking
@@ -125,6 +126,7 @@
     - …e6 and …Bb4 pin the c3-knight, then …dxe4;
     - …c5 hits White's weakened pawn centre;
     - if White ever recaptures fxe4, …e5! strikes while White's king is still in the centre.
+    - Put the "if White recaptures fxe4, …e5!" note on 7...c5's comment (shown after the learner's decision), not on 6...dxe4. On 6...dxe4 it stays on screen in Practice while the learner must find 7...c5, and a "!"-marked …e5 tempts the wrong move.
 
   Replace the Van der Wiel 9.Nxh5 "know that …" comment with White's idea.
 - [ ] **Step 3: Run both test commands and `node tools/check_master_games.js`.** Expected: pass, all lines ✅.
