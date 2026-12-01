@@ -43,7 +43,7 @@ window.COURSES = [
       },
       {
         "name": "Fantasy / Maróczy Variation (3.f3)",
-        "pgn": "1.e4 c6 2.d4 d5 3.f3 {The Fantasy: supporting e4 with a pawn.} e6 {Solid, preparing ...Bb4 and ...dxe4 when the knight on c3 is pinned.} 4.Nc3 Bb4 5.a3 Bxc3+ 6.bxc3 dxe4 7.fxe4 e5 {Striking at White's centre while the king is still in the middle.}"
+        "pgn": "1.e4 c6 2.d4 d5 3.f3 {The Fantasy: supporting e4 with a pawn.} e6 {Solid, preparing ...Bb4 and ...dxe4 when the knight on c3 is pinned.} 4.Nc3 Bb4 5.a3 Bxc3+ 6.bxc3 dxe4 {If White simply takes back with 7.fxe4, ...e5! strikes at the centre while White's king is still in the middle.} 7.Qe2 {Instead, White attacks e4 again, ready to win the pawn back with Qxe4 or fxe4. Taking with ...exf3 keeps the extra pawn, but gives White a lead in development.} c5 {Black hits White's centre at d4 straight away instead of clinging to the extra pawn.}"
       }
     ]
   },
