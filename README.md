@@ -3,6 +3,9 @@
 A self-contained web page for exploring and learning chess openings. No build step,
 no server: open `index.html` in a browser.
 
+**Live:** https://stianste.github.io/chess-openings/ – served by GitHub Pages from the
+root of `main`. Every push to `main` redeploys within a minute or two.
+
 ## Features
 
 - **Explore** – free board (drag or click to move, both colours). Shows the current
