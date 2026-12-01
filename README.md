@@ -1,0 +1,41 @@
+# Opening Lab
+
+A self-contained web page for exploring and learning chess openings. No build step,
+no server: open `index.html` in a browser.
+
+## Features
+
+- **Explore** – free board (drag or click to move, both colours). Shows the current
+  opening + variation (ECO code), whether you are still in book, and where you left it.
+  Lists all book continuations from the current position (hover to preview, click to play).
+  Transpositions are detected because lookups are by position, not move order.
+- **Lichess explorer (optional, online)** – win/draw/loss stats from Lichess or Masters
+  games. Lichess may require a personal API token (no scopes needed):
+  https://lichess.org/account/oauth/token
+- **Find an opening** – search ~3,900 named lines by name or ECO and load them.
+- **Learn** – courses for the Caro-Kann, King's Indian and London System.
+  *Study* steps through annotated lines; *Practice* makes you play your side while the
+  app plays the opponent; *Drill* picks lines at random, favouring ones you haven't
+  mastered. Progress is stored in `localStorage`.
+
+## Data
+
+| File | Source |
+|------|--------|
+| `data/openings.js` | Generated from [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings) (CC0) by `tools/build_openings.py` |
+| `data/courses.js`  | Hand-written course content |
+| `vendor/chess.js`  | [chess.js](https://github.com/jhlywa/chess.js) v0.10.3 (BSD-2) |
+| `assets/pieces/`   | cburnett pieces (CC BY-SA 3.0), via lichess |
+
+## Adding / editing courses
+
+Edit `data/courses.js`. Each line is a PGN-ish string; `{comments}` attach to the
+preceding move. Then validate (checks legality and that your side never has two
+different repertoire moves in the same position):
+
+```sh
+pip install chess
+python3 tools/validate_courses.py
+```
+
+To refresh the opening database: `python3 tools/build_openings.py`.

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opening Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">♞ Opening Lab</div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-mode="explore" role="tab">Explore</button>
+      <button class="tab" data-mode="learn" role="tab">Learn</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="board-col">
+      <div id="board"></div>
+      <div class="board-controls">
+        <button id="btn-start" title="Start (Home)">◀◀</button>
+        <button id="btn-back" title="Back (←)">◀</button>
+        <button id="btn-fwd" title="Forward (→)">▶</button>
+        <button id="btn-end" title="End (End)">▶▶</button>
+        <button id="btn-flip" title="Flip board (F)">⇅ Flip</button>
+      </div>
+    </section>
+
+    <section class="panel-col">
+      <!-- Opening name, shared by both modes -->
+      <div class="card opening-card" id="opening-card">
+        <div class="opening-top">
+          <span class="eco" id="op-eco">—</span>
+          <span class="status" id="op-status">Starting position</span>
+        </div>
+        <h1 id="op-family">Play a move to begin</h1>
+        <div class="variation" id="op-variation"></div>
+        <div class="repertoire-hint" id="op-repertoire" hidden></div>
+      </div>
+
+      <!-- ===================== EXPLORE ===================== -->
+      <div id="explore-panel">
+        <div class="card">
+          <div class="card-head">
+            <h2>Moves</h2>
+            <button class="small" id="btn-reset">New game</button>
+          </div>
+          <div class="movelist" id="ex-moves"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Book continuations</h2>
+            <span class="muted small-text">hover to preview · click to play</span>
+          </div>
+          <div class="continuations" id="ex-continuations"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Game statistics</h2>
+            <label class="switch"><input type="checkbox" id="lx-enabled"> Lichess explorer</label>
+          </div>
+          <div id="lx-body" hidden>
+            <div class="lx-settings">
+              <select id="lx-source">
+                <option value="lichess">Lichess players (1600–2500)</option>
+                <option value="masters">Masters (OTB)</option>
+              </select>
+              <input id="lx-token" type="password" placeholder="Lichess API token (optional)" autocomplete="off">
+            </div>
+            <div id="lx-result" class="lx-result"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Find an opening</h2></div>
+          <input id="search" type="search" placeholder="e.g. Najdorf, Caro-Kann Advance, B12…">
+          <div class="search-results" id="search-results"></div>
+        </div>
+      </div>
+
+      <!-- ===================== LEARN ===================== -->
+      <div id="learn-panel" hidden>
+        <div id="learn-courses"></div>
+        <div id="learn-course" hidden></div>
+        <div id="learn-session" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Opening names: <a href="https://github.com/lichess-org/chess-openings" target="_blank" rel="noopener">lichess-org/chess-openings</a> (CC0) ·
+    Rules: <a href="https://github.com/jhlywa/chess.js" target="_blank" rel="noopener">chess.js</a> ·
+    Pieces: cburnett (CC BY-SA 3.0)
+  </footer>
+
+  <script src="vendor/chess.js"></script>
+  <script src="data/openings.js"></script>
+  <script src="data/courses.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
