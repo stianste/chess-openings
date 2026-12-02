@@ -1,6 +1,6 @@
 # PR 5 – London content, map required
 
-**Status:** ◐ (built locally, awaiting push) · **Depends on:** PR 4 (stacked: the "every course has a map" check needs the King's Indian map) · **Spine:** [learn-ideas-plan.md](learn-ideas-plan.md)
+**Status:** ☑ · **Depends on:** PR 4 (stacked: the "every course has a map" check needs the King's Indian map) · **Spine:** [learn-ideas-plan.md](learn-ideas-plan.md)
 
 ## Scope
 - The London course in `data/courses.js`:
@@ -52,8 +52,15 @@
 - [x] **Step 2: Remove the flat "Lines" fallback** and any `if (!course.map)` / missing-note branches in `js/app.js`.
 - [x] **Step 3: Browser check:** all three course pages, Study/Practice/Drill on one London line, light and dark mode, and a phone-width viewport. *(No browser used: code reading plus a Node check. The visual checks are left to the user.)*
 - [x] **Step 4: Run both test commands. Commit** `refactor: course map is required`.
-- [ ] **Step 5: Wrap-up.**
+- [x] **Step 5: Wrap-up.** *(The user approved merging the whole stack straight to `main` without PRs.)*
   - Tick PR 5 in the spine index.
   - Once every PR has merged, move the spine and the remaining sub-plans to `docs/plan/completed/`.
   - Check that the README describes the final course format.
   - Ask the user before pushing and opening the PR.
+
+## Kept moves (reviewed, not changed)
+
+Two London moves score worse than the main alternatives in master games. They were kept on purpose, and the comments say so:
+
+- **…c5/…Qb6 line, 7.Qc1** (19 games, White ~45%) instead of 7.Qxf5 (35 games, ~73%). 7.Qxf5 is sharp: after …Qxb2 White gives up the a1-rook. Qc1 is the calmer choice for a learner.
+- **Ne5 attack line, 9.Ne5** (299 games, ~44%) instead of 9.Qe2 or 9.e4 (~58–61%). It is kept because it teaches the attacking plan, and the text presents it as one choice, not the only one.

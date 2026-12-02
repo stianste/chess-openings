@@ -113,14 +113,14 @@ Status: ☐ todo · ◐ in progress · ☑ merged (move the sub-plan to `docs/pl
 
 | # | Title | Depends on | Sub-plan | Status |
 |---|---|---|---|---|
-| 0 | Verify lines against master games (+ spec & plan docs) | – | [pr-00-verify-lines.md](../completed/pr-00-verify-lines.md) | ☑ |
-| 1 | Piece icons in all notation | 0 (docs only) | [pr-01-figurines.md](pr-01-figurines.md) | ◐ |
-| 2 | Board annotations + Caro-Kann comments | 0, 1 | [pr-02-board-annotations.md](pr-02-board-annotations.md) | ◐ |
-| 3 | Course map + line notes + Caro-Kann map | 1, 2 | [pr-03-course-map.md](pr-03-course-map.md) | ◐ |
-| 4 | King's Indian content | 3 | [pr-04-kings-indian-content.md](pr-04-kings-indian-content.md) | ◐ |
-| 5 | London content, map required | 3, 4 | [pr-05-london-content.md](pr-05-london-content.md) | ◐ |
-| 6 | Final review fixes: masking during the reply delay, legal family moves, phone overlay, Review comments | 5 | – | ◐ |
+| 0 | Verify lines against master games (+ spec & plan docs) | – | [pr-00-verify-lines.md](pr-00-verify-lines.md) | ☑ |
+| 1 | Piece icons in all notation | 0 (docs only) | [pr-01-figurines.md](pr-01-figurines.md) | ☑ |
+| 2 | Board annotations + Caro-Kann comments | 0, 1 | [pr-02-board-annotations.md](pr-02-board-annotations.md) | ☑ |
+| 3 | Course map + line notes + Caro-Kann map | 1, 2 | [pr-03-course-map.md](pr-03-course-map.md) | ☑ |
+| 4 | King's Indian content | 3 | [pr-04-kings-indian-content.md](pr-04-kings-indian-content.md) | ☑ |
+| 5 | London content, map required | 3, 4 | [pr-05-london-content.md](pr-05-london-content.md) | ☑ |
+| 6 | Final review fixes: masking during the reply delay, legal family moves, phone overlay, Review comments | 5 | – | ☑ |
 
 PR 5 is stacked on PR 4: its "every course has a map" check needs the King's Indian map.
-PR 6 is stacked on PR 5 and fixes the whole-branch review's findings, so the stack should
-merge together.
+PR 6 is stacked on PR 5 and fixes the whole-branch review's findings. The whole stack merged
+together to `main` on 2026-12-02.

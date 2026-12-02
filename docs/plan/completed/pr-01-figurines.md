@@ -1,6 +1,6 @@
 # PR 1 – Piece icons in all notation
 
-**Status:** ◐ (built locally, awaiting push) · **Depends on:** – · **Spine:** [learn-ideas-plan.md](learn-ideas-plan.md) (read its Shared contract first)
+**Status:** ☑ · **Depends on:** – · **Spine:** [learn-ideas-plan.md](learn-ideas-plan.md) (read its Shared contract first)
 
 ## Scope
 - New `js/notation.js` with prose tokenising and figurine HTML, unit-tested.

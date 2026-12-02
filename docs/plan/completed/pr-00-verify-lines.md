@@ -1,6 +1,6 @@
 # PR 0 – Verify lines against master games
 
-**Status:** ☑ · **Depends on:** – · **Spine:** [learn-ideas-plan.md](../in-progress/learn-ideas-plan.md)
+**Status:** ☑ · **Depends on:** – · **Spine:** [learn-ideas-plan.md](learn-ideas-plan.md)
 
 Background:
 - All course moves were written by Claude, not taken from a database.

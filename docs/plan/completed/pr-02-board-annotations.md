@@ -1,6 +1,6 @@
 # PR 2 – Board annotations + Caro-Kann comments
 
-**Status:** ◐ (built locally, awaiting push) · **Depends on:** PR 0 (the Fantasy line's new moves), PR 1 · **Spine:** [learn-ideas-plan.md](learn-ideas-plan.md)
+**Status:** ☑ · **Depends on:** PR 0 (the Fantasy line's new moves), PR 1 · **Spine:** [learn-ideas-plan.md](learn-ideas-plan.md)
 
 ## Scope
 - `[%cal]`/`[%csl]` parsing in `Notation`, with `parseLine` moved there.

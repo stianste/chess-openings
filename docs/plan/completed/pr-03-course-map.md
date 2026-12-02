@@ -1,6 +1,6 @@
 # PR 3 – Course map + line notes + Caro-Kann map
 
-**Status:** ◐ (built locally, awaiting push) · **Depends on:** PR 1, PR 2 · **Spine:** [learn-ideas-plan.md](learn-ideas-plan.md)
+**Status:** ☑ · **Depends on:** PR 1, PR 2 · **Spine:** [learn-ideas-plan.md](learn-ideas-plan.md)
 
 ## Scope
 - Course data gains `map`, plus `family`/`keyIdea`/`contrast` on each line. The Caro-Kann is filled in, along with rewritten Caro-Kann `ideas` and `summary`.

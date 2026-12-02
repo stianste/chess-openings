@@ -1,6 +1,6 @@
 # PR 4 – King's Indian content
 
-**Status:** ◐ (built locally, awaiting push) · **Depends on:** PR 3 · **Spine:** [learn-ideas-plan.md](learn-ideas-plan.md)
+**Status:** ☑ · **Depends on:** PR 3 · **Spine:** [learn-ideas-plan.md](learn-ideas-plan.md)
 
 ## Scope
 The King's Indian course in `data/courses.js` only:
