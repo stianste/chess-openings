@@ -47,6 +47,20 @@ A bare pawn move such as `d4` is never detected, because it looks like a square.
 in backticks to mark it as a move: `` `d4` `` is White's, `` `...c5` `` is Black's. Anything
 else in backticks that is not a move is shown as plain text without the backticks.
 
+## Board annotations
+
+Comments can draw on the board with the standard Lichess/ChessBase PGN commands, for
+example `{Black hits the centre. [%cal Gc6d5,Rf5e4] [%csl Yd4]}`:
+
+- `[%cal Gc6d5,Rf5e4]` – arrows, each a colour letter plus from- and to-square
+- `[%csl Yd4]` – a highlighted square, a colour letter plus the square
+
+Colour meanings: **G** a plan, **R** a threat, **B** support, **Y** a key square. The
+drawings appear on the board right after the move they are attached to, and the commands
+are stripped from the comment text. They can be turned off with the **Arrows** button or
+the `A` key (the choice is remembered). In *Practice* and *Drill* the learner's next move
+is masked in the text and in the arrows, so the answer is never given away.
+
 Run the tests with:
 
 ```sh
