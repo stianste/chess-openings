@@ -165,3 +165,74 @@ test('family text annotations parse without errors', () => {
     });
   });
 });
+
+const sansOf = (pgn) => Notation.parseLine(pgn).map((move) => move.san);
+
+const startsWith = (sans, prefix) => prefix.every((san, index) => sans[index] === san);
+
+const basicsCourses = (courses) => courses.filter((course) => course.level === 'basics');
+
+function basicsPrefixProblems(course, courses) {
+  const advancedCourse = courses.find((candidate) => candidate.id === course.advancedCourse);
+  const advancedLines = advancedCourse ? advancedCourse.lines.map((line) => sansOf(line.pgn)) : [];
+
+  return course.lines
+    .filter((line) => !advancedLines.some((advancedSans) => startsWith(advancedSans, sansOf(line.pgn))))
+    .map((line) => `${course.id} / ${line.name}: not the start of any line in ${course.advancedCourse}`);
+}
+
+const learnerMovesLast = (course, line) => {
+  const lastIndex = Notation.parseLine(line.pgn).length - 1;
+  const learnerParity = course.side === 'white' ? 0 : 1;
+  return lastIndex % 2 === learnerParity;
+};
+
+test('every course has a level', () => {
+  loadCourses().forEach((course) => {
+    assert.ok(['basics', 'advanced'].includes(course.level), `${course.id}: level ${course.level}`);
+  });
+});
+
+test('there is at least one Basics course', () => {
+  assert.ok(basicsCourses(loadCourses()).length > 0);
+});
+
+test('every Basics course names an Advanced course on the same side', () => {
+  const courses = loadCourses();
+  basicsCourses(courses).forEach((course) => {
+    const advancedCourse = courses.find((candidate) => candidate.id === course.advancedCourse);
+    assert.ok(advancedCourse, `${course.id}: unknown advancedCourse ${course.advancedCourse}`);
+    assert.equal(advancedCourse.level, 'advanced', `${course.id}: ${advancedCourse.id} is not Advanced`);
+    assert.equal(advancedCourse.side, course.side, `${course.id}: plays a different side than ${advancedCourse.id}`);
+  });
+});
+
+test('every Basics line is the start of a line in its Advanced course', () => {
+  const courses = loadCourses();
+  basicsCourses(courses).forEach((course) => {
+    assert.deepEqual(basicsPrefixProblems(course, courses), []);
+  });
+});
+
+test("every Basics line ends on the learner's move, with the plan from here", () => {
+  basicsCourses(loadCourses()).forEach((course) => {
+    course.lines.forEach((line) => {
+      const where = `${course.id} / ${line.name}`;
+      assert.ok(learnerMovesLast(course, line), `${where}: ends on the opponent's move`);
+      assert.ok(isNonEmptyString(Notation.parseLine(line.pgn).at(-1).comment), `${where}: last move has no comment`);
+    });
+  });
+});
+
+test('the prefix check catches a line that leaves the Advanced course', () => {
+  const courses = loadCourses();
+  const offBook = {
+    id: 'test-basics',
+    level: 'basics',
+    advancedCourse: 'caro-kann',
+    side: 'black',
+    lines: [{ name: 'Off book', pgn: '1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nf6' }],
+  };
+
+  assert.deepEqual(basicsPrefixProblems(offBook, courses), ['test-basics / Off book: not the start of any line in caro-kann']);
+});

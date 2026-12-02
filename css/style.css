@@ -251,6 +251,8 @@ input[type=search], input[type=password], input[type=text], select {
 .sr .m { display: block; color: var(--muted); font-size: 12px; }
 
 /* ---------- learn ---------- */
+.course-section { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 8px 0 -4px; }
+.course-section:first-child { margin-top: 0; }
 .course-card { cursor: pointer; transition: border-color .15s; }
 .course-card:hover { border-color: var(--accent); }
 .course-card h3 { margin: 0 0 4px; font-size: 18px; }

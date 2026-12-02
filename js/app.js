@@ -4,6 +4,10 @@
 
   const DB = window.OPENINGS_DB;
   const COURSES = window.COURSES;
+  const COURSE_SECTIONS = [
+    { level: 'basics', heading: 'Basics – start here' },
+    { level: 'advanced', heading: 'Advanced – go deeper once the basics are learned' },
+  ];
   const $ = (id) => document.getElementById(id);
   const esc = Notation.escapeHtml;
 
@@ -574,7 +578,7 @@
     },
 
     renderCourses() {
-      $('learn-courses').innerHTML = COURSES.map((c) => {
+      const courseCardHtml = (c) => {
         const learned = c.lines.filter((_, i) => isLearned(c, i)).length;
         return `<div class="card course-card" data-id="${c.id}">
           <div class="course-meta"><span class="side-badge ${c.side}">You play ${c.side}</span><span>${esc(c.eco)}</span><span>${c.lines.length} lines</span></div>
@@ -582,7 +586,12 @@
           <div class="muted">${Notation.proseHtml(c.summary)}</div>
           <div class="progress" title="${learned}/${c.lines.length} lines learned"><div style="width:${(learned / c.lines.length) * 100}%"></div></div>
         </div>`;
-      }).join('') + `<div class="muted small-text">A line counts as learned after two clean (mistake-free) runs in a row. Progress is saved in this browser.</div>`;
+      };
+      const sectionHtml = ({ level, heading }) =>
+        `<h2 class="course-section">${heading}</h2>` + COURSES.filter((c) => c.level === level).map(courseCardHtml).join('');
+
+      $('learn-courses').innerHTML = COURSE_SECTIONS.map(sectionHtml).join('') +
+        `<div class="muted small-text">A line counts as learned after two clean (mistake-free) runs in a row. Progress is saved in this browser.</div>`;
     },
 
     renderCourse() {

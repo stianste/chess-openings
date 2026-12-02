@@ -9,8 +9,82 @@
 // When moves change, also run `node tools/check_master_games.js` (needs internet).
 window.COURSES = [
   {
+    "id": "caro-kann-basics",
+    "name": "Caro-Kann Basics",
+    "level": "basics",
+    "advancedCourse": "caro-kann",
+    "side": "black",
+    "eco": "B10–B19",
+    "summary": "The first moves of the Caro-Kann and the plan behind them. ...c6 and ...d5 attack White's centre, the c8-bishop gets out before ...e6, and Black ends up with a solid position that is hard to break. Four short lines cover White's most common answers.",
+    "ideas": [
+      "1...c6 prepares 2...d5, which attacks White's pawn on e4. How White deals with that attack decides the line.",
+      "Get the c8-bishop out – to f5 or g4 – before ...e6, which would shut it in.",
+      "Then ...e6, knights out, the f8-bishop out, and castle. Black's pawns stay healthy, so there is nothing for White to attack."
+    ],
+    "map": {
+      "question": "Black attacks White's `e4` with ...d5. What does White do about it?",
+      "families": [
+        {
+          "id": "defend",
+          "name": "Defend it – 3.Nc3",
+          "moves": "1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4",
+          "text": "White guards e4 with a knight (3.Nc3, or 3.Nd2 – same idea), Black takes anyway, and the centre opens up. Black gets the bishop out to ...Bf5 before ...e6 and keeps a sound pawn structure, while White keeps a bit more space. [%cal Gc8f5]"
+        },
+        {
+          "id": "push",
+          "name": "Push past it – 3.e5",
+          "moves": "1.e4 c6 2.d4 d5 3.e5",
+          "text": "The centre locks and White gains space. Black gets the bishop out to ...Bf5, plays ...e6, then hits d4 – the base of White's pawn chain – with ...c5. [%cal Gc8f5,Gc6c5] [%csl Yd4]"
+        },
+        {
+          "id": "trade",
+          "name": "Trade it – 3.exd5 cxd5",
+          "moves": "1.e4 c6 2.d4 d5 3.exd5 cxd5",
+          "text": "The centre pawns swap off and the d-pawns end up face to face: nobody has a weak pawn, and the game stays calm. Black's knight comes to c6 to press on d4, and the c8-bishop gets out before ...e6. [%cal Gb8c6] [%csl Yd4]"
+        },
+        {
+          "id": "no-d4",
+          "name": "Don't play `d4` – 2.Nc3 d5 3.Nf3",
+          "moves": "1.e4 c6 2.Nc3 d5 3.Nf3",
+          "text": "White develops both knights and keeps the d-pawn back, so there is no big centre to hit. Black pins the f3-knight with ...Bg4, trades it off, and puts the pawns on light squares. [%cal Gc8g4]"
+        }
+      ]
+    },
+    "lines": [
+      {
+        "name": "Classical (3.Nc3)",
+        "pgn": "1.e4 c6 {Preparing ...d5, which the pawn on c6 will back up. Moving the c-pawn (not the e-pawn) keeps the road open for the c8-bishop. [%cal Gd7d5,Bc6d5]} 2.d4 {White takes the centre with two pawns.} d5 {The point: ...d5 attacks the pawn on e4. What will White do about it? [%cal Rd5e4,Bc6d5]} 3.Nc3 {White defends e4 with the knight. 3.Nd2 does the same job and usually leads to the same position. [%cal Bc3e4]} dxe4 {Black trades the d-pawn for White's e-pawn, and the centre opens up.} 4.Nxe4 {The knight takes back. White keeps a little more space, thanks to the pawn on d4.} Bf5 {The bishop gets out before the e-pawn moves and shuts it in. It also hits the knight on e4. [%cal Rf5e4]} 5.Ng3 {The knight steps away and attacks the bishop in return. [%cal Rg3f5]} Bg6 {The bishop drops back but keeps its open diagonal.} 6.h4 {White threatens `h5`: the bishop on g6 would be attacked with no safe square left. [%cal Rh4h5]} h6 {Giving the bishop a retreat square on h7. [%cal Gg6h7]} 7.Nf3 {The knight wants to jump to e5, where it would hit the bishop on g6. [%cal Gf3e5]} Nd7 {The knight covers e5, so if White's knight jumps there, Black can take it. That's the basics. The plan from here: when `h5` comes, the bishop drops back to h7, and if White offers a bishop trade with Bd3, take it. Then ...e6, ...Ngf6, the f8-bishop out, and castle. [%cal Bd7e5]}",
+        "family": "defend",
+        "keyIdea": "Get the bishop out to ...Bf5 before ...e6, and give it a home on h7 when White's h-pawn chases it.",
+        "contrast": "Unlike the Advance, the centre opens: Black swaps the d-pawn for White's e-pawn and gets a sound structure with no weak pawns. White uses the h-pawn to chase Black's bishop, and ...h6 gives it a safe square on h7."
+      },
+      {
+        "name": "Advance (3.e5)",
+        "pgn": "1.e4 c6 {Preparing ...d5, which the pawn on c6 will back up. Moving the c-pawn (not the e-pawn) keeps the road open for the c8-bishop. [%cal Gd7d5,Bc6d5]} 2.d4 {White takes the centre with two pawns.} d5 {The point: ...d5 attacks the pawn on e4. What will White do about it? [%cal Rd5e4,Bc6d5]} 3.e5 {The Advance: White pushes past and locks the centre. The pawn on e5 grabs space and keeps Black's knight off f6. [%cal Re5f6]} Bf5 {The bishop gets out before ...e6 shuts it in.} 4.Nf3 {The knight supports the pawns on d4 and e5. [%cal Bf3d4,Bf3e5]} e6 {Now ...e6 is safe, because the bishop is already outside its pawns. The pawn backs up d5. [%cal Be6d5]} 5.Be2 {White simply develops and gets ready to castle.} c5 {The key pawn strike: ...c5 hits the pawn on d4, the base of White's pawn chain that holds up the pawn on e5. That's the basics. The plan from here: bring the knights to c6 and e7 and keep hitting d4. Once d4 falls or is traded, the pawn on e5 has no pawn to protect it. [%cal Rc5d4,Bd4e5]}",
+        "family": "push",
+        "keyIdea": "Bishop out to ...Bf5, then ...e6 and ...c5 to hit d4, the base of White's pawn chain.",
+        "contrast": "Unlike the Classical, the centre stays locked and White keeps extra space. Black doesn't fight White's pawns head-on: ...c5 attacks the base of the chain on d4 instead."
+      },
+      {
+        "name": "Exchange (3.exd5)",
+        "pgn": "1.e4 c6 {Preparing ...d5, which the pawn on c6 will back up. Moving the c-pawn (not the e-pawn) keeps the road open for the c8-bishop. [%cal Gd7d5,Bc6d5]} 2.d4 {White takes the centre with two pawns.} d5 {The point: ...d5 attacks the pawn on e4. What will White do about it? [%cal Rd5e4,Bc6d5]} 3.exd5 {White trades pawns in the centre.} cxd5 {Black takes back towards the centre. The d-pawns now face each other and neither side has a weak pawn: a calm, balanced structure.} 4.Bd3 {The bishop covers f5, so Black's bishop can't come out there without being traded. [%cal Rd3f5]} Nc6 {Developing and putting pressure on d4. [%cal Rc6d4]} 5.c3 {A pawn now supports d4. [%cal Bc3d4]} Nf6 6.Bf4 {White's other bishop takes an active diagonal.} Bg4 {Out comes the c8-bishop before the e-pawn shuts it in, and it attacks the queen on d1. That's the basics. The plan from here: ...e6, the f8-bishop to d6, and castle. If White's queen goes to b3 to hit the pawn on b7, guard it with ...Qd7. [%cal Rg4d1]}",
+        "family": "trade",
+        "keyIdea": "Calm and balanced: get the bishop out to ...Bg4 before ...e6, then develop and castle.",
+        "contrast": "Unlike the Classical, Black keeps a pawn on d5, face to face with White's pawn on d4, and nobody has a weak pawn. The bishop comes out to g4 instead of f5, because White's bishop on d3 guards f5."
+      },
+      {
+        "name": "Two Knights (2.Nc3, 3.Nf3)",
+        "pgn": "1.e4 c6 {Preparing ...d5, which the pawn on c6 will back up. Moving the c-pawn (not the e-pawn) keeps the road open for the c8-bishop. [%cal Gd7d5,Bc6d5]} 2.Nc3 {White develops and guards e4, keeping the d-pawn at home for now. [%cal Bc3e4]} d5 {The point: ...d5 attacks the pawn on e4. What will White do about it? [%cal Rd5e4,Bc6d5]} 3.Nf3 {The Two Knights: White develops fast and skips `d4`, so there is no big pawn centre to attack.} Bg4 {The bishop gets out before the e-pawn moves, and it pins the knight on f3: if the knight moves, Black takes the queen on d1. [%cal Rg4d1]} 4.h3 {White asks the bishop to decide: take the knight or retreat. [%cal Rh3g4]} Bxf3 {Black gives up the bishop for the knight. In return, Black gets an easy, solid set-up.} 5.Qxf3 {White now has both bishops. They like open lines, so Black wants to keep the centre closed.} e6 {With the light-squared bishop gone, Black puts pawns on light squares (c6, d5, e6), so they guard the squares the bishop used to cover. That's the basics. The plan from here: ...Nf6, ...Nbd7, the f8-bishop out, and castle. Keep the pawns on c6, d5 and e6 and the centre stays closed. [%csl Yc6,Yd5,Ye6]}",
+        "family": "no-d4",
+        "keyIdea": "Pin with ...Bg4, trade it for the f3-knight, then put your pawns on light squares.",
+        "contrast": "Unlike every other line, White never plays `d4`, so there is no big pawn centre to attack. Instead Black swaps the light-squared bishop for the f3-knight and builds a solid wall of pawns on c6, d5 and e6."
+      }
+    ]
+  },
+  {
     "id": "caro-kann",
     "name": "Caro-Kann Defense",
+    "level": "advanced",
     "side": "black",
     "eco": "B10–B19",
     "summary": "A rock-solid reply to 1.e4: ...c6 prepares ...d5, which attacks White's centre at once, and Black keeps a healthy pawn structure that often pays off in the endgame. The lines differ in how White deals with the attack on e4.",
@@ -109,6 +183,7 @@ window.COURSES = [
   {
     "id": "kings-indian",
     "name": "King's Indian Defense",
+    "level": "advanced",
     "side": "black",
     "eco": "E60–E99",
     "summary": "A fighting defence to 1.d4. Black lets White build a big pawn centre, castles behind the bishop on g7, and then hits back with ...e5 or ...c5 – often leading to races on opposite wings.",
@@ -215,6 +290,7 @@ window.COURSES = [
   {
     "id": "london",
     "name": "London System",
+    "level": "advanced",
     "side": "white",
     "eco": "D02 / A46 / A48",
     "summary": "A reliable system for White: `d4`, Bf4, `e3`, `c3`, Nf3, Nbd2 and Bd3, then castle. You build the same setup against almost anything Black plays, so you learn plans instead of long move sequences.",

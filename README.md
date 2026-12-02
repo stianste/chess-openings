@@ -29,7 +29,9 @@ from `icon.svg`.
   games. Lichess may require a personal API token (no scopes needed):
   https://lichess.org/account/oauth/token
 - **Find an opening** – search ~3,900 named lines by name or ECO and load them.
-- **Learn** – courses for the Caro-Kann, King's Indian and London System.
+- **Learn** – courses for the Caro-Kann, King's Indian and London System, in two sections.
+  *Basics* courses are short (3–4 lines, about move 5–8 deep) and end each line with the
+  plan from there; *Advanced* courses go deeper and cover more lines.
   *Study* steps through annotated lines; *Practice* makes you play your side while the
   app plays the opponent; *Drill* picks lines at random, favouring ones you haven't
   mastered. Progress is stored in `localStorage`. A course page shows what is true in
@@ -87,6 +89,10 @@ preceding move.
 A course has:
 
 - `id`, `name`, `side` (`white` or `black`), `eco`, `summary`
+- `level` – `basics` or `advanced`: which section of the course list it is shown in.
+  A Basics course also has `advancedCourse`, the `id` of the Advanced course it leads to.
+  Every Basics line must be the start of a line in that course (same moves, same order),
+  and must end on your own move with a comment saying what the plan is from there.
 - `ideas` – what stays true whatever the opponent does, shown as "In every line"
 - `lines` – each with a `name` and a `pgn`. Never reorder them: saved progress is keyed
   by a line's position in this list.
@@ -124,7 +130,8 @@ python3 tools/validate_courses.py
 Without a global install: `uv run --no-project --with chess python3 tools/validate_courses.py`.
 
 Then run the tests. They cover the notation and annotation logic and the course rules
-above: legal moves, families and their positions, and annotations that parse cleanly.
+above: legal moves, families and their positions, annotations that parse cleanly, and
+the Basics rules.
 
 ```sh
 node --test 'tests/*.test.js'
