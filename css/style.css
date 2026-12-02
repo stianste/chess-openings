@@ -167,14 +167,16 @@ input[type=search], input[type=password], input[type=text], select {
 .board-controls button[aria-pressed="false"] { color: var(--muted); }
 
 /* completion overlay */
+/* The card centres with auto margins, so a card taller than a phone-sized board starts at the top and scrolls. */
 .board-overlay {
   position: absolute; inset: 0; z-index: 20;
-  display: flex; align-items: center; justify-content: center;
+  display: flex; overflow-y: auto;
   background: rgba(20, 18, 15, .45);
   animation: ov-in .2s ease-out;
 }
 @keyframes ov-in { from { opacity: 0; } to { opacity: 1; } }
 .ov-card {
+  margin: auto;
   background: var(--card); color: var(--ink);
   border-radius: 14px; padding: 22px 26px; width: min(86%, 380px);
   text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,.35);
