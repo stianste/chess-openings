@@ -29,7 +29,8 @@ from `icon.svg`.
   games. Lichess may require a personal API token (no scopes needed):
   https://lichess.org/account/oauth/token
 - **Find an opening** – search ~3,900 named lines by name or ECO and load them.
-- **Learn** – courses for the Caro-Kann, King's Indian and London System, in three sections.
+- **Learn** – courses for the Caro-Kann, King's Indian and London System, plus traps against
+  cheap tricks, in three sections.
   *Basics* courses are short (3–4 lines, about move 5–8 deep) and end each line with the
   plan from there; *Traps* courses play a cheap trick for the opponent, such as Scholar's
   mate, and you practise the move that punishes it; *Advanced* courses go deeper and cover
@@ -138,8 +139,8 @@ python3 tools/validate_courses.py
 Without a global install: `uv run --no-project --with chess python3 tools/validate_courses.py`.
 
 Then run the tests. They cover the notation and annotation logic and the course rules
-above: legal moves and their spelling, families and their positions, annotations that
-parse cleanly, and the Basics and Traps rules.
+above: legal moves and their spelling, your own piece moves shown in your colour, families
+and their positions, annotations that parse cleanly, and the Basics and Traps rules.
 
 ```sh
 node --test 'tests/*.test.js'

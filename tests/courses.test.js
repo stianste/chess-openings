@@ -223,6 +223,54 @@ function basicsEndingProblems(course) {
   });
 }
 
+const withoutCheckMarks = (san) => san.replace(/[+#]$/, '');
+
+const isPieceMove = (san) => /^[KQRBN]/.test(san);
+
+// A learner's own piece move written without its "..." prefix (or with one, as White) shows the wrong colour
+// piece. Pawn moves are left out: White's `e5` and Black's ...e5 are spelled the same, and comments name both.
+function learnerMoveColourProblems(course) {
+  const learnerParity = course.side === 'white' ? 0 : 1;
+  const learnerColour = course.side[0];
+
+  return course.lines.flatMap((line) => {
+    const moves = Notation.parseLine(line.pgn);
+    const sansWhere = (isLearnerMove) =>
+      new Set(moves.filter((_, index) => (index % 2 === learnerParity) === isLearnerMove).map(({ san }) => withoutCheckMarks(san)));
+    const opponentSans = sansWhere(false);
+    const learnerOnlySans = new Set([...sansWhere(true)].filter((san) => !opponentSans.has(san)));
+    const texts = [
+      ['keyIdea', line.keyIdea],
+      ['contrast', line.contrast],
+      ...moves.map((move) => [`the comment on ${move.san}`, move.comment]),
+    ];
+
+    return texts.flatMap(([field, text]) =>
+      Notation.tokenizeProse(text)
+        .filter((segment) => segment.type === 'move' && isPieceMove(segment.san))
+        .filter((segment) => learnerOnlySans.has(withoutCheckMarks(segment.san)))
+        .filter((segment) => segment.color !== learnerColour)
+        .map((segment) => `${course.id} / ${line.name}: ${segment.san} in ${field} shows in the opponent's colour`),
+    );
+  });
+}
+
+test("the learner's own piece moves show in the learner's colour", () => {
+  loadCourses().forEach((course) => {
+    assert.deepEqual(learnerMoveColourProblems(course), []);
+  });
+});
+
+test('the colour check catches a Black move written without its prefix', () => {
+  const missingPrefix = {
+    id: 'test-traps',
+    side: 'black',
+    lines: [{ name: 'Fool', pgn: '1.f3 e5 2.g4 Qh4#', keyIdea: 'Qh4# ends the game.', contrast: 'The fastest mate.' }],
+  };
+
+  assert.deepEqual(learnerMoveColourProblems(missingPrefix), ["test-traps / Fool: Qh4# in keyIdea shows in the opponent's colour"]);
+});
+
 const trapsCourses = (courses) => courses.filter((course) => course.level === 'traps');
 
 function trapsEndingProblems(course) {

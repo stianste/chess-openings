@@ -234,7 +234,7 @@ window.COURSES = [
           "id": "fools-mate",
           "name": "Fool's mate – 1.f3 and 2.g4",
           "moves": "1.f3 e5 2.g4",
-          "text": "White pushes both pawns next to the king, so nothing can block the diagonal from h4 to e1. Your queen ends the game at once. [%cal Gd8h4,Rh4e1]"
+          "text": "White pushes the f- and g-pawns, so nothing can block the diagonal from h4 to e1. Your queen ends the game at once. [%cal Gd8h4,Rh4e1]"
         }
       ]
     },
@@ -262,10 +262,10 @@ window.COURSES = [
       },
       {
         "name": "Fool's mate – 1.f3 and 2.g4",
-        "pgn": "1.f3 {A weak first move: the pawn on f2 used to shield White's king along the diagonal from h4. Your reply is the same as against 1.e4. [%cal Rh4e1]} e5 {Your pawn takes a share of the centre and opens lines for your queen and bishop.} 2.g4 {A blunder: White's king is wide open, and no pawn can step in front of it anymore. Find the move that ends the game. [%csl Re1]} Qh4# {Checkmate! Your queen checks along the diagonal, and White can't block it, take your queen, or move the king. This is Fool's mate, the fastest mate in chess. Watch your own king too: 1.e4 f6? 2.d4 g5?? 3.Qh5# is the same mistake made by Black. Never push your f- and g-pawns early. [%cal Rh4e1]}",
+        "pgn": "1.f3 {A weak first move: the pawn on f2 used to shield White's king along the diagonal from h4. Reply with the move this course plays against 1.e4, not your Caro-Kann move. [%cal Rh4e1]} e5 {Your pawn takes a share of the centre and opens lines for your queen and bishop.} 2.g4 {A blunder: White's king is wide open, and no pawn can step in front of it anymore. Find the move that ends the game. [%csl Re1]} Qh4# {Checkmate! Your queen checks along the diagonal, and White can't block it, take your queen, or move the king. This is Fool's mate, the fastest mate in chess. Watch your own king too: 1.e4 f6? 2.d4 g5?? 3.Qh5# is the same mistake made by Black. Never push your f- and g-pawns early. [%cal Rh4e1]}",
         "family": "fools-mate",
-        "keyIdea": "When White pushes `f3` and `g4`, Qh4# ends the game. Never push your own f- and g-pawns early.",
-        "contrast": "The only line where White doesn't bring the queen out. White pushes both pawns next to the king instead, and your queen mates on move two. The same mate can happen to you if you push your own f- and g-pawns."
+        "keyIdea": "When White pushes `f3` and `g4`, ...Qh4# ends the game. Never push your own f- and g-pawns early.",
+        "contrast": "The only line where White doesn't bring the queen out. White pushes the f- and g-pawns instead, and your queen mates on move two. The same mate can happen to you if you push your own f- and g-pawns."
       }
     ]
   },
