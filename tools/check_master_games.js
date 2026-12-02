@@ -6,6 +6,7 @@ const path = require('path');
 const vm = require('vm');
 const { execFileSync } = require('child_process');
 const { Chess } = require('../vendor/chess.js');
+const { parseLine } = require('../js/notation.js');
 
 const MIN_MASTER_GAMES = 10;
 const REQUEST_GAP_MS = 700;
@@ -25,15 +26,6 @@ function loadCourses() {
   const sandbox = { window: {} };
   vm.runInNewContext(source, sandbox);
   return sandbox.window.COURSES;
-}
-
-// Mirrors parseLine in js/app.js
-function parseSans(pgn) {
-  const tokens = pgn.match(/\{[^}]*\}|[^\s{}]+/g) || [];
-  return tokens
-    .filter((token) => token[0] !== '{')
-    .map((token) => token.replace(/^\d+\.(\.\.)?/, ''))
-    .filter(Boolean);
 }
 
 function toMoves(sans) {
@@ -104,7 +96,7 @@ function lastCommonPly(moves) {
 
 function movesOf(label, pgn) {
   try {
-    return toMoves(parseSans(pgn));
+    return toMoves(parseLine(pgn).map(({ san }) => san));
   } catch (error) {
     throw new Error(`${label}: ${error.message}`);
   }

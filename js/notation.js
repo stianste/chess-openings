@@ -123,15 +123,91 @@
     return moveHtml(san, isWhite ? 'w' : 'b', prefix);
   }
 
-  function proseHtml(text) {
+  const withoutCheckMarks = (san) => san.replace(/[+#]$/, '');
+
+  function isMasked(segment, mask) {
+    return Boolean(mask)
+      && segment.color === mask.color
+      && withoutCheckMarks(segment.san) === withoutCheckMarks(mask.san);
+  }
+
+  function segmentHtml(segment, mask) {
+    if (segment.type === 'text') return escapeHtml(segment.text);
+    if (isMasked(segment, mask)) return '<span class="fig masked">?</span>';
+    return moveHtml(segment.san, segment.color, segment.prefix);
+  }
+
+  function proseHtml(text, { mask } = {}) {
     return tokenizeProse(text)
-      .map((segment) => segment.type === 'text'
-        ? escapeHtml(segment.text)
-        : moveHtml(segment.san, segment.color, segment.prefix))
+      .map((segment) => segmentHtml(segment, mask))
       .join('');
   }
 
-  const Notation = { escapeHtml, tokenizeProse, sanParts, moveHtml, plyMoveHtml, proseHtml };
+  const ANNOTATION_COMMAND = /\[%(cal|csl)\s+([^\]]*)\]/g;
+  const ARROW_ITEM = /^([GRYB])([a-h][1-8])([a-h][1-8])$/;
+  const CIRCLE_ITEM = /^([GRYB])([a-h][1-8])$/;
+
+  const tidyWhitespace = (text) => text.replace(/\s+/g, ' ').trim();
+
+  function commandItems(commands, name) {
+    return commands
+      .filter((command) => command.name === name)
+      .flatMap((command) => command.body.split(',').map((item) => item.trim()).filter(Boolean));
+  }
+
+  function parseItems(items, pattern, toValue) {
+    const matches = items.map((item) => ({ item, match: pattern.exec(item) }));
+    return {
+      values: matches.filter(({ match }) => match).map(({ match }) => toValue(match)),
+      errors: matches.filter(({ match }) => !match).map(({ item }) => item),
+    };
+  }
+
+  function parseAnnotations(comment) {
+    const commands = [...comment.matchAll(ANNOTATION_COMMAND)].map((match) => ({ name: match[1], body: match[2] }));
+    const arrows = parseItems(commandItems(commands, 'cal'), ARROW_ITEM, ([, color, from, to]) => ({ from, to, color }));
+    const circles = parseItems(commandItems(commands, 'csl'), CIRCLE_ITEM, ([, color, square]) => ({ square, color }));
+
+    return {
+      text: tidyWhitespace(comment.replace(ANNOTATION_COMMAND, ' ')),
+      arrows: arrows.values,
+      circles: circles.values,
+      errors: [...arrows.errors, ...circles.errors],
+    };
+  }
+
+  function withoutMoveArrows(arrows, { from, to }) {
+    return arrows.filter((arrow) => !(arrow.from === from && arrow.to === to));
+  }
+
+  function plainMove(san) {
+    return { san, comment: '', arrows: [], circles: [] };
+  }
+
+  function annotatedMove(move, rawComment) {
+    const { text, arrows, circles } = parseAnnotations(rawComment);
+    return { ...move, comment: text, arrows, circles };
+  }
+
+  function parseLine(pgn) {
+    const tokens = pgn.match(/\{[^}]*\}|[^\s{}]+/g) || [];
+
+    return tokens.reduce((moves, token) => {
+      if (token[0] !== '{') {
+        const san = token.replace(/^\d+\.(\.\.)?/, '');
+        return san ? [...moves, plainMove(san)] : moves;
+      }
+      if (moves.length === 0) return moves;
+
+      const last = moves[moves.length - 1];
+      return [...moves.slice(0, -1), annotatedMove(last, token.slice(1, -1))];
+    }, []);
+  }
+
+  const Notation = {
+    escapeHtml, tokenizeProse, sanParts, moveHtml, plyMoveHtml, proseHtml,
+    parseAnnotations, parseLine, withoutMoveArrows,
+  };
 
   if (typeof module === 'object' && module.exports) module.exports = Notation;
   else root.Notation = Notation;

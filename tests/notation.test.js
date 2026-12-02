@@ -88,3 +88,48 @@ test('plyMoveHtml derives colour and number from the ply', () => {
 test('proseHtml escapes text', () => {
   assert.equal(Notation.proseHtml('a < b'), 'a &lt; b');
 });
+
+test('parseAnnotations extracts arrows and circles', () => {
+  assert.deepEqual(Notation.parseAnnotations('Hits e4. [%cal Rf5e4,Gc7c6] [%csl Yd4]'), {
+    text: 'Hits e4.',
+    arrows: [{ from: 'f5', to: 'e4', color: 'R' }, { from: 'c7', to: 'c6', color: 'G' }],
+    circles: [{ square: 'd4', color: 'Y' }],
+    errors: [],
+  });
+});
+
+test('parseAnnotations tidies whitespace', () => {
+  assert.equal(Notation.parseAnnotations('A [%cal Ge2e4] B').text, 'A B');
+});
+
+test('parseAnnotations reports malformed items', () => {
+  assert.deepEqual(Notation.parseAnnotations('[%cal Xe2e4,Ge2e9]'), {
+    text: '',
+    arrows: [],
+    circles: [],
+    errors: ['Xe2e4', 'Ge2e9'],
+  });
+});
+
+test('parseLine attaches annotations to the preceding move', () => {
+  assert.deepEqual(Notation.parseLine('1.e4 {Centre. [%cal Ge2e4]} c6'), [
+    { san: 'e4', comment: 'Centre.', arrows: [{ from: 'e2', to: 'e4', color: 'G' }], circles: [] },
+    { san: 'c6', comment: '', arrows: [], circles: [] },
+  ]);
+});
+
+test('withoutMoveArrows drops only the exact move', () => {
+  const arrows = [{ from: 'c7', to: 'c5', color: 'G' }, { from: 'd8', to: 'b6', color: 'R' }];
+  assert.deepEqual(Notation.withoutMoveArrows(arrows, { from: 'c7', to: 'c5' }), [arrows[1]]);
+});
+
+test('proseHtml masks the upcoming move', () => {
+  const masked = Notation.proseHtml('Preparing ...d5.', { mask: { san: 'd5', color: 'b' } });
+  assert.ok(masked.includes('class="fig masked"'));
+  assert.ok(!masked.includes('bP.svg'));
+
+  assert.ok(!Notation.proseHtml('Preparing ...d5.', { mask: { san: 'd5', color: 'w' } }).includes('masked'));
+
+  const check = Notation.proseHtml('Pins with ...Bb4.', { mask: { san: 'Bb4+', color: 'b' } });
+  assert.ok(check.includes('<span class="fig masked">?</span>'));
+});

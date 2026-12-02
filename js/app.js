@@ -12,21 +12,6 @@
    * ------------------------------------------------------------------ */
   const keyOf = (fen) => fen.split(' ').slice(0, 3).join(' ');
 
-  // "1.e4 c6 {comment} 2.d4" -> [{san, comment}]
-  function parseLine(pgn) {
-    const out = [];
-    const tokens = pgn.match(/\{[^}]*\}|[^\s{}]+/g) || [];
-    for (const tok of tokens) {
-      if (tok[0] === '{') {
-        if (out.length) out[out.length - 1].comment = tok.slice(1, -1).trim();
-        continue;
-      }
-      const san = tok.replace(/^\d+\.(\.\.)?/, '');
-      if (san) out.push({ san, comment: '' });
-    }
-    return out;
-  }
-
   function splitName(name) {
     const i = name.indexOf(':');
     return i < 0 ? { family: name, variation: '' } : { family: name.slice(0, i), variation: name.slice(i + 1).trim() };
@@ -74,7 +59,7 @@
   const repertoireIndex = {};
   COURSES.forEach((course) => {
     course.lines.forEach((line) => {
-      line.moves = parseLine(line.pgn);
+      line.moves = Notation.parseLine(line.pgn);
       const c = new Chess();
       line.moves.forEach((m) => {
         if (!c.move(m.san)) console.error('Illegal move in course', course.id, line.name, m.san);
