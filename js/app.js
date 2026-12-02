@@ -370,7 +370,14 @@
 
   let moveAnnotationsOn = store.get('arrows', true);
 
-  const hasAnnotations = (move) => move.arrows.length > 0 || move.circles.length > 0;
+  const hasDrawings = ({ arrows, circles }) => arrows.length > 0 || circles.length > 0;
+
+  function moveSquares(moves, ply) {
+    const chess = new Chess();
+    moves.slice(0, ply).forEach((move) => chess.move(move.san));
+    const { from, to } = chess.move(moves[ply].san);
+    return { from, to };
+  }
 
   function coachEntryHtml({ ply, san, comment, mark = '' }, mask) {
     const move = san ? Notation.plyMoveHtml(ply, san, true) : '';
@@ -651,41 +658,49 @@
       return s.chess.turn() === this.course.side[0];
     },
 
-    // The move the learner has to find: only while it is their turn in an unfinished Practice/Drill.
-    answer() {
+    // The learner's next repertoire move, which the coach text, the line name and the arrows must not give
+    // away – also during the reply delay. Null in Study and once the run is finished.
+    upcomingMove() {
       const s = this.session;
-      const next = this.line().moves[s.ply];
-      if (s.type !== 'practice' || s.done || !next || !this.isUserTurn()) return null;
-
-      const { from, to } = new Chess(s.chess.fen()).move(next.san);
-      return { san: next.san, from, to };
+      return Notation.upcomingLearnerMove({
+        moves: this.line().moves,
+        ply: s.ply,
+        learnerColor: this.course.side[0],
+        sessionType: s.type,
+        done: s.done,
+      });
     },
 
-    answerMask() {
-      const answer = this.answer();
-      return answer ? { san: answer.san, color: this.course.side[0] } : undefined;
+    upcomingMoveSquares() {
+      const upcoming = this.upcomingMove();
+      if (!upcoming) return null;
+
+      return moveSquares(this.line().moves, upcoming.ply);
     },
 
-    // The one place that draws the board's arrows and circles for the session.
-    drawAnnotations() {
+    // The one place that decides the board's arrows and circles for the session.
+    boardAnnotations() {
       const s = this.session;
-      const answer = this.answer();
-      const hintArrows = answer && s.hintLevel >= 2 ? [{ from: answer.from, to: answer.to, color: HINT_ARROW_COLOR }] : [];
+      const upcomingMove = this.upcomingMoveSquares();
+      const hintArrows = upcomingMove && s.hintLevel >= 2 ? [{ ...upcomingMove, color: HINT_ARROW_COLOR }] : [];
 
-      const { arrows, circles } = Notation.visibleAnnotations({
+      return Notation.visibleAnnotations({
         move: this.line().moves[s.ply - 1],
         showMoveAnnotations: moveAnnotationsOn && !s.showingWrongMove,
-        answer,
+        upcomingMove,
         hintArrows,
       });
+    },
+
+    drawAnnotations() {
+      const { arrows, circles } = this.boardAnnotations();
       board.circles(circles);
       board.arrows(arrows);
     },
 
+    // Wait longer only while the learner's move still has drawings on the board.
     replyDelay() {
-      const learnersMove = this.line().moves[this.session.ply - 1];
-      const showsAnnotations = Boolean(learnersMove) && moveAnnotationsOn && hasAnnotations(learnersMove);
-      return showsAnnotations ? ANNOTATED_REPLY_DELAY_MS : REPLY_DELAY_MS;
+      return hasDrawings(this.boardAnnotations()) ? ANNOTATED_REPLY_DELAY_MS : REPLY_DELAY_MS;
     },
 
     autoReply() {
@@ -747,7 +762,9 @@
 
     hint() {
       const s = this.session;
-      const answer = s && this.answer();
+      if (!s || !this.isUserTurn()) return;
+
+      const answer = this.upcomingMoveSquares();
       if (!answer) return;
 
       s.hintLevel++;
@@ -784,7 +801,7 @@
         return num + (shown ? `<span class="mv ${i + 1 === s.ply ? 'current' : ''}" data-ply="${i + 1}">${Notation.plyMoveHtml(i, m.san, false)}</span>` : '<span class="mv muted">…</span>');
       }).join('');
 
-      const mask = this.answerMask();
+      const mask = this.upcomingMove();
 
       let coach;
       if (s.type === 'study') {

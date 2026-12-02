@@ -182,11 +182,25 @@
 
   const NO_ANNOTATIONS = { arrows: [], circles: [] };
 
-  function visibleAnnotations({ move = NO_ANNOTATIONS, showMoveAnnotations, answer, hintArrows }) {
+  function visibleAnnotations({ move = NO_ANNOTATIONS, showMoveAnnotations, upcomingMove, hintArrows }) {
     if (!showMoveAnnotations) return { arrows: hintArrows, circles: [] };
 
-    const moveArrows = answer ? withoutMoveArrows(move.arrows, answer) : move.arrows;
+    const moveArrows = upcomingMove ? withoutMoveArrows(move.arrows, upcomingMove) : move.arrows;
     return { arrows: [...moveArrows, ...hintArrows], circles: move.circles };
+  }
+
+  const sideToMoveAt = (ply) => (ply % 2 === 0 ? 'w' : 'b');
+
+  // The learner's next repertoire move in an unfinished Practice/Drill run, which nothing on screen may
+  // name or draw: on their turn it is the move to find, while the opponent's reply is pending the one after.
+  function upcomingLearnerMove({ moves, ply, learnerColor, sessionType, done }) {
+    if (sessionType !== 'practice' || done) return null;
+
+    const upcomingPly = sideToMoveAt(ply) === learnerColor ? ply : ply + 1;
+    const upcoming = moves[upcomingPly];
+    if (!upcoming) return null;
+
+    return { ply: upcomingPly, san: upcoming.san, color: learnerColor };
   }
 
   function plainMove(san) {
@@ -215,7 +229,7 @@
 
   const Notation = {
     escapeHtml, tokenizeProse, sanParts, moveHtml, plyMoveHtml, proseHtml,
-    parseAnnotations, parseLine, withoutMoveArrows, visibleAnnotations,
+    parseAnnotations, parseLine, withoutMoveArrows, visibleAnnotations, upcomingLearnerMove,
   };
 
   if (typeof module === 'object' && module.exports) module.exports = Notation;

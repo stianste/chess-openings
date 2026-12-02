@@ -76,7 +76,8 @@ A family's characteristic position (after `moves`) must occur somewhere in each 
 | `parseAnnotations(comment)` | `{ text, arrows: [{from,to,color}], circles: [{square,color}], errors: [string] }`. Colours are `'G'\|'R'\|'Y'\|'B'` | 2 |
 | `parseLine(pgn)` | `[{ san, comment, arrows, circles }]` (moved here from `app.js`) | 2 |
 | `withoutMoveArrows(arrows, {from, to})` | arrows minus those drawing exactly that move | 2 |
-| `visibleAnnotations({ move, showMoveAnnotations, answer, hintArrows })` | what the main board draws: the move's arrows (minus the `answer` move) and circles when the toggle is on, with the 💡 hint arrows always on top | 2 |
+| `visibleAnnotations({ move, showMoveAnnotations, upcomingMove, hintArrows })` | what the main board draws: the move's arrows (minus the `upcomingMove`) and circles when the toggle is on, with the 💡 hint arrows always on top | 2 (renamed from `answer`: 6) |
+| `upcomingLearnerMove({ moves, ply, learnerColor, sessionType, done })` | `{ ply, san, color }` of the learner's next repertoire move in an unfinished Practice/Drill run (`moves[ply]` on their turn, `moves[ply + 1]` while the opponent's reply is pending), else `null`. Used as the text mask and to leave out its arrow | 6 |
 
 Module shape: an IIFE that ends with `if (typeof module === 'object' && module.exports) module.exports = Notation; else root.Notation = Notation;`.
 

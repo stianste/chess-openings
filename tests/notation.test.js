@@ -139,7 +139,7 @@ test('visibleAnnotations hides the move annotations when switched off but keeps 
   const hint = { from: 'g8', to: 'f6', color: '#1b5fa8' };
 
   assert.deepEqual(
-    Notation.visibleAnnotations({ move, showMoveAnnotations: false, answer: null, hintArrows: [hint] }),
+    Notation.visibleAnnotations({ move, showMoveAnnotations: false, upcomingMove: null, hintArrows: [hint] }),
     { arrows: [hint], circles: [] },
   );
 });
@@ -152,7 +152,44 @@ test('visibleAnnotations leaves out the arrow that gives the answer away, never 
   const move = { arrows: [answerArrow, threat], circles: [keySquare] };
 
   assert.deepEqual(
-    Notation.visibleAnnotations({ move, showMoveAnnotations: true, answer: { from: 'c7', to: 'c5' }, hintArrows: [hint] }),
+    Notation.visibleAnnotations({ move, showMoveAnnotations: true, upcomingMove: { from: 'c7', to: 'c5' }, hintArrows: [hint] }),
     { arrows: [threat, hint], circles: [keySquare] },
   );
+});
+
+const caroKannStart = ['e4', 'c6', 'd4', 'd5', 'Nc3'].map((san) => ({ san }));
+const londonStart = ['d4', 'd5', 'Bf4', 'Nf6', 'e3'].map((san) => ({ san }));
+const practiceAt = (moves, ply, learnerColor) =>
+  Notation.upcomingLearnerMove({ moves, ply, learnerColor, sessionType: 'practice', done: false });
+
+test("upcomingLearnerMove is the move to find on the learner's turn", () => {
+  assert.deepEqual(practiceAt(caroKannStart, 1, 'b'), { ply: 1, san: 'c6', color: 'b' });
+  assert.deepEqual(practiceAt(londonStart, 0, 'w'), { ply: 0, san: 'd4', color: 'w' });
+});
+
+test("upcomingLearnerMove looks past the opponent's pending reply", () => {
+  assert.deepEqual(practiceAt(caroKannStart, 2, 'b'), { ply: 3, san: 'd5', color: 'b' });
+  assert.deepEqual(practiceAt(caroKannStart, 0, 'b'), { ply: 1, san: 'c6', color: 'b' });
+  assert.deepEqual(practiceAt(londonStart, 1, 'w'), { ply: 2, san: 'Bf4', color: 'w' });
+});
+
+test("upcomingLearnerMove masks the learner's own comment while the reply is pending", () => {
+  const masked = Notation.proseHtml('Preparing ...d5.', { mask: practiceAt(caroKannStart, 2, 'b') });
+
+  assert.ok(masked.includes('<span class="fig masked">?</span>'));
+  assert.ok(!masked.includes('bP.svg'));
+});
+
+test('upcomingLearnerMove is null once the line has no learner move left', () => {
+  assert.equal(practiceAt(caroKannStart, 4, 'b'), null);
+  assert.equal(practiceAt(caroKannStart, 5, 'b'), null);
+  assert.equal(practiceAt(londonStart, 5, 'w'), null);
+});
+
+test('upcomingLearnerMove hides nothing in Study or in a finished run', () => {
+  const study = { moves: caroKannStart, ply: 1, learnerColor: 'b', sessionType: 'study', done: false };
+  const finished = { moves: caroKannStart, ply: 1, learnerColor: 'b', sessionType: 'practice', done: true };
+
+  assert.equal(Notation.upcomingLearnerMove(study), null);
+  assert.equal(Notation.upcomingLearnerMove(finished), null);
 });

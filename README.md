@@ -59,8 +59,12 @@ example `{Black hits the centre. [%cal Gc6d5,Rf5e4] [%csl Yd4]}`:
 Colour meanings: **G** a plan, **R** a threat, **B** support, **Y** a key square. The
 drawings appear on the board right after the move they are attached to, and the commands
 are stripped from the comment text. They can be turned off with the **Arrows** button or
-the `A` key (the choice is remembered). In *Practice* and *Drill* the learner's next move
-is masked in the text and in the arrows, so the answer is never given away.
+the `A` key (the choice is remembered).
+
+In *Practice* and *Drill* the learner's next repertoire move shows as "?" in the comments
+and the line name, and its arrow is left out. On the learner's turn that is the move to
+find; while the opponent's reply is pending, it is the learner's move after that reply.
+*Study* and reviewing a finished line show everything.
 
 Run the tests with:
 
