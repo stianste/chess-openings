@@ -82,6 +82,66 @@ window.COURSES = [
     ]
   },
   {
+    "id": "kings-indian-basics",
+    "name": "King's Indian Basics",
+    "level": "basics",
+    "advancedCourse": "kings-indian",
+    "side": "black",
+    "eco": "E60–E99",
+    "summary": "The King's Indian setup and when to hit back. Black lets White build a big pawn centre, castles behind the bishop on g7, then strikes at d4 with ...e5 or ...c5. Three short lines show which strike fits which White set-up.",
+    "ideas": [
+      "The setup never changes: ...Nf6, ...g6, ...Bg7, ...d6 and ...O-O. Black lets White take the centre on purpose, to hit it later.",
+      "Hit back at d4 with a pawn: ...e5 when White develops calmly, ...c5 when White's pawns rush ahead of the pieces.",
+      "The bishop on g7 is Black's best piece: it guards the castled king and aims down the long diagonal at d4 and b2. Don't swap it off lightly."
+    ],
+    "map": {
+      "question": "Black always strikes at White's pawn on d4. Which pawn does the job – ...e5 or ...c5?",
+      "families": [
+        {
+          "id": "classical",
+          "name": "Develop normally – 5.Nf3 and 6.Be2",
+          "moves": "1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5",
+          "text": "The Classical: White just develops and gets ready to castle, so Black strikes with ...e5, backed by the pawn on d6. What White does about it next is where the Advanced course takes over. [%cal Re5d4,Bd6e5]"
+        },
+        {
+          "id": "four-pawns",
+          "name": "The biggest possible centre – 5.f4",
+          "moves": "1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.f4",
+          "text": "Four pawns side by side make a huge centre, but they are far ahead of White's pieces and hard to keep guarded. Black strikes at the base, the pawn on d4, with ...c5 as soon as possible. [%cal Gc7c5] [%csl Yd4]"
+        },
+        {
+          "id": "fianchetto",
+          "name": "Quiet: White fianchettoes too – 5.g3",
+          "moves": "1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.Nf3 d6 5.g3",
+          "text": "White holds back `e4` and puts the bishop on g2, behind the pawn on g3 – a mirror of Black's bishop on g7. The game is slower: Black brings the knight to d7 first, then strikes with ...e5. [%cal Gf1g2,Ge7e5]"
+        }
+      ]
+    },
+    "lines": [
+      {
+        "name": "Classical (5.Nf3, 6.Be2)",
+        "pgn": "1.d4 Nf6 2.c4 g6 {Preparing ...Bg7.} 3.Nc3 Bg7 {From g7 the bishop guards Black's king and aims at the centre.} 4.e4 {White takes the whole centre with pawns on c4, d4 and e4. Black allows it on purpose, planning to hit it later. [%csl Yc4,Yd4,Ye4]} d6 {Guards e5, so White can't simply push `e5` to chase the knight. [%cal Bd6e5]} 5.Nf3 O-O 6.Be2 {The Classical: White simply develops and gets ready to castle.} e5 {The key strike, backed by the pawn on d6: the pawn hits d4. That's the basics. The plan from here: if White castles, ...Nc6 adds a second attacker on d4. If White pushes past with `d5`, the centre locks and Black attacks on the kingside with ...f5, while White attacks on the queenside. If White takes on e5, take back – the queens usually come off and the game is level. [%cal Re5d4,Bd6e5]}",
+        "family": "classical",
+        "keyIdea": "Set up, castle, then strike at d4 with ...e5.",
+        "contrast": "Unlike the Four Pawns, White develops calmly and keeps the centre guarded, so ...e5 – backed by the pawn on d6 – is the right strike. Unlike the Fianchetto, White has already put a pawn on e4."
+      },
+      {
+        "name": "Four Pawns (5.f4)",
+        "pgn": "1.d4 Nf6 2.c4 g6 {Preparing ...Bg7.} 3.Nc3 Bg7 {From g7 the bishop guards Black's king and aims at the centre.} 4.e4 {White takes the whole centre with pawns on c4, d4 and e4. Black allows it on purpose, planning to hit it later. [%csl Yc4,Yd4,Ye4]} d6 {Guards e5, so White can't simply push `e5` to chase the knight. [%cal Bd6e5]} 5.f4 {The Four Pawns: White grabs as much of the centre as possible. It looks scary, but the pawns are far ahead of White's pieces and hard to keep guarded. [%csl Yc4,Yd4,Ye4,Yf4]} O-O 6.Nf3 {The knight develops and guards the pawn on d4. [%cal Bf3d4]} c5 {Strike at once: the pawn hits d4, the base of White's centre, before White's pieces catch up. That's the basics. The plan from here: if White pushes `d5`, challenge it with ...e6 and trade on d5. That opens the e-file, and a rook on e8 hits the pawn on e4. [%cal Rc5d4]}",
+        "family": "four-pawns",
+        "keyIdea": "Against the huge centre, hit d4 with ...c5 at once.",
+        "contrast": "Unlike the Classical, White's pawns rush ahead of the pieces with `f4`. They are hard to keep guarded, so Black strikes at d4 with ...c5 straight away instead of ...e5."
+      },
+      {
+        "name": "Fianchetto (4.Nf3, 5.g3)",
+        "pgn": "1.d4 Nf6 2.c4 g6 {Preparing ...Bg7.} 3.Nc3 Bg7 {From g7 the bishop guards Black's king and aims at the centre.} 4.Nf3 d6 {Guards e5, so White's knight on f3 can't safely jump there. [%cal Bd6e5]} 5.g3 {White fianchettoes too: the bishop goes to g2, behind the pawn on g3, mirroring Black's bishop on g7. A quiet, positional choice. [%cal Gf1g2]} O-O 6.Bg2 Nbd7 {The knight backs up ...e5. [%cal Bd7e5]} 7.O-O e5 {The usual strike: the pawn hits d4. That's the basics. The plan from here: ...c6 and the queen to b6 press on d4 and b2. The game is slower than in the other lines, so there is no rush. [%cal Re5d4]}",
+        "family": "fianchetto",
+        "keyIdea": "Against the quiet fianchetto, Black still strikes with ...e5, prepared by ...Nbd7.",
+        "contrast": "The only line without 4.e4: White puts the bishop on g2 and builds slowly. Black still strikes with ...e5, but first brings the knight to d7 to back it up."
+      }
+    ]
+  },
+  {
     "id": "caro-kann",
     "name": "Caro-Kann Defense",
     "level": "advanced",
