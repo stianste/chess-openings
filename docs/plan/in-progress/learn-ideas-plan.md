@@ -115,7 +115,7 @@ Status: ☐ todo · ◐ in progress · ☑ merged (move the sub-plan to `docs/pl
 | 0 | Verify lines against master games (+ spec & plan docs) | – | [pr-00-verify-lines.md](../completed/pr-00-verify-lines.md) | ☑ |
 | 1 | Piece icons in all notation | 0 (docs only) | [pr-01-figurines.md](pr-01-figurines.md) | ◐ |
 | 2 | Board annotations + Caro-Kann comments | 0, 1 | [pr-02-board-annotations.md](pr-02-board-annotations.md) | ◐ |
-| 3 | Course map + line notes + Caro-Kann map | 1, 2 | [pr-03-course-map.md](pr-03-course-map.md) | ☐ |
+| 3 | Course map + line notes + Caro-Kann map | 1, 2 | [pr-03-course-map.md](pr-03-course-map.md) | ◐ |
 | 4 | King's Indian content | 3 | [pr-04-kings-indian-content.md](pr-04-kings-indian-content.md) | ☐ |
 | 5 | London content, map required | 3 | [pr-05-london-content.md](pr-05-london-content.md) | ☐ |
 

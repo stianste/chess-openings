@@ -1,7 +1,8 @@
 // Opening courses. Each line is a PGN-like string: move numbers are optional,
 // {comments} attach to the move before them. Validate with:
 //   python3 tools/validate_courses.py
-// In prose (summary, ideas, line names, comments) pieces and prefixed moves such as 1.e4,
+// In prose (summary, ideas, line names, comments, map question and family texts, keyIdea,
+// contrast) pieces and prefixed moves such as 1.e4,
 // 1...c6 or Nf3 are detected automatically. Bare pawn moves are not: wrap them in
 // backticks, e.g. `d4` (white) or `...c5` (black). Plain squares stay unmarked.
 // When moves change, also run `node tools/check_master_games.js` (needs internet).
