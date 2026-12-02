@@ -155,17 +155,25 @@
       .flatMap((command) => command.body.split(',').map((item) => item.trim()).filter(Boolean));
   }
 
-  function parseItems(items, pattern, toValue) {
-    const matches = items.map((item) => ({ item, match: pattern.exec(item) }));
+  function parseItem(item, pattern, toValue, isValid) {
+    const match = pattern.exec(item);
+    const value = match && toValue(match);
+    return value && isValid(value) ? value : null;
+  }
+
+  function parseItems(items, pattern, toValue, isValid = () => true) {
+    const parsed = items.map((item) => ({ item, value: parseItem(item, pattern, toValue, isValid) }));
     return {
-      values: matches.filter(({ match }) => match).map(({ match }) => toValue(match)),
-      errors: matches.filter(({ match }) => !match).map(({ item }) => item),
+      values: parsed.filter(({ value }) => value).map(({ value }) => value),
+      errors: parsed.filter(({ value }) => !value).map(({ item }) => item),
     };
   }
 
+  const hasLength = (arrow) => arrow.from !== arrow.to;
+
   function parseAnnotations(comment) {
     const commands = [...comment.matchAll(ANNOTATION_COMMAND)].map((match) => ({ name: match[1], body: match[2] }));
-    const arrows = parseItems(commandItems(commands, 'cal'), ARROW_ITEM, ([, color, from, to]) => ({ from, to, color }));
+    const arrows = parseItems(commandItems(commands, 'cal'), ARROW_ITEM, ([, color, from, to]) => ({ from, to, color }), hasLength);
     const circles = parseItems(commandItems(commands, 'csl'), CIRCLE_ITEM, ([, color, square]) => ({ square, color }));
 
     return {

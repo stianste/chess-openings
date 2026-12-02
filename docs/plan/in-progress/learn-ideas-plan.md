@@ -73,7 +73,7 @@ A family's characteristic position (after `moves`) must occur somewhere in each 
 | `moveHtml(san, color, prefix = '')` | `<span class="fig">{prefix, with ... shown as …}<img class="fig-piece" src="assets/pieces/{color}{piece}.svg" alt="{SAN letter or ''}">{rest}</span>` | 1 |
 | `plyMoveHtml(ply, san, withNumber)` | `moveHtml` with colour from ply parity (0-based ply, even means white) and prefix `n.`/`n...` when `withNumber` | 1 |
 | `proseHtml(text, { mask } = {})` | escaped HTML with move tokens as `moveHtml`. A token matching `mask = {san, color}` (SAN compared without `+`/`#`) renders as `<span class="fig masked">?</span>` | 1 (mask: 2) |
-| `parseAnnotations(comment)` | `{ text, arrows: [{from,to,color}], circles: [{square,color}], errors: [string] }`. Colours are `'G'\|'R'\|'Y'\|'B'` | 2 |
+| `parseAnnotations(comment)` | `{ text, arrows: [{from,to,color}], circles: [{square,color}], errors: [string] }`. Colours are `'G'\|'R'\|'Y'\|'B'`. Malformed items and arrows from a square to itself go to `errors` | 2 (zero-length arrows: 6) |
 | `parseLine(pgn)` | `[{ san, comment, arrows, circles }]` (moved here from `app.js`) | 2 |
 | `withoutMoveArrows(arrows, {from, to})` | arrows minus those drawing exactly that move | 2 |
 | `visibleAnnotations({ move, showMoveAnnotations, upcomingMove, hintArrows })` | what the main board draws: the move's arrows (minus the `upcomingMove`) and circles when the toggle is on, with the 💡 hint arrows always on top | 2 (renamed from `answer`: 6) |

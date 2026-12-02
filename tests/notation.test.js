@@ -111,6 +111,15 @@ test('parseAnnotations reports malformed items', () => {
   });
 });
 
+test('parseAnnotations reports an arrow that starts and ends on the same square', () => {
+  assert.deepEqual(Notation.parseAnnotations('[%cal Ge4e4,Ge2e4]'), {
+    text: '',
+    arrows: [{ from: 'e2', to: 'e4', color: 'G' }],
+    circles: [],
+    errors: ['Ge4e4'],
+  });
+});
+
 test('parseLine attaches annotations to the preceding move', () => {
   assert.deepEqual(Notation.parseLine('1.e4 {Centre. [%cal Ge2e4]} c6'), [
     { san: 'e4', comment: 'Centre.', arrows: [{ from: 'e2', to: 'e4', color: 'G' }], circles: [] },
