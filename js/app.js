@@ -385,6 +385,8 @@
     return `<span class="who">${who}</span> ${Notation.proseHtml(comment, { mask })}`;
   }
 
+  const coachEntriesHtml = (entries, mask) => entries.map((entry) => coachEntryHtml(entry, mask)).join('<br>');
+
   const progress = store.get('progress', {});
   function lineStats(course, i) {
     return (progress[course.id] && progress[course.id][i]) || { attempts: 0, clean: 0, streak: 0 };
@@ -470,6 +472,14 @@
   }
 
   const studyIntroHtml = (line) => Notation.proseHtml(line.contrast);
+
+  // The line's contrast before the first move, then the comment of the move just played.
+  function stepCommentHtml(line, ply) {
+    if (ply === 0) return studyIntroHtml(line);
+
+    const move = line.moves[ply - 1];
+    return coachEntryHtml({ ply: ply - 1, san: move.san, comment: move.comment });
+  }
 
   // On phones the course list and course pages hide the idle board, so a new session brings it back into view.
   const NARROW_VIEWPORT = window.matchMedia('(max-width: 900px)');
@@ -792,6 +802,28 @@
       this.renderSession();
     },
 
+    // Study and the Review of a finished run comment on the move on the board; a run in progress gives feedback.
+    coachBox(mask) {
+      const s = this.session, line = this.line();
+      const atEnd = s.ply === line.moves.length;
+
+      if (s.type === 'study') {
+        const endOfLine = atEnd ? '<br><br><b>End of line.</b> Ready to practice it?' : '';
+        return { cls: '', html: stepCommentHtml(line, s.ply) + endOfLine };
+      }
+      if (s.done && !atEnd) return { cls: '', html: stepCommentHtml(line, s.ply) };
+      if (s.done) return { cls: 'done', html: `${stepCommentHtml(line, s.ply)}<br><br>${coachEntriesHtml(s.coach.entries, mask)}` };
+
+      const firstMovePrompt = this.course.side === 'white'
+        ? 'You have the white pieces. Make your first move.'
+        : 'You have the black pieces. Wait for White\'s move, then reply.';
+      const feedback = s.coach
+        ? { cls: s.coach.cls, html: coachEntriesHtml(s.coach.entries, mask) }
+        : { cls: '', html: firstMovePrompt };
+      const awaitsMove = !s.locked && this.isUserTurn() && s.coach && s.coach.cls !== 'bad';
+      return awaitsMove ? { ...feedback, html: feedback.html + '<br><span class="muted">Your move.</span>' } : feedback;
+    },
+
     renderSession() {
       const s = this.session, c = this.course, line = this.line();
       const moves = line.moves;
@@ -802,20 +834,7 @@
       }).join('');
 
       const mask = this.upcomingMove();
-
-      let coach;
-      if (s.type === 'study') {
-        const m = moves[s.ply - 1];
-        coach = s.ply === 0
-          ? { cls: '', html: studyIntroHtml(line) }
-          : { cls: '', html: coachEntryHtml({ ply: s.ply - 1, san: m.san, comment: m.comment }) };
-        if (s.ply === moves.length) coach.html += '<br><br><b>End of line.</b> Ready to practice it?';
-      } else {
-        coach = s.coach
-          ? { cls: s.coach.cls, html: s.coach.entries.map((entry) => coachEntryHtml(entry, mask)).join('<br>') }
-          : { cls: '', html: c.side === 'white' ? 'You have the white pieces. Make your first move.' : 'You have the black pieces. Wait for White\'s move, then reply.' };
-        if (!s.done && !s.locked && this.isUserTurn() && s.coach && s.coach.cls !== 'bad') coach = { ...coach, html: coach.html + '<br><span class="muted">Your move.</span>' };
-      }
+      const coach = this.coachBox(mask);
 
       const actions = [];
       if (s.type === 'study') {
