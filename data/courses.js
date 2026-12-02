@@ -216,39 +216,84 @@ window.COURSES = [
     "name": "London System",
     "side": "white",
     "eco": "D02 / A46 / A48",
-    "summary": "A reliable system for White: `d4`, Bf4, `e3`, `c3`, Nf3, Nbd2 and Bd3. The same setup works against almost anything, letting you focus on plans rather than memorising theory.",
+    "summary": "A reliable system for White: `d4`, Bf4, `e3`, `c3`, Nf3, Nbd2 and Bd3, then castle. You build the same setup against almost anything Black plays, so you learn plans instead of long move sequences.",
     "ideas": [
-      "Setup: `d4`, Bf4 (early!), `e3`, Nf3, `c3`, Nbd2, Bd3, O-O. Get the bishop out to f4 BEFORE playing `e3`.",
-      "The pawn triangle c3-d4-e3 is very solid; the dark-squared bishop sits outside it.",
-      "Kingside attack plan: Ne5, `f4`, and sometimes Qf3/Rf3 or `g4` with a pawn storm.",
-      "If Black plays ...Bd6, retreat Bg3: keep the bishop and let Black trade if they want (opening the h-file for your rook).",
-      "Watch b2! Against ...c5 and ...Qb6, answer with Qb3 or Qc2/Qb3 ideas – or the Nc3 pawn sacrifice if you know it.",
-      "The central break `e3`-`e4` is a key freeing idea once you're developed."
+      "Your first two moves are always `d4` and Bf4: the bishop gets out before `e3` would shut it in behind your own pawn.",
+      "When Black hits d4 with ...c5, build the pawn triangle: `e3` first, then `c3`. With pawns on c3 and e3 both guarding d4, your centre stays rock solid.",
+      "With your bishop gone from c1, nothing guards b2. Keep an eye on it whenever Black's queen can reach b6.",
+      "Don't trade off your bishop on f4 yourself. When Black challenges or chases it, step back and keep it."
     ],
+    "map": {
+      "question": "You always build the same setup. Black's choice decides your one adjustment.",
+      "families": [
+        {
+          "id": "mirror",
+          "name": "Black mirrors you – ...e6 and ...Bd6",
+          "moves": "1.d4 d5 2.Bf4 Nf6 3.e3 c5 4.c3 Nc6 5.Nd2 e6 6.Ngf3 Bd6 7.Bg3 O-O 8.Bd3",
+          "text": "Black copies your d- and e-pawns, which shuts in Black's own bishop on c8. Your adjustment: answer ...Bd6 with Bg3 and keep your bishop. Then pick a plan: Ne5 and `f4` to attack the king, or the `e4` break to open the centre. [%cal Gf3e5,Gf2f4,Ge3e4]"
+        },
+        {
+          "id": "bishop-f5",
+          "name": "Black's bishop comes out – 3...Bf5",
+          "moves": "1.d4 d5 2.Bf4 Nf6 3.e3 Bf5",
+          "text": "Black gets the bishop from c8 out before ...e6, so nothing guards the pawn on b7 any more. Your adjustment: `c4` instead of `c3`, then Qb3 to attack b7. [%cal Gc2c4,Gd1b3] [%csl Yb7]"
+        },
+        {
+          "id": "queen-b6",
+          "name": "Early attack – ...c5 and ...Qb6",
+          "moves": "1.d4 d5 2.Bf4 c5 3.e3 Nc6 4.c3 Qb6",
+          "text": "Black attacks at once: ...c5 hits d4, and the queen hits b2, which your bishop stopped guarding when it left c1. Your adjustment: Qb3, guarding b2 and offering a queen trade. [%cal Rb6b2,Gd1b3]"
+        },
+        {
+          "id": "kings-indian",
+          "name": "King's Indian setup – 2...g6",
+          "moves": "1.d4 Nf6 2.Bf4 g6",
+          "text": "Black heads for ...Bg7 and ...d6 instead of ...d5, letting you have the centre and hitting it later with ...c5 or ...e5. Your adjustment: `h3`, so your bishop can retreat to h2 when ...Nh5 chases it. Expect a slower, calmer game. [%cal Rf6h5,Gh2h3]"
+        }
+      ]
+    },
     "lines": [
       {
         "name": "Main line vs ...d5, ...e6, ...c5",
-        "pgn": "1.d4 d5 2.Bf4 {Bishop out first – before `e3` shuts it in.} Nf6 3.e3 c5 4.c3 {Completing the solid pawn triangle.} Nc6 5.Nd2 {Nd2 supports e4 and keeps the c3 pawn mobile.} e6 6.Ngf3 Bd6 7.Bg3 {Don't trade! If ...Bxg3 then `hxg3` opens the h-file.} O-O 8.Bd3 {The classic London setup. Next: O-O, Ne5, Qe2/`f4` or `e4`.}"
+        "pgn": "1.d4 d5 2.Bf4 {Bishop out first, while its road is open. Now `e3` can follow without shutting it in. [%cal Ge2e3]} Nf6 3.e3 c5 {Black attacks your pawn on d4. [%cal Rc5d4]} 4.c3 {The pawn triangle c3–d4–e3 is complete: the pawns on c3 and e3 both protect d4, so it stays rock solid. [%cal Bc3d4,Be3d4]} Nc6 {More pressure on d4. [%cal Rc6d4]} 5.Nd2 {Your pawn stands on c3, so this knight comes out on d2 instead, where it covers e4. [%cal Bd2e4]} e6 {Black supports d5, but this shuts in Black's own bishop on c8 – the problem your early Bf4 avoided. [%cal Be6d5]} 6.Ngf3 {The other knight comes out, covering e5. [%cal Bf3e5]} Bd6 {Black's bishop challenges yours on f4 and offers a trade. [%cal Rd6f4]} 7.Bg3 {Keep your bishop: from g3 it still watches e5, the square Black needs for ...e5. If Black takes with ...Bxg3, `hxg3` opens the h-file for your rook. [%cal Bg3e5]} O-O 8.Bd3 {The full London setup, with your bishop aimed at h7. Now pick a plan: Ne5 and `f4` to attack the king, or the `e4` break to open the centre. [%cal Gd3h7,Gf3e5,Ge3e4]}",
+        "family": "mirror",
+        "keyIdea": "Build the c3–d4–e3 triangle, keep your bishop with Bg3, then attack with Ne5 and `f4` or break with `e4`.",
+        "contrast": "This is the London's home position: Black copies your d- and e-pawns, which shuts in Black's own bishop on c8. Unlike the ...Bf5 and ...Qb6 lines, nothing needs a quick answer: you finish the full setup, keep your bishop with Bg3 and then pick a plan. The Ne5 attack and the ...Nf6 move order reach this same position."
       },
       {
         "name": "vs ...e6 and ...Bd6 (Ne5 attack)",
-        "pgn": "1.d4 d5 2.Bf4 Nf6 3.e3 e6 4.Nf3 Bd6 5.Bg3 {Keeping the bishop.} O-O 6.Bd3 c5 7.c3 Nc6 8.Nbd2 b6 9.Ne5 {The attacking plan: Ne5 followed by `f4`, Rf3 and Qf3/`h4` ideas.}"
+        "pgn": "1.d4 d5 2.Bf4 Nf6 3.e3 e6 {Black supports d5 and shuts in the bishop on c8 early. [%cal Be6d5]} 4.Nf3 Bd6 {Black's bishop challenges yours on f4 straight away. [%cal Rd6f4]} 5.Bg3 {Keep your bishop, as always against ...Bd6: from g3 it still watches e5. [%cal Bg3e5]} O-O 6.Bd3 {Your bishop aims at h7, next to Black's king. [%cal Gd3h7]} c5 {Black strikes at d4. [%cal Rc5d4]} 7.c3 {The pawn triangle again: d4 is held by two pawns. [%cal Bc3d4,Be3d4]} Nc6 8.Nbd2 {This is the main-line position, reached in a different order.} b6 {Black's most common move here: it prepares ...Bb7 to free the bishop shut in on c8. [%cal Gc8b7]} 9.Ne5 {The knight jumps to e5, and `f4` will back it up for a kingside attack. If ...Nxe5, `dxe5` hits the bishop on d6 and the knight on f6 at once. [%cal Gf2f4] [%csl Ye5]}",
+        "family": "mirror",
+        "keyIdea": "From the main-line position, choose the attack: plant your knight on e5 and back it up with `f4`.",
+        "contrast": "You reach the main-line position by playing Nf3 before Nbd2. Where the main line leaves the choice open, this line takes the attacking plan: Ne5 and `f4` against Black's king rather than the `e4` break."
       },
       {
         "name": "vs ...Bf5 (the Qb3 idea)",
-        "pgn": "1.d4 d5 2.Bf4 Nf6 3.e3 Bf5 {Black copies White's bishop.} 4.c4 {Against ...Bf5, `c4` targets b7, which the bishop has left.} e6 5.Nc3 c6 6.Qb3 {Hitting b7.} Qb6 7.c5 {Gaining space and offering the queen trade on White's terms.} Qxb3 8.axb3 {The doubled b-pawns support the queenside and the a-file opens for the rook.}"
+        "pgn": "1.d4 d5 2.Bf4 Nf6 3.e3 Bf5 {Black copies your idea: the bishop comes out before ...e6. But now nothing guards the pawn on b7. [%csl Yb7]} 4.c4 {Here `c4` instead of `c3`: the pawn attacks d5 at once. [%cal Rc4d5]} e6 {Black supports d5. [%cal Be6d5]} 5.Nc3 {A second attacker on d5. Next, Qb3 can hit b7. [%cal Rc3d5,Gd1b3]} c6 {Black holds d5 with a second pawn. [%cal Bc6d5]} 6.Qb3 {Now the queen hits b7. [%cal Rb3b7]} Qb6 {Black guards b7 and offers a queen trade. [%cal Bb6b7,Rb6b3]} 7.c5 {The pawn hits Black's queen and grabs space on the queenside. [%cal Rc5b6]} Qxb3 8.axb3 {The a-file opens for your rook, and your b-pawns can roll forward later with `b4` and `b5`. [%cal Ga1a7,Gb3b4]}",
+        "family": "bishop-f5",
+        "keyIdea": "Black's bishop left c8, so nothing guards b7: play `c4` and Qb3 to attack it.",
+        "contrast": "Unlike the mirror lines, Black's bishop from c8 gets out before ...e6, so it isn't shut in. The price is the pawn on b7, which loses its defender, so you play `c4` instead of `c3` and bring your queen to b3. Here the queens come off early, and you keep more space on the queenside."
       },
       {
         "name": "vs ...c5 and ...Qb6",
-        "pgn": "1.d4 d5 2.Bf4 c5 {An aggressive reply.} 3.e3 Nc6 4.c3 Qb6 {Black hits b2.} 5.Qb3 {The simplest answer: defend b2 and offer a trade.} c4 {Black avoids the trade and grabs space.} 6.Qc2 {White will play Nd2, `e4` to break open the centre where Black's queenside play doesn't help.} Bf5 7.Qc1 {The queen tucks away safely; b2 is covered and Black's bishop on f5 can be challenged.}"
+        "pgn": "1.d4 d5 2.Bf4 c5 {An aggressive reply: Black attacks d4 at once. [%cal Rc5d4]} 3.e3 {The pawn on e3 backs up d4. [%cal Be3d4]} Nc6 {A second attacker on d4. [%cal Rc6d4]} 4.c3 {The pawn triangle: d4 is now held by two pawns. [%cal Bc3d4,Be3d4]} Qb6 {The queen hits b2, which your bishop stopped guarding when it left c1. [%cal Rb6b2]} 5.Qb3 {Your queen guards b2 and offers a trade. If ...Qxb3, `axb3` opens the a-file for your rook. [%cal Bb3b2,Rb3b6]} c4 {Black avoids the trade by attacking your queen, and grabs space. But this pawn no longer presses on d4. [%cal Rc4b3]} 6.Qc2 {The queen steps back and still guards b2. [%cal Bc2b2]} Bf5 {The bishop attacks your queen, and Black's queen still eyes b2. [%cal Rf5c2,Rb6b2]} 7.Qc1 {Qxf5 wins the bishop and is the main line, but after ...Qxb2 you must give up your rook on a1 – sharp theory. Qc1 keeps it simple: b2 stays guarded, and later `e4` or `b3` can hit Black's pawns on d5 and c4. [%cal Bc1b2]}",
+        "family": "queen-b6",
+        "keyIdea": "Your bishop left b2 unguarded: when ...Qb6 attacks it, Qb3 guards it and offers a queen trade.",
+        "contrast": "Unlike the other lines, Black attacks at once with ...c5 and ...Qb6 instead of developing first. Your one adjustment is the queen: it guards b2 from b3, and from c2 and c1 when Black chases it. After ...c4 Black no longer presses on d4, so your centre is safe."
       },
       {
         "name": "vs King's Indian setup",
-        "pgn": "1.d4 Nf6 2.Bf4 {The Accelerated London.} g6 3.e3 Bg7 4.Nf3 O-O 5.Be2 d6 6.h3 {A useful luft and a safe retreat for the f4-bishop against ...Nh5.} c5 7.c3 Nc6 8.O-O {White is solid; ideas include Nbd2, `a4` and Qb3, or `dxc5` to target d6.}"
+        "pgn": "1.d4 Nf6 2.Bf4 {Same start against ...Nf6: bishop out before `e3`.} g6 {Black prepares ...Bg7, a King's Indian setup: Black lets you have the centre now and attacks it later with pawns. [%cal Gf8g7]} 3.e3 Bg7 4.Nf3 {Your knight and bishop both watch e5, the square Black needs for ...e5. [%cal Bf3e5,Bf4e5]} O-O 5.Be2 {The bishop goes to e2, not d3: on d3, a later ...e5-e4 would hit it and your knight at once.} d6 {Black prepares ...e5, and ...Nh5 could chase your bishop from f4. [%cal Ge7e5,Rf6h5]} 6.h3 {Now your bishop can retreat to h2 if ...Nh5 comes, and from h2 it still watches e5. [%cal Gf4h2]} c5 {Black hits d4 from the side. [%cal Rc5d4]} 7.c3 {The pawn triangle again: d4 holds. [%cal Bc3d4,Be3d4]} Nc6 {More pressure on d4. [%cal Rc6d4]} 8.O-O {Castled and safe. With no black pawn on d5 to aim at, the game is slower: finish with Nbd2 and keep an eye on b2.}",
+        "family": "kings-indian",
+        "keyIdea": "Against ...g6, play `h3` so your bishop can retreat to h2 when ...Nh5 attacks it.",
+        "contrast": "Unlike every other line, Black never puts a pawn on d5, so there is no black pawn on d5 for you to aim at. Black hits back later with ...c5 or ...e5, and `h3` keeps your bishop safe from ...Nh5. Your other bishop goes to e2 instead of d3, and the game is slower and calmer."
       },
       {
-        "name": "vs ...e6/...c5 with Nf6",
-        "pgn": "1.d4 Nf6 2.Bf4 e6 3.e3 c5 4.c3 {Same triangle as always.} Nc6 5.Nd2 d5 6.Ngf3 Bd6 7.Bg3 O-O 8.Bd3 {Transposing to the main London setup.}"
+        "name": "vs ...e6/...c5 with ...Nf6",
+        "pgn": "1.d4 Nf6 2.Bf4 {Bishop out before `e3`, just as against ...d5.} e6 3.e3 c5 {Black hits d4 before deciding where the d-pawn goes. [%cal Rc5d4]} 4.c3 {Same triangle as always: you don't need to know Black's plan to play it. [%cal Bc3d4,Be3d4]} Nc6 5.Nd2 d5 {Black's pawns now stand exactly as in the main line.} 6.Ngf3 Bd6 {The usual challenge to your bishop. [%cal Rd6f4]} 7.Bg3 {Keep the bishop, as always: from g3 it still watches e5. [%cal Bg3e5]} O-O 8.Bd3 {This is exactly the main-line position, reached in a different order – a transposition. Same setup, same plans: Ne5 and `f4`, or the `e4` break. [%cal Gf3e5,Gf2f4,Ge3e4]}",
+        "family": "mirror",
+        "keyIdea": "Different move order, same position: keep building your usual setup and you reach the main line.",
+        "contrast": "Black starts with ...Nf6 and ...e6 and holds back ...d5, but you play the same moves as always. By move 8 the position is exactly the main line, so the same plans apply. The London doesn't care about move order."
       }
     ]
   }
