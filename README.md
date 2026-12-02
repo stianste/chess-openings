@@ -44,9 +44,10 @@ piece icons. The text is scanned automatically for:
 - piece moves and castling: `Nf3`, `Bxc6+`, `O-O`
 - Black's reply directly after a numbered White move: `3.exd5 cxd5`
 
-A bare pawn move such as `d4` is never detected, because it looks like a square. Wrap it
-in backticks to mark it as a move: `` `d4` `` is White's, `` `...c5` `` is Black's. Anything
-else in backticks that is not a move is shown as plain text without the backticks.
+A bare pawn move such as `d4` is never detected, because it looks like a square. Wrap
+it in backticks to mark it as a move: `` `d4` `` is White's, `` `...c5` `` is Black's.
+Anything else in backticks that is not a move is shown as plain text without the
+backticks.
 
 ## Board annotations
 
@@ -59,18 +60,13 @@ example `{Black hits the centre. [%cal Gc6d5,Rf5e4] [%csl Yd4]}`:
 Colour meanings: **G** a plan, **R** a threat, **B** support, **Y** a key square. The
 drawings appear on the board right after the move they are attached to, and the commands
 are stripped from the comment text. They can be turned off with the **Arrows** button or
-the `A` key (the choice is remembered).
+the `A` key (the choice is remembered). The toggle only affects the main board in Learn
+mode: the map's mini-boards, the 💡 hint arrow and Explore's previews always show.
 
 In *Practice* and *Drill* the learner's next repertoire move shows as "?" in the comments
 and the line name, and its arrow is left out. On the learner's turn that is the move to
 find; while the opponent's reply is pending, it is the learner's move after that reply.
 *Study* and reviewing a finished line show everything.
-
-Run the tests with:
-
-```sh
-node --test 'tests/*.test.js'
-```
 
 ## Data
 
@@ -94,8 +90,8 @@ A course has:
 - `ideas` – what stays true whatever the opponent does, shown as "In every line"
 - `lines` – each with a `name` and a `pgn`. Never reorder them: saved progress is keyed
   by a line's position in this list.
-- `map` (required) – "How the lines differ": a framing `question` and the `families`, the main
-  choices the opponent can make. Each family has:
+- `map` (required) – "How the lines differ": a framing `question` and the `families`,
+  the main choices the opponent can make. Each family has:
   - `id` – lines name their family with this
   - `name` – the choice with its defining move, e.g. `Push past it – 3.e5`
   - `moves` – PGN up to the family's characteristic position, without comments. It is
@@ -112,10 +108,10 @@ Every line also has:
   changes, shown on the map and at the start of Study
 
 A family's characteristic position (after its `moves`) must occur somewhere in every one
-of its lines. Positions are compared, not move orders, so transpositions count. `node --test 'tests/*.test.js'` checks
-these rules.
+of its lines. Positions are compared, not move orders, so transpositions count. The tests
+(see below) check these rules.
 
-### Validating
+### Validating and tests
 
 Validate after every edit. This checks that the moves are legal and that your side never
 has two different repertoire moves in the same position:
@@ -126,6 +122,13 @@ python3 tools/validate_courses.py
 ```
 
 Without a global install: `uv run --no-project --with chess python3 tools/validate_courses.py`.
+
+Then run the tests. They cover the notation and annotation logic and the course rules
+above: legal moves, families and their positions, and annotations that parse cleanly.
+
+```sh
+node --test 'tests/*.test.js'
+```
 
 Also check that every line ends in a position reached in at least 10 Lichess master
 games (needs internet; run it whenever course moves change):

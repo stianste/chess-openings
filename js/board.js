@@ -236,12 +236,7 @@
         let img = cell.querySelector('img.piece');
         if (piece) {
           const src = pieceSrc(piece);
-          if (!img) {
-            img = document.createElement('img');
-            img.className = 'piece';
-            img.draggable = false;
-            cell.appendChild(img);
-          }
+          if (!img) img = cell.appendChild(pieceImage(piece));
           if (img.getAttribute('src') !== src) img.setAttribute('src', src);
           img.classList.toggle('dragging', !!this.drag && this.drag.from === name && this.drag.active);
         } else if (img) {

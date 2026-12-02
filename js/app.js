@@ -74,6 +74,10 @@
    * Board + shared opening card
    * ------------------------------------------------------------------ */
   let mode = 'explore';
+
+  // Blue marks arrows the user asked for: the 💡 hint and the Lichess explorer's previews.
+  const HINT_ARROW_COLOR = '#1b5fa8';
+
   const board = new Board($('board'), {
     onMove: (from, to) => (mode === 'explore' ? explore.userMove(from, to) : learn.userMove(from, to)),
     movable: () => (mode === 'explore' ? 'any' : learn.movable()),
@@ -296,7 +300,7 @@
       });
       $('lx-result').addEventListener('mouseover', (e) => {
         const row = e.target.closest('.lx-row');
-        if (row) board.arrows([{ from: row.dataset.uci.slice(0, 2), to: row.dataset.uci.slice(2, 4), color: '#1b5fa8' }]);
+        if (row) board.arrows([{ from: row.dataset.uci.slice(0, 2), to: row.dataset.uci.slice(2, 4), color: HINT_ARROW_COLOR }]);
       });
       $('lx-result').addEventListener('mouseleave', () => board.arrows([]));
     },
@@ -366,7 +370,6 @@
    * ------------------------------------------------------------------ */
   const REPLY_DELAY_MS = 450;
   const ANNOTATED_REPLY_DELAY_MS = 1500;
-  const HINT_ARROW_COLOR = '#1b5fa8';
 
   let moveAnnotationsOn = store.get('arrows', true);
 
