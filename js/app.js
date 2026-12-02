@@ -120,6 +120,9 @@
       if (d.inBook) {
         status.textContent = 'In book';
         status.className = 'status book';
+      } else if (mode === 'learn') {
+        status.textContent = 'Course line';
+        status.className = 'status book';
       } else {
         status.textContent = `Past the named openings since ${moveLabel(d.leftAt, sans[d.leftAt])}`;
         status.className = 'status out';
