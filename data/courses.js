@@ -142,6 +142,67 @@ window.COURSES = [
     ]
   },
   {
+    "id": "london-basics",
+    "name": "London Basics",
+    "level": "basics",
+    "advancedCourse": "london",
+    "side": "white",
+    "eco": "D02 / A46 / A48",
+    "summary": "The London setup and the dangers to watch. You play `d4`, Bf4, `e3`, `c3`, the knights out and castle against almost anything Black does. Three short lines show the setup and the one adjustment each of Black's plans needs.",
+    "ideas": [
+      "Your first two moves are always `d4` and Bf4: the bishop gets out before `e3` would shut it in behind your own pawn.",
+      "When Black hits d4 with ...c5, build the pawn triangle: `e3` first, then `c3`. With pawns on c3 and e3 both guarding d4, your centre stays rock solid.",
+      "With your bishop gone from c1, nothing guards b2. Keep an eye on it whenever Black's queen can reach b6.",
+      "Don't trade off your bishop on f4 yourself. When Black challenges or chases it, step back and keep it."
+    ],
+    "map": {
+      "question": "You always build the same setup. Black's choice decides your one adjustment.",
+      "families": [
+        {
+          "id": "mirror",
+          "name": "Black mirrors you – ...e6 and ...Bd6",
+          "moves": "1.d4 d5 2.Bf4 Nf6 3.e3 c5 4.c3 Nc6 5.Nd2 e6 6.Ngf3 Bd6 7.Bg3",
+          "text": "Black copies your d- and e-pawns, which shuts in Black's own bishop on c8. Your adjustment: answer ...Bd6 with Bg3 and keep your bishop. Then Bd3, castle, and pick a plan. [%cal Bg3e5,Gf1d3]"
+        },
+        {
+          "id": "queen-b6",
+          "name": "Early attack – ...c5 and ...Qb6",
+          "moves": "1.d4 d5 2.Bf4 c5 3.e3 Nc6 4.c3 Qb6",
+          "text": "Black attacks at once: ...c5 hits d4, and the queen hits b2, which your bishop stopped guarding when it left c1. Your adjustment: Qb3, guarding b2 and offering a queen trade. [%cal Rb6b2,Gd1b3]"
+        },
+        {
+          "id": "kings-indian",
+          "name": "King's Indian setup – 2...g6",
+          "moves": "1.d4 Nf6 2.Bf4 g6",
+          "text": "Black heads for ...Bg7 and ...d6 instead of ...d5, letting you have the centre and hitting it later with ...c5 or ...e5. Your adjustment: `h3`, so your bishop can retreat to h2 when ...Nh5 chases it. Expect a slower, calmer game. [%cal Rf6h5,Gh2h3]"
+        }
+      ]
+    },
+    "lines": [
+      {
+        "name": "vs ...d5 – the main setup",
+        "pgn": "1.d4 d5 2.Bf4 {Bishop out first, while its road is open. Now `e3` can follow without shutting it in. [%cal Ge2e3]} Nf6 3.e3 c5 {Black attacks your pawn on d4. [%cal Rc5d4]} 4.c3 {The pawn triangle c3–d4–e3 is complete: the pawns on c3 and e3 both protect d4, so it stays rock solid. [%cal Bc3d4,Be3d4]} Nc6 {More pressure on d4. [%cal Rc6d4]} 5.Nd2 {Your pawn stands on c3, so this knight comes out on d2 instead, where it covers e4. [%cal Bd2e4]} e6 {Black supports d5, but this shuts in Black's own bishop on c8 – the problem your early Bf4 avoided. [%cal Be6d5]} 6.Ngf3 {The other knight comes out, covering e5. [%cal Bf3e5]} Bd6 {Black's bishop challenges yours on f4 and offers a trade. [%cal Rd6f4]} 7.Bg3 {Keep your bishop: from g3 it still watches e5, the square Black needs for ...e5. If Black takes with ...Bxg3, `hxg3` opens the h-file for your rook. That's the basics. The plan from here: Bd3 and castle – the full London setup. Then attack with Ne5 and `f4`, or open the centre with `e4`. Against most other Black set-ups, aim for this same setup. [%cal Bg3e5]}",
+        "family": "mirror",
+        "keyIdea": "Build the c3–d4–e3 triangle, and keep your bishop with Bg3 when Black offers a trade.",
+        "contrast": "This is the London's home position: Black copies your d- and e-pawns, which shuts in Black's own bishop on c8. Unlike the ...Qb6 line, nothing needs a quick answer: you build the full setup and keep your bishop."
+      },
+      {
+        "name": "vs ...c5 and ...Qb6",
+        "pgn": "1.d4 d5 2.Bf4 c5 {An aggressive reply: Black attacks d4 at once. [%cal Rc5d4]} 3.e3 {The pawn on e3 backs up d4. [%cal Be3d4]} Nc6 {A second attacker on d4. [%cal Rc6d4]} 4.c3 {The pawn triangle: d4 is now held by two pawns. [%cal Bc3d4,Be3d4]} Qb6 {The queen hits b2, which your bishop stopped guarding when it left c1. [%cal Rb6b2]} 5.Qb3 {Your queen guards b2 and offers a trade. If ...Qxb3, `axb3` opens the a-file for your rook. That's the basics. The plan from here: if Black chases your queen, step back to a square that still guards b2 – c2, then c1. Then finish the setup: knights out, the other bishop out, and castle. [%cal Bb3b2,Rb3b6]}",
+        "family": "queen-b6",
+        "keyIdea": "Your bishop left b2 unguarded: when ...Qb6 attacks it, Qb3 guards it and offers a queen trade.",
+        "contrast": "Unlike the other lines, Black attacks at once with ...c5 and ...Qb6 instead of developing first. Your one adjustment is the queen: it guards b2, which your bishop left unguarded."
+      },
+      {
+        "name": "vs King's Indian setup",
+        "pgn": "1.d4 Nf6 2.Bf4 {Same start against ...Nf6: bishop out before `e3`.} g6 {Black prepares ...Bg7, a King's Indian setup: Black lets you have the centre now and attacks it later with pawns. [%cal Gf8g7]} 3.e3 Bg7 4.Nf3 {Your knight and bishop both watch e5, the square Black needs for ...e5. [%cal Bf3e5,Bf4e5]} O-O 5.Be2 {The bishop goes to e2, not d3: on d3, a later ...e5-e4 would hit it and your knight at once.} d6 {Black prepares ...e5, and ...Nh5 could chase your bishop from f4. [%cal Ge7e5,Rf6h5]} 6.h3 {Now your bishop can retreat to h2 if ...Nh5 comes, and from h2 it still watches e5. That's the basics. The plan from here: `c3`, Nbd2 and castle. When Black hits d4 with ...c5, the c3–d4–e3 triangle holds it. Keep an eye on b2. [%cal Gf4h2]}",
+        "family": "kings-indian",
+        "keyIdea": "Against ...g6, play `h3` so your bishop can retreat to h2 when ...Nh5 attacks it.",
+        "contrast": "Unlike the other lines, Black never puts a pawn on d5. Black hits back later with ...c5 or ...e5, and `h3` keeps your bishop safe from ...Nh5. Your other bishop goes to e2 instead of d3, and the game is slower and calmer."
+      }
+    ]
+  },
+  {
     "id": "caro-kann",
     "name": "Caro-Kann Defense",
     "level": "advanced",
