@@ -10,7 +10,8 @@ function loadCourses() {
   const source = fs.readFileSync(path.join(__dirname, '..', 'data', 'courses.js'), 'utf8');
   const sandbox = { window: {} };
   vm.runInNewContext(source, sandbox);
-  return sandbox.window.COURSES;
+  // The vm's arrays come from another realm, which strict deepEqual never equals ours: copy them over.
+  return structuredClone(sandbox.window.COURSES);
 }
 
 const rawCommentsIn = (pgn) => [...pgn.matchAll(/\{([^}]*)\}/g)].map((match) => match[1]);
@@ -34,25 +35,42 @@ test('no comment shows a raw [% command', () => {
   });
 });
 
-
 const isNonEmptyString = (value) => typeof value === 'string' && value.trim() !== '';
 
 const positionKey = (fen) => fen.split(' ').slice(0, 3).join(' ');
 
-function positionKeysAfter(pgn) {
+const START_POSITION_KEY = positionKey(new Chess().fen());
+
+// chess.js 0.10.3 returns null for an illegal move instead of throwing, so the replay stops there and names it.
+function replay(pgn) {
   const chess = new Chess();
-  const keys = new Set([positionKey(chess.fen())]);
-  Notation.parseLine(pgn).forEach((move) => {
-    chess.move(move.san);
-    keys.add(positionKey(chess.fen()));
-  });
-  return keys;
+  const positionKeys = [positionKey(chess.fen())];
+
+  for (const { san } of Notation.parseLine(pgn)) {
+    if (chess.move(san) === null) return { positionKeys, illegalMove: san };
+    positionKeys.push(positionKey(chess.fen()));
+  }
+  return { positionKeys };
 }
 
-function finalPositionKey(pgn) {
-  const chess = new Chess();
-  Notation.parseLine(pgn).forEach((move) => chess.move(move.san));
-  return positionKey(chess.fen());
+const finalPositionKey = (pgn) => replay(pgn).positionKeys.at(-1);
+
+function lineMoveProblems(course) {
+  return course.lines
+    .map((line) => ({ line, illegalMove: replay(line.pgn).illegalMove }))
+    .filter(({ illegalMove }) => illegalMove)
+    .map(({ line, illegalMove }) => `${course.id} / ${line.name}: illegal move ${illegalMove}`);
+}
+
+function familyMoveProblems(course) {
+  return course.map.families.flatMap((family) => {
+    const where = `${course.id}: family ${family.id}`;
+    const { positionKeys, illegalMove } = replay(family.moves);
+
+    if (illegalMove) return [`${where}: illegal move ${illegalMove}`];
+    if (positionKeys.at(-1) === START_POSITION_KEY) return [`${where}: moves never leave the start position`];
+    return [];
+  });
 }
 
 function familyPositionProblems(course) {
@@ -60,12 +78,17 @@ function familyPositionProblems(course) {
     const familyKey = finalPositionKey(family.moves);
     return course.lines
       .filter((line) => line.family === family.id)
-      .filter((line) => !positionKeysAfter(line.pgn).has(familyKey))
+      .filter((line) => !replay(line.pgn).positionKeys.includes(familyKey))
       .map((line) => `${course.id}: family ${family.id} position missing from line ${line.name}`);
   });
 }
 
-const coursesWithoutMap = (courses) => [...courses].filter((course) => !course.map).map((course) => course.id);
+function withFirstFamilyMoves(course, moves) {
+  const [first, ...rest] = course.map.families;
+  return { ...course, map: { ...course.map, families: [{ ...first, moves }, ...rest] } };
+}
+
+const coursesWithoutMap = (courses) => courses.filter((course) => !course.map).map((course) => course.id);
 
 test('every course has a map', () => {
   assert.deepEqual(coursesWithoutMap(loadCourses()), []);
@@ -100,8 +123,39 @@ test('every family has at least one line', () => {
 
 test('each family position occurs in every one of its lines', () => {
   loadCourses().forEach((course) => {
-    assert.deepEqual([...familyPositionProblems(course)], []);
+    assert.deepEqual(familyPositionProblems(course), []);
   });
+});
+
+test('every line move is legal', () => {
+  loadCourses().forEach((course) => {
+    assert.deepEqual(lineMoveProblems(course), []);
+  });
+});
+
+test('every family move is legal and the moves leave the start position', () => {
+  loadCourses().forEach((course) => {
+    assert.deepEqual(familyMoveProblems(course), []);
+  });
+});
+
+test('the move checks catch a typo and an empty family', () => {
+  const course = loadCourses()[0];
+  const [family] = course.map.families;
+  const [line] = course.lines;
+
+  assert.deepEqual(
+    familyMoveProblems(withFirstFamilyMoves(course, '1.e4 c6 2.d4 d5 3.Nc4')),
+    [`${course.id}: family ${family.id}: illegal move Nc4`],
+  );
+  assert.deepEqual(
+    familyMoveProblems(withFirstFamilyMoves(course, '')),
+    [`${course.id}: family ${family.id}: moves never leave the start position`],
+  );
+  assert.deepEqual(
+    lineMoveProblems({ ...course, lines: [{ ...line, pgn: '1.e4 c6 2.d4 d5 3.Nc4' }] }),
+    [`${course.id} / ${line.name}: illegal move Nc4`],
+  );
 });
 
 test('family text annotations parse without errors', () => {
