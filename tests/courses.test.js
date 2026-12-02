@@ -181,11 +181,25 @@ function basicsPrefixProblems(course, courses) {
     .map((line) => `${course.id} / ${line.name}: not the start of any line in ${course.advancedCourse}`);
 }
 
+const PLAN_MARKER = 'The plan from here';
+
 const learnerMovesLast = (course, line) => {
   const lastIndex = Notation.parseLine(line.pgn).length - 1;
   const learnerParity = course.side === 'white' ? 0 : 1;
   return lastIndex % 2 === learnerParity;
 };
+
+function basicsEndingProblems(course) {
+  return course.lines.flatMap((line) => {
+    const where = `${course.id} / ${line.name}`;
+    const lastComment = Notation.parseLine(line.pgn).at(-1).comment;
+
+    return [
+      ...(learnerMovesLast(course, line) ? [] : [`${where}: ends on the opponent's move`]),
+      ...(lastComment.includes(PLAN_MARKER) ? [] : [`${where}: last comment has no "${PLAN_MARKER}"`]),
+    ];
+  });
+}
 
 test('every course has a level', () => {
   loadCourses().forEach((course) => {
@@ -216,11 +230,7 @@ test('every Basics line is the start of a line in its Advanced course', () => {
 
 test("every Basics line ends on the learner's move, with the plan from here", () => {
   basicsCourses(loadCourses()).forEach((course) => {
-    course.lines.forEach((line) => {
-      const where = `${course.id} / ${line.name}`;
-      assert.ok(learnerMovesLast(course, line), `${where}: ends on the opponent's move`);
-      assert.ok(isNonEmptyString(Notation.parseLine(line.pgn).at(-1).comment), `${where}: last move has no comment`);
-    });
+    assert.deepEqual(basicsEndingProblems(course), []);
   });
 });
 
@@ -235,4 +245,14 @@ test('the prefix check catches a line that leaves the Advanced course', () => {
   };
 
   assert.deepEqual(basicsPrefixProblems(offBook, courses), ['test-basics / Off book: not the start of any line in caro-kann']);
+});
+
+test('the plan check catches a Basics line that ends without the plan', () => {
+  const cutShort = {
+    id: 'test-basics',
+    side: 'black',
+    lines: [{ name: 'Cut short', pgn: '1.e4 c6 2.d4 d5 {The point: ...d5 attacks the pawn on e4.}' }],
+  };
+
+  assert.deepEqual(basicsEndingProblems(cutShort), ['test-basics / Cut short: last comment has no "The plan from here"']);
 });

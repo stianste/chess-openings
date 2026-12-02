@@ -19,7 +19,7 @@ window.COURSES = [
     "ideas": [
       "1...c6 prepares 2...d5, which attacks White's pawn on e4. How White deals with that attack decides the line.",
       "Get the c8-bishop out – to f5 or g4 – before ...e6, which would shut it in.",
-      "Then ...e6, knights out, the f8-bishop out, and castle. Black's pawns stay healthy, so there is nothing for White to attack."
+      "Then ...e6, knights out, the f8-bishop out, and castle. Black's pawns stay healthy, so White has no weak pawn to aim at."
     ],
     "map": {
       "question": "Black attacks White's `e4` with ...d5. What does White do about it?",

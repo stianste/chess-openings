@@ -588,7 +588,7 @@
         </div>`;
       };
       const sectionHtml = ({ level, heading }) =>
-        `<h2 class="course-section">${heading}</h2>` + COURSES.filter((c) => c.level === level).map(courseCardHtml).join('');
+        `<h2 class="course-section">${heading}</h2>` + COURSES.filter((c) => (c.level || 'advanced') === level).map(courseCardHtml).join('');
 
       $('learn-courses').innerHTML = COURSE_SECTIONS.map(sectionHtml).join('') +
         `<div class="muted small-text">A line counts as learned after two clean (mistake-free) runs in a row. Progress is saved in this browser.</div>`;
