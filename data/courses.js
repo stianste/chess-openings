@@ -270,6 +270,53 @@ window.COURSES = [
     ]
   },
   {
+    "id": "traps-white",
+    "name": "Traps as White",
+    "level": "traps",
+    "side": "white",
+    "eco": "A40",
+    "summary": "Some players answer 1.d4 with the Englund Gambit, 1...e5: Black gives away a pawn to set traps. You take the pawn and guard it with Nf3 and 4.Bf4, the London's own move. Black's queen then checks and grabs b2, and two short lines show Black's next trick and the calm answer that leaves you clearly better.",
+    "ideas": [
+      "Take the gambit pawn and guard it: Nf3 and Bf4, the London's own bishop move, both protect e5.",
+      "When ...Qb4+ checks, block with Bd2: the bishop escapes from f4 and attacks the queen at the same time.",
+      "After ...Qxb2, bring out the knight with Nc3, not the bishop to c3: the bishop must stay on d2 to guard c1.",
+      "Black's queen is far from home on b2. Moves that attack her gain you time to bring out your pieces."
+    ],
+    "map": {
+      "question": "Black gave up a pawn, then took b2 with the queen. What is Black's next trick?",
+      "families": [
+        {
+          "id": "pin",
+          "name": "Pin the knight – 6...Bb4",
+          "moves": "1.d4 e5 2.dxe5 Nc6 3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2 Qxb2 6.Nc3 Bb4",
+          "text": "Black's bishop pins your knight on c3 and attacks it a second time. Hit the queen first with Rb1, so Black has to look after her. [%cal Rb4c3,Ga1b1]"
+        },
+        {
+          "id": "jump",
+          "name": "Jump at c2 – 6...Nb4",
+          "moves": "1.d4 e5 2.dxe5 Nc6 3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2 Qxb2 6.Nc3 Nb4",
+          "text": "Black's knight heads for c2, where ...Nxc2+ would fork your king and rook. Guard c2 with Nd4, then chase the queen with Rb1. [%cal Rb4c2,Gf3d4]"
+        }
+      ]
+    },
+    "lines": [
+      {
+        "name": "Englund Gambit – 6...Bb4",
+        "pgn": "1.d4 {Your usual first move.} e5 {The Englund Gambit: Black offers a pawn, hoping you fall into a trap. Taking it is fine, as long as you know the tricks.} 2.dxe5 {You win a pawn. Now hold on to it.} Nc6 {The knight attacks your pawn on e5. [%cal Rc6e5]} 3.Nf3 {Your knight guards e5 and comes out at the same time. [%cal Bf3e5]} Qe7 {The queen adds a second attacker on e5, and from e7 she can jump to b4 with check. [%cal Re7e5]} 4.Bf4 {The London's own move: the bishop comes out and guards e5 a second time. But with the bishop gone from c1, nothing guards b2. [%cal Bf4e5]} Qb4+ {Check! The queen also attacks your bishop on f4 and the pawn on b2. [%cal Rb4e1,Rb4f4,Rb4b2]} 5.Bd2 {The bishop steps back to block the check, and it attacks the queen too. [%cal Rd2b4]} Qxb2 {Black grabs b2 and attacks your rook on a1. Here comes the trap: 6.Bc3?? hits the queen, but runs into 6...Bb4! 7.Qd2 Bxc3 8.Qxc3 Qc1#. [%cal Rb2a1,Rb2c1]} 6.Nc3 {The knight comes out, and with b1 empty your queen now guards the rook on a1. Your bishop stays on d2 and guards c1, so Black's queen can't mate you there. [%cal Bd1a1,Bd2c1]} Bb4 {The bishop pins your knight to the bishop behind it. Your knight is attacked twice and guarded once, so ...Bxc3 is coming. Before you defend, look at Black's queen. [%cal Rb4c3,Rb2c3]} 7.Rb1 {The rook attacks Black's queen, which has few squares left, so Black has to look after her before grabbing your knight. Your pieces are coming out fast while Black's queen is far from home: you're clearly better. The plan from here: keep developing with threats. If the queen runs to a3, Nd5 jumps in, hitting the bishop on b4 and eyeing c7 for a fork. Then castle. [%cal Rb1b2]}",
+        "family": "pin",
+        "keyIdea": "Against the pin ...Bb4, attack the queen with Rb1 instead of defending the knight.",
+        "contrast": "Black's bishop pins your knight on c3 and attacks it twice. Instead of defending it, you attack the queen with Rb1, and Black has to look after her first."
+      },
+      {
+        "name": "Englund Gambit – 6...Nb4",
+        "pgn": "1.d4 {Your usual first move.} e5 {The Englund Gambit: Black offers a pawn, hoping you fall into a trap. Taking it is fine, as long as you know the tricks.} 2.dxe5 {You win a pawn. Now hold on to it.} Nc6 {The knight attacks your pawn on e5. [%cal Rc6e5]} 3.Nf3 {Your knight guards e5 and comes out at the same time. [%cal Bf3e5]} Qe7 {The queen adds a second attacker on e5, and from e7 she can jump to b4 with check. [%cal Re7e5]} 4.Bf4 {The London's own move: the bishop comes out and guards e5 a second time. But with the bishop gone from c1, nothing guards b2. [%cal Bf4e5]} Qb4+ {Check! The queen also attacks your bishop on f4 and the pawn on b2. [%cal Rb4e1,Rb4f4,Rb4b2]} 5.Bd2 {The bishop steps back to block the check, and it attacks the queen too. [%cal Rd2b4]} Qxb2 {Black grabs b2 and attacks your rook on a1. Here comes the trap: 6.Bc3?? hits the queen, but runs into 6...Bb4! 7.Qd2 Bxc3 8.Qxc3 Qc1#. [%cal Rb2a1,Rb2c1]} 6.Nc3 {The knight comes out, and with b1 empty your queen now guards the rook on a1. Your bishop stays on d2 and guards c1, so Black's queen can't mate you there. [%cal Bd1a1,Bd2c1]} Nb4 {The knight jumps toward c2. Your pawn there is attacked twice, by the knight and the queen, and guarded only by your queen: ...Nxc2+ would fork your king and rook. A natural move like 7.e4?? loses to exactly that. [%cal Rb4c2,Rb2c2]} 7.Nd4 {The knight guards c2, so the fork is off. Your pieces are coming out fast while Black's queen is far from home: you're clearly better. The plan from here: Rb1 to chase the queen, then move your e-pawn, bring out your other bishop, and castle. [%cal Bd4c2,Ga1b1]}",
+        "family": "jump",
+        "keyIdea": "Against ...Nb4, guard c2 with Nd4, so the knight can't fork your king and rook.",
+        "contrast": "Here Black's knight, not the bishop, comes to b4. It aims at c2 to fork your king and rook, so you guard c2 with Nd4 first. Chasing the queen with Rb1 comes next."
+      }
+    ]
+  },
+  {
     "id": "caro-kann",
     "name": "Caro-Kann Defense",
     "level": "advanced",

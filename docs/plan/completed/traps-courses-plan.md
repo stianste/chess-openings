@@ -10,7 +10,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-02-traps-courses-design.md`. Read it first: the Content section holds every move, family, showcase and engine number this plan refers to.
 
-**Status:** Task 1 done (Traps section, checks, Traps as Black). Task 2 next.
+**Status:** done. Traps as Black and Traps as White are live.
 
 ## Global Constraints
 
@@ -94,7 +94,7 @@
 **Interfaces:**
 - Consumes: `level: "traps"` and the checks from Task 1.
 
-- [ ] **Step 1:** Add the `traps-white` course: `side: "white"`, `eco: "A40"`, the spec's map question, and two families:
+- [x] **Step 1:** Add the `traps-white` course: `side: "white"`, `eco: "A40"`, the spec's map question, and two families:
 
   | id | name | moves |
   |---|---|---|
@@ -102,8 +102,8 @@
   | `jump` | Jump at c2 – 6...Nb4 | `1.d4 e5 2.dxe5 Nc6 3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2 Qxb2 6.Nc3 Nb4` |
 
   Two lines, in this order: `Englund Gambit – 6...Bb4` (pin, ends 7.Rb1) and `Englund Gambit – 6...Nb4` (jump, ends 7.Nd4). The summary says 4.Bf4 is the London's own move. Showcases: 6.Bc3?? Bb4! 7.Qd2 Bxc3 8.Qxc3 Qc1#, and 7.e4?? Nxc2+ forking king and rook.
-- [ ] **Step 2:** Run all three checks. Expected: pass. The tool shows *Traps as White* at ≈ +2.18 (6...Bb4) and ≈ +2.71 (6...Nb4) for you.
-- [ ] **Step 3:** Set this plan's status to done, tick the boxes, `git mv` it to `docs/plan/completed/`, and commit `feat: Traps as White course` together with the move. Push. Tell the user what to look at on the hosted site:
+- [x] **Step 2:** Run all three checks. Expected: pass. The tool shows *Traps as White* at ≈ +2.18 (6...Bb4) and ≈ +2.71 (6...Nb4) for you.
+- [x] **Step 3:** Set this plan's status to done, tick the boxes, `git mv` it to `docs/plan/completed/`, and commit `feat: Traps as White course` together with the move. Push. Tell the user what to look at on the hosted site:
   - the course list with three sections, on a phone too
   - Practice in each trap line, including the mating move `Qh4#`
   - the red-arrow showcases in Study
