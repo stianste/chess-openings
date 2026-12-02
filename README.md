@@ -90,7 +90,7 @@ A course has:
 - `ideas` – what stays true whatever the opponent does, shown as "In every line"
 - `lines` – each with a `name` and a `pgn`. Never reorder them: saved progress is keyed
   by a line's position in this list.
-- `map` – "How the lines differ": a framing `question` and the `families`, the main
+- `map` (required) – "How the lines differ": a framing `question` and the `families`, the main
   choices the opponent can make. Each family has:
   - `id` – lines name their family with this
   - `name` – the choice with its defining move, e.g. `Push past it – 3.e5`
@@ -99,7 +99,7 @@ A course has:
   - `text` – 1–3 sentences on what the choice means. Arrows and circles in it
     (`[%cal …]`, `[%csl …]`) are drawn on the mini-board.
 
-In a course with a `map`, every line also has:
+Every line also has:
 
 - `family` – the `id` of its family
 - `keyIdea` – one short sentence, shown under the line on the map, in Study, and as
@@ -108,8 +108,7 @@ In a course with a `map`, every line also has:
   changes, shown on the map and at the start of Study
 
 A family's characteristic position (after its `moves`) must occur somewhere in every one
-of its lines. Positions are compared, not move orders, so transpositions count. Courses
-without a `map` show a flat list of lines instead. `node --test 'tests/*.test.js'` checks
+of its lines. Positions are compared, not move orders, so transpositions count. `node --test 'tests/*.test.js'` checks
 these rules.
 
 ### Validating

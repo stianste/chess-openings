@@ -404,21 +404,6 @@
     <button class="small" data-act="practice" data-i="${lineIdx}">Practice</button>
   </div>`;
 
-  function lineListRowHtml(course, line, lineIdx) {
-    const preview = line.moves.slice(0, 8).map((m, k) => Notation.plyMoveHtml(k, m.san, k % 2 === 0)).join(' ') + (line.moves.length > 8 ? ' …' : '');
-    const cleanRuns = cleanRunsText(course, lineIdx);
-    return `<div class="line-row">
-      <div><div class="ln">${learnedTickHtml(course, lineIdx)}${Notation.proseHtml(line.name)}</div>
-      <div class="lm">${preview}${cleanRuns ? ` · ${cleanRuns}` : ''}</div></div>
-      ${lineActionsHtml(lineIdx)}
-    </div>`;
-  }
-
-  function lineListCardHtml(course) {
-    const rows = course.lines.map((line, lineIdx) => lineListRowHtml(course, line, lineIdx)).join('');
-    return `<div class="card"><div class="card-head"><h2>Lines</h2></div>${rows}</div>`;
-  }
-
   const keyIdeaHtml = (keyIdea) => `<div class="key-idea"><b>Key idea:</b> ${Notation.proseHtml(keyIdea)}</div>`;
 
   function mapLineRowHtml(course, { line, lineIdx }) {
@@ -477,9 +462,7 @@
     });
   }
 
-  const STUDY_INTRO = 'Step through the line with ▶ / → and read the explanations. Click any move to jump.';
-
-  const studyIntroHtml = (line) => (line.contrast ? Notation.proseHtml(line.contrast) : STUDY_INTRO);
+  const studyIntroHtml = (line) => Notation.proseHtml(line.contrast);
 
   // On phones the course list and course pages hide the idle board, so a new session brings it back into view.
   const NARROW_VIEWPORT = window.matchMedia('(max-width: 900px)');
@@ -510,7 +493,7 @@
         <div class="ov-card" role="dialog" aria-label="Line complete">
           <div class="ov-title">${clean ? '🎉 Perfect!' : '✔ Line complete'}</div>
           <div class="ov-line">${Notation.proseHtml(lr.line().name)}</div>
-          ${lr.line().keyIdea ? `<div class="ov-remember">Remember: ${Notation.proseHtml(lr.line().keyIdea)}</div>` : ''}
+          <div class="ov-remember">Remember: ${Notation.proseHtml(lr.line().keyIdea)}</div>
           <div class="ov-stat">${status}</div>
           <div class="ov-stat">${learnedCount}/${c.lines.length} lines learned${s.tally.lines > 1 ? ` · this session: ${s.tally.lines} lines, ${s.tally.perfect} perfect` : ''}</div>
           ${allLearned ? '<div class="ov-stat"><b>Every line in this course is learned – keep drilling to stay sharp!</b></div>' : ''}
@@ -590,9 +573,9 @@
           <div class="session-actions"><button class="primary" data-act="drill">▶ Drill all lines</button></div>
         </div>
         <div class="card"><div class="card-head"><h2>In every line</h2></div><ul class="ideas">${c.ideas.map((x) => `<li>${Notation.proseHtml(x)}</li>`).join('')}</ul></div>
-        ${c.map ? courseMapCardHtml(c) : lineListCardHtml(c)}`;
+        ${courseMapCardHtml(c)}`;
 
-      if (c.map) drawFamilyBoards(c);
+      drawFamilyBoards(c);
     },
 
     start(type, lineIdx, drill) {
@@ -834,7 +817,7 @@
         <div class="card">
           <div class="card-head"><h2>${s.type === 'study' ? 'Study' : s.drill ? 'Drill' : 'Practice'}</h2>
             <span class="muted small-text">${s.drill && !s.done && s.type === 'practice' ? 'line hidden' : Notation.proseHtml(line.name, { mask })}</span></div>
-          ${s.type === 'study' && line.keyIdea ? keyIdeaHtml(line.keyIdea) : ''}
+          ${s.type === 'study' ? keyIdeaHtml(line.keyIdea) : ''}
           <div class="coach ${coach.cls}">${coach.html}</div>
           <div class="session-actions">${actions.join('')}</div>
         </div>

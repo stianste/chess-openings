@@ -34,7 +34,6 @@ test('no comment shows a raw [% command', () => {
   });
 });
 
-const mappedCourses = () => loadCourses().filter((course) => course.map);
 
 const isNonEmptyString = (value) => typeof value === 'string' && value.trim() !== '';
 
@@ -66,19 +65,21 @@ function familyPositionProblems(course) {
   });
 }
 
-test('the caro-kann course has a map', () => {
-  assert.ok(loadCourses().find((course) => course.id === 'caro-kann').map);
+const coursesWithoutMap = (courses) => [...courses].filter((course) => !course.map).map((course) => course.id);
+
+test('every course has a map', () => {
+  assert.deepEqual(coursesWithoutMap(loadCourses()), []);
 });
 
 test('family ids are unique within a course', () => {
-  mappedCourses().forEach((course) => {
+  loadCourses().forEach((course) => {
     const ids = course.map.families.map((family) => family.id);
     assert.equal(new Set(ids).size, ids.length, `${course.id}: duplicate family ids ${ids}`);
   });
 });
 
 test('every line names an existing family and has keyIdea and contrast', () => {
-  mappedCourses().forEach((course) => {
+  loadCourses().forEach((course) => {
     const familyIds = new Set(course.map.families.map((family) => family.id));
     course.lines.forEach((line) => {
       const where = `${course.id} / ${line.name}`;
@@ -90,7 +91,7 @@ test('every line names an existing family and has keyIdea and contrast', () => {
 });
 
 test('every family has at least one line', () => {
-  mappedCourses().forEach((course) => {
+  loadCourses().forEach((course) => {
     course.map.families.forEach((family) => {
       assert.ok(course.lines.some((line) => line.family === family.id), `${course.id}: ${family.id}`);
     });
@@ -98,13 +99,13 @@ test('every family has at least one line', () => {
 });
 
 test('each family position occurs in every one of its lines', () => {
-  mappedCourses().forEach((course) => {
+  loadCourses().forEach((course) => {
     assert.deepEqual([...familyPositionProblems(course)], []);
   });
 });
 
 test('family text annotations parse without errors', () => {
-  mappedCourses().forEach((course) => {
+  loadCourses().forEach((course) => {
     course.map.families.forEach((family) => {
       assert.deepEqual(Notation.parseAnnotations(family.text).errors, [], `${course.id} / ${family.id}`);
     });
