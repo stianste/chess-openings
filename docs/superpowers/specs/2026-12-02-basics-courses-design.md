@@ -33,8 +33,8 @@ line ✓) in a few sessions. The current courses are still there, clearly marked
 - No changes to the existing courses' lines, moves or text. They become "Advanced" by section
   only.
 - No locking. Advanced courses stay open at any time.
-- No new lines for club-level deviations (e.g. King's Indian setup against the London). Possible
-  later, not now.
+- No new lines for club-level deviations (e.g. the London played against your King's Indian).
+  Possible later, not now.
 - No Lichess club-rating data. Cut points are chosen by judgment (no token).
 
 ## Anti-goals
