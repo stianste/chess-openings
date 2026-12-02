@@ -110,47 +110,104 @@ window.COURSES = [
     "name": "King's Indian Defense",
     "side": "black",
     "eco": "E60–E99",
-    "summary": "A fighting defence to 1.d4. Black lets White build a big centre, fianchettoes the king's bishop, and then hits back with ...e5 (or ...c5), often leading to opposite-side attacks.",
+    "summary": "A fighting defence to 1.d4. Black lets White build a big pawn centre, castles behind the bishop on g7, and then hits back with ...e5 or ...c5 – often leading to races on opposite wings.",
     "ideas": [
-      "Setup: ...Nf6, ...g6, ...Bg7, ...d6 and ...O-O – then strike with ...e5 or ...c5.",
-      "When White closes the centre with `d5`, Black's knight goes to e8 or d7 and Black plays ...f5, attacking on the kingside.",
-      "White's plan is usually queenside expansion (`c5`, `b4`). The KID is a race: Black's kingside attack vs White's queenside play.",
-      "The g7-bishop is Black's best piece. Keep it! Even when it looks 'blocked' by the e5 pawn it defends the king and springs to life later.",
-      "Against the Exchange (`dxe5`) the position becomes an endgame-like middlegame; Black is fine if they use the d4 hole.",
-      "Against the Sämisch (`f3`) or Four Pawns (`f4`) Black should counter quickly in the centre with ...c5 or ...e5 before White consolidates."
+      "The setup never changes: ...Nf6, ...g6, ...Bg7, ...d6 and ...O-O. Black lets White take the centre on purpose, to hit it later.",
+      "Hit back at the centre with a pawn: ...e5 or ...c5 against the pawn on d4, or ...b5 against the pawn on c4.",
+      "The bishop on g7 is Black's best piece: it guards the castled king and aims down the long diagonal at d4 and b2. Don't swap it off lightly.",
+      "When White answers ...e5 by locking the centre with `d5`, each side attacks where its pawns point: Black on the kingside with ...f5, White on the queenside with `c5` and `b4`."
     ],
+    "map": {
+      "question": "Black lets White build a big centre and hits it later. How does White use it?",
+      "families": [
+        {
+          "id": "classical",
+          "name": "Develop normally – 5.Nf3 and 6.Be2",
+          "moves": "1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5",
+          "text": "The Classical: White just develops and gets ready to castle. Black's ...e5 hits d4, and sooner or later White must choose: lock the centre with `d5` and race on opposite wings, or trade on e5 and swap queens. [%cal Re5d4,Gd4d5]"
+        },
+        {
+          "id": "samisch",
+          "name": "Reinforce the centre, attack your king – 5.f3",
+          "moves": "1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.f3",
+          "text": "The pawn on f3 props up e4 and keeps Black's knight off g4. White follows with Be3, Qd2 and a pawn storm with `h4`, so Black must hit back fast on the queenside with ...b5. [%cal Bf3e4,Gh2h4,Gb7b5]"
+        },
+        {
+          "id": "four-pawns",
+          "name": "The biggest possible centre – 5.f4",
+          "moves": "1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.f4",
+          "text": "Four pawns side by side make a huge centre, but they are far ahead of White's pieces and hard to keep guarded. Black strikes at the base, the pawn on d4, with ...c5 as soon as possible. [%cal Gc7c5] [%csl Yd4]"
+        },
+        {
+          "id": "averbakh",
+          "name": "Make ...e5 awkward – 6.Bg5",
+          "moves": "1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Be2 O-O 6.Bg5",
+          "text": "Once the pawn on e7 moves, the bishop on g5 pins the knight on f6 to the queen, which makes ...e5 awkward. So Black strikes at d4 with ...c5 instead. [%cal Rg5d8,Gc7c5]"
+        },
+        {
+          "id": "fianchetto",
+          "name": "Quiet: White fianchettoes too – 5.g3",
+          "moves": "1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.Nf3 d6 5.g3",
+          "text": "White holds back `e4` and puts the bishop on g2, behind the pawn on g3 – a mirror of Black's bishop on g7. The game is slower: Black still strikes with ...e5, then adds ...c6 and the queen on b6 to press on d4 and b2. [%cal Gf1g2,Ge7e5]"
+        }
+      ]
+    },
     "lines": [
       {
         "name": "Classical – Mar del Plata (9.Ne1)",
-        "pgn": "1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 {The King's Indian setup.} 5.Nf3 O-O 6.Be2 e5 {The key break.} 7.O-O Nc6 {Pressure on d4 – asking White to decide.} 8.d5 Ne7 {Now the knight heads to the kingside.} 9.Ne1 {Preparing `f3` and a queenside expansion with `c5`.} Nd7 {Clearing the way for ...f5.} 10.Be3 f5 11.f3 f4 {Gaining space and preparing ...g5-`...g4`.} 12.Bf2 g5 {The famous kingside pawn storm. White attacks on the queenside – it's a race!}"
+        "pgn": "1.d4 Nf6 2.c4 g6 {Preparing ...Bg7.} 3.Nc3 Bg7 {From g7 the bishop guards Black's king and aims at the centre.} 4.e4 {White takes the whole centre with pawns on c4, d4 and e4. Black allows it on purpose, planning to hit it later. [%csl Yc4,Yd4,Ye4]} d6 {Guards e5, so White can't simply push `e5` to chase the knight. [%cal Bd6e5]} 5.Nf3 O-O 6.Be2 {The Classical: White simply develops and gets ready to castle.} e5 {The key strike, backed by the pawn on d6: the pawn hits d4. Sooner or later White must defend it, trade it, or push past with `d5`. [%cal Re5d4,Bd6e5]} 7.O-O {White castles and leaves the pawns facing each other: the knight and the queen guard the pawn on d4. [%cal Bf3d4,Bd1d4]} Nc6 {A second attacker on d4, asking White what to do about the pawn. [%cal Rc6d4]} 8.d5 {White pushes past, gaining space and kicking the knight. With the centre locked, a race begins: Black attacks the kingside, White the queenside. [%cal Rd5c6]} Ne7 {The knight steps back toward the kingside, where Black's attack will come with ...f5. [%cal Gf7f5]} 9.Ne1 {The knight heads for d3 to support the `c5` push, and makes room for `f3` to hold the pawn on e4. [%cal Ge1d3,Gc4c5]} Nd7 {Clears the f-pawn's path for ...f5. The knight also watches c5, slowing White's push. [%cal Gf7f5] [%csl Yc5]} 10.Be3 {The bishop develops and adds support for the `c5` push. [%cal Be3c5]} f5 {Black hits the pawn on e4: the kingside attack starts. [%cal Rf5e4]} 11.f3 {White props up the pawn on e4 with another pawn, so a pawn stays on e4 even after a trade. [%cal Bf3e4]} f4 {Gains kingside space and kicks the bishop on e3. Then ...g5 and ...g4 follow, to break open the pawns in front of White's king. [%cal Rf4e3,Gg6g4]} 12.Bf2 {The bishop steps back but still eyes c5, backing up White's queenside push. [%cal Bf2c5]} g5 {The famous pawn storm, heading for ...g4. Meanwhile White prepares `c5` on the queenside – it's a race! [%cal Gg5g4,Rc4c5]}",
+        "family": "classical",
+        "keyIdea": "After `d5` locks the centre it's a race: Black storms the kingside with ...f5-f4 and ...g5-g4, White pushes `c5`.",
+        "contrast": "White castles and only locks the centre with 8.d5 after ...Nc6, then spends a move on Ne1 to prepare `f3` and `c5`. Unlike the Bayonet's quick 9.b4, that gives Black time for the classic kingside storm with ...f5, ...f4 and ...g5."
       },
       {
         "name": "Classical – Bayonet Attack (9.b4)",
-        "pgn": "1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5 7.O-O Nc6 8.d5 Ne7 9.b4 {The Bayonet: White races on the queenside immediately.} Nh5 {Preparing ...f5 by moving the knight out of the f-pawn's way.} 10.Re1 f5 11.Ng5 Nf6 {Black keeps the `...f5`-`...f4` plan ready and contests e4.}"
+        "pgn": "1.d4 Nf6 2.c4 g6 {Preparing ...Bg7.} 3.Nc3 Bg7 {From g7 the bishop guards Black's king and aims at the centre.} 4.e4 {White takes the whole centre with pawns on c4, d4 and e4. Black allows it on purpose, planning to hit it later. [%csl Yc4,Yd4,Ye4]} d6 {Guards e5, so White can't simply push `e5` to chase the knight. [%cal Bd6e5]} 5.Nf3 O-O 6.Be2 {The Classical: White simply develops and gets ready to castle.} e5 {The key strike, backed by the pawn on d6: the pawn hits d4. Sooner or later White must defend it, trade it, or push past with `d5`. [%cal Re5d4,Bd6e5]} 7.O-O {White castles and leaves the pawns facing each other: the knight and the queen guard the pawn on d4. [%cal Bf3d4,Bd1d4]} Nc6 {A second attacker on d4, asking White what to do about the pawn. [%cal Rc6d4]} 8.d5 {White pushes past, gaining space and kicking the knight. With the centre locked, a race begins: Black attacks the kingside, White the queenside. [%cal Rd5c6]} Ne7 {The knight steps back toward the kingside, where Black's attack will come with ...f5. [%cal Gf7f5]} 9.b4 {The Bayonet: White starts the queenside race at once. The pawn on b4 backs up `c5`, which will open lines against Black's queenside. [%cal Gc4c5,Bb4c5]} Nh5 {The knight jumps to the edge to clear the f-pawn's path for ...f5. [%cal Gf7f5]} 10.Re1 {The rook frees f1, so the bishop on e2 has a safe square to drop back to if Black's knight attacks it. [%cal Ge2f1]} f5 {Black hits the pawn on e4: the kingside counterattack is under way. [%cal Rf5e4]} 11.Ng5 {Two ideas: the bishop on e2 now hits the knight on h5, and the knight on g5 eyes e6, a square ...f5 weakened. [%cal Re2h5,Rg5e6]} Nf6 {The knight steps out of the bishop's line and returns to the centre, adding pressure on the pawn on e4. [%cal Rf6e4]}",
+        "family": "classical",
+        "keyIdea": "White starts the queenside race at once with 9.b4; Black's ...Nh5 clears the way for ...f5.",
+        "contrast": "The same as the Mar del Plata until move 9, but White skips Ne1 and pushes 9.b4 to prepare `c5` straight away. Black's knight goes to h5 instead of d7, which clears the f-pawn's path for ...f5 just as fast."
       },
       {
         "name": "Petrosian System (7.d5)",
-        "pgn": "1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5 7.d5 {Closing the centre right away.} a5 {Slowing down White's `b4` queenside expansion.} 8.Bg5 {Pinning the knight to make ...f5 harder.} h6 9.Bh4 Na6 {The knight eyes c5 – a great outpost.} 10.Nd2 Qe8 {Unpinning, and preparing ...Nh7 and ...f5.}"
+        "pgn": "1.d4 Nf6 2.c4 g6 {Preparing ...Bg7.} 3.Nc3 Bg7 {From g7 the bishop guards Black's king and aims at the centre.} 4.e4 {White takes the whole centre with pawns on c4, d4 and e4. Black allows it on purpose, planning to hit it later. [%csl Yc4,Yd4,Ye4]} d6 {Guards e5, so White can't simply push `e5` to chase the knight. [%cal Bd6e5]} 5.Nf3 O-O 6.Be2 {The Classical: White simply develops and gets ready to castle.} e5 {The key strike, backed by the pawn on d6: the pawn hits d4. Sooner or later White must defend it, trade it, or push past with `d5`. [%cal Re5d4,Bd6e5]} 7.d5 {The Petrosian: White locks the centre at once, before castling, and plans to expand on the queenside with `b4` and `c5`. [%cal Gb2b4,Gc4c5]} a5 {Slows White's plan: now `b4` can be met by ...axb4. [%cal Ra5b4]} 8.Bg5 {Pins the knight: it can't move without exposing the queen behind it. That makes ...f5 hard to prepare, since the knight has to leave f6 first. [%cal Rg5d8]} h6 {Asking the bishop to decide: trade itself for the knight, or step back. [%cal Rh6g5]} 9.Bh4 {White keeps the pin. [%cal Rh4d8]} Na6 {Later this knight goes to c5, an outpost – a square where no White pawn can easily chase it away. From c5 it will also hit the pawn on e4. [%cal Ga6c5] [%csl Yc5]} 10.Nd2 {The knight steps back to guard the pawn on e4. Black's knight on f6 is still pinned, though. [%cal Bd2e4,Rh4d8]} Qe8 {The queen steps out of the pin, so the knight on f6 can move – usually to h7 – and make way for ...f5. [%cal Gf6h7,Gf7f5]}",
+        "family": "classical",
+        "keyIdea": "White locks the centre at once with 7.d5; ...a5 slows `b4`, so a knight can settle on c5.",
+        "contrast": "Unlike the Mar del Plata and Bayonet, White locks the centre with 7.d5 before castling and before ...Nc6. So the knight from b8 heads for c5 via a6 instead of going to the kingside, and the Bg5 pin must be broken with ...h6 and ...Qe8 before ...f5."
       },
       {
         "name": "Exchange Variation (7.dxe5)",
-        "pgn": "1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5 7.dxe5 {White trades queens hoping for a small endgame edge.} dxe5 8.Qxd8 Rxd8 9.Bg5 Re8 {Black is solid. Ideas: ...c6, ...Na6-c5, and the d4 hole for a knight.}"
+        "pgn": "1.d4 Nf6 2.c4 g6 {Preparing ...Bg7.} 3.Nc3 Bg7 {From g7 the bishop guards Black's king and aims at the centre.} 4.e4 {White takes the whole centre with pawns on c4, d4 and e4. Black allows it on purpose, planning to hit it later. [%csl Yc4,Yd4,Ye4]} d6 {Guards e5, so White can't simply push `e5` to chase the knight. [%cal Bd6e5]} 5.Nf3 O-O 6.Be2 {The Classical: White simply develops and gets ready to castle.} e5 {The key strike: the pawn hits d4. Sooner or later White must defend it, trade it, or push past with `d5`. [%cal Re5d4]} 7.dxe5 {White trades in the centre, and the queens can come off next. White hopes for a small, safe edge in a quiet game.} dxe5 {Taking back keeps a Black pawn on e5. Now the queens face each other on the open d-file.} 8.Qxd8 Rxd8 {With the queens gone, neither king is in danger. The fight is now about good squares for the pieces.} 9.Bg5 {Pins the knight on f6 to the rook on d8, and Nd5 next would attack it a second time. [%cal Rg5d8,Gc3d5]} Re8 {The rook leaves the pin and guards the pawn on e5. Later a knight can use d4 – a hole, since no White pawn can easily attack it. [%cal Be8e5] [%csl Yd4]}",
+        "family": "classical",
+        "keyIdea": "Queens come off early; Black is comfortable, keeps the pawn on e5 guarded and eyes the d4 hole.",
+        "contrast": "Unlike the other Classical lines, White doesn't lock the centre: 7.dxe5 trades pawns and then queens. With no queens there is no race against the kings; the fight is about squares, and d4 is a hole – no White pawn can easily attack it – that suits Black's knights."
       },
       {
         "name": "Sämisch Variation – Panno (6...Nc6)",
-        "pgn": "1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.f3 {The Sämisch: solid centre, prepares Be3, Qd2 and a kingside pawn storm.} O-O 6.Be3 Nc6 {The Panno: Black aims for ...a6 and ...b5, opening the queenside where White's king often goes.} 7.Nge2 a6 8.Qd2 Rb8 {Black is ready for ...b5. Don't wait – counterplay must come fast.}"
+        "pgn": "1.d4 Nf6 2.c4 g6 {Preparing ...Bg7.} 3.Nc3 Bg7 {From g7 the bishop guards Black's king and aims at the centre.} 4.e4 {White takes the whole centre with pawns on c4, d4 and e4. Black allows it on purpose, planning to hit it later. [%csl Yc4,Yd4,Ye4]} d6 {Guards e5, so White can't simply push `e5` to chase the knight. [%cal Bd6e5]} 5.f3 {The Sämisch: the pawn on f3 props up e4 and makes the centre rock solid. White plans Be3, Qd2 and a pawn storm against Black's king. [%cal Bf3e4,Gh2h4]} O-O 6.Be3 {Thanks to the pawn on f3, Black's knight can't use g4 to chase this bishop. [%cal Bf3g4]} Nc6 {The Panno: the knight hits d4, and Black prepares a pawn attack on the queenside, where it can open lines against White. [%cal Rc6d4]} 7.Nge2 {With f3 taken by a pawn, this knight develops to e2, where it guards d4. [%cal Be2d4]} a6 {A first step toward ...b5, but not enough on its own: after `cxb5` ...axb5 the knight on c3 could take the pawn on b5. [%cal Ba6b5,Rc3b5]} 8.Qd2 {The queen lines up behind the bishop. White's usual attack: Bh6 to trade off the bishop on g7, then `h4` and `h5` against Black's king. [%cal Ge3h6,Gh2h4]} Rb8 {The rook backs up the b-pawn, so ...b5 is ready. Black's counterplay must come fast, before White's attack does. [%cal Gb7b5]}",
+        "family": "samisch",
+        "keyIdea": "5.f3 makes the centre solid for a kingside attack, so Black hits back fast on the queenside with ...b5.",
+        "contrast": "Like the Four Pawns, White pushes the f-pawn, but `f3` is solid, not ambitious: it guards the pawn on e4 and keeps Black's knight off g4. White plans Be3, Qd2 and a kingside attack, so Black starts queenside counterplay at once with ...Nc6, ...a6 and ...b5."
       },
       {
         "name": "Four Pawns Attack",
-        "pgn": "1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.f4 {The Four Pawns: a huge but overextended centre.} O-O 6.Nf3 c5 {Strike immediately at the base of the centre.} 7.d5 e6 {Open the e-file to pressure White's pawns.} 8.Be2 exd5 9.cxd5 Re8 {Pressure on e4. Black's ideas include ...b5 and ...Bg4.}"
+        "pgn": "1.d4 Nf6 2.c4 g6 {Preparing ...Bg7.} 3.Nc3 Bg7 {From g7 the bishop guards Black's king and aims at the centre.} 4.e4 {White takes the whole centre with pawns on c4, d4 and e4. Black allows it on purpose, planning to hit it later. [%csl Yc4,Yd4,Ye4]} d6 {Guards e5, so White can't simply push `e5` to chase the knight. [%cal Bd6e5]} 5.f4 {The Four Pawns: White grabs as much of the centre as possible. It looks scary, but the pawns are far ahead of White's pieces and hard to keep guarded. [%csl Yc4,Yd4,Ye4,Yf4]} O-O 6.Nf3 {The knight develops and guards the pawn on d4. [%cal Bf3d4]} c5 {Strike at once: the pawn hits d4, the base of White's centre, before White's pieces catch up. [%cal Rc5d4]} 7.d5 {White pushes past and grabs even more space. Now the pawn on d5 is the one to challenge. [%csl Yd5]} e6 {Challenging d5 to open the e-file, where White's pawn on e4 will be exposed. [%cal Re6d5]} 8.Be2 exd5 9.cxd5 {White keeps the pawn on e4, but now no Black pawn stands in front of it on the e-file. [%csl Ye4]} Re8 {The rook and the knight both hit the pawn on e4, which only the knight on c3 guards. White usually pushes it at once or guards it again. [%cal Re8e4,Rf6e4,Bc3e4]}",
+        "family": "four-pawns",
+        "keyIdea": "Against the huge centre, hit d4 with ...c5 at once, then open the e-file against the pawn on e4.",
+        "contrast": "Like the Sämisch, White pushes the f-pawn, but `f4` is ambitious: the pawns are overextended – pushed further than White's pieces can support. So Black strikes at d4 with ...c5 at once instead of ...e5, then opens the e-file. Unlike the Averbakh, White takes back on d5 with the c-pawn, so the pawn on e4 stays as a target."
       },
       {
         "name": "Fianchetto Variation",
-        "pgn": "1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.Nf3 d6 5.g3 {White fianchettoes too: a positional approach.} O-O 6.Bg2 Nbd7 7.O-O e5 8.e4 c6 {Supporting ...exd4 and ...Qb6/...Qa5 ideas.} 9.h3 Qb6 {Pressure on d4 and b2.}"
+        "pgn": "1.d4 Nf6 2.c4 g6 {Preparing ...Bg7.} 3.Nc3 Bg7 {From g7 the bishop guards Black's king and aims at the centre.} 4.Nf3 d6 {Guards e5, so White's knight on f3 can't safely jump there. [%cal Bd6e5]} 5.g3 {White fianchettoes too: the bishop goes to g2, behind the pawn on g3, mirroring Black's bishop on g7. A quiet, positional choice. [%cal Gf1g2]} O-O 6.Bg2 Nbd7 {The knight backs up ...e5. [%cal Bd7e5]} 7.O-O e5 {The usual strike: the pawn hits d4. [%cal Re5d4]} 8.e4 {White builds the big centre after all, with pawns on c4, d4 and e4.} c6 {Takes d5 away from White's pieces and prepares ...Qb6. [%cal Bc6d5,Gd8b6]} 9.h3 {A useful quiet move: it takes g4 away from Black's knight.} Qb6 {The queen hits d4 and b2 at once, so White must keep both guarded. [%cal Rb6d4,Rb6b2]}",
+        "family": "fianchetto",
+        "keyIdea": "Against the quiet fianchetto, Black still strikes with ...e5, then ...c6 and ...Qb6 press on d4 and b2.",
+        "contrast": "The only line without 4.e4: White puts the bishop on g2 and builds the centre slowly, so neither side attacks early. Black still strikes with ...e5, but the plan is steady pressure – ...c6 and the queen on b6 against d4 and b2 – rather than a kingside race."
       },
       {
         "name": "Averbakh Variation (6.Bg5)",
-        "pgn": "1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Be2 O-O 6.Bg5 {The Averbakh: the bishop discourages ...e5.} c5 {So Black hits the centre with ...c5 instead.} 7.d5 e6 8.Qd2 exd5 9.exd5 {Benoni-like play: Black uses the e-file and the long diagonal.}"
+        "pgn": "1.d4 Nf6 2.c4 g6 {Preparing ...Bg7.} 3.Nc3 Bg7 {From g7 the bishop guards Black's king and aims at the centre.} 4.e4 {White takes the whole centre with pawns on c4, d4 and e4. Black allows it on purpose, planning to hit it later. [%csl Yc4,Yd4,Ye4]} d6 {Guards e5, so White can't simply push `e5` to chase the knight. [%cal Bd6e5]} 5.Be2 {White develops the bishop first and holds back Nf3, keeping the f-pawn free to advance later.} O-O 6.Bg5 {The Averbakh. Once the pawn on e7 moves, the knight on f6 can't move without exposing the queen – a pin – which makes ...e5 awkward. [%cal Rg5d8]} c5 {So Black hits the centre with ...c5 instead, striking at d4 from the side. [%cal Rc5d4]} 7.d5 {White pushes past and grabs space. [%csl Yd5]} e6 {Challenging d5 to open the e-file. [%cal Re6d5]} 8.Qd2 {The queen backs up the bishop on g5, which now pins the knight on f6 to Black's queen. [%cal Bd2g5,Rg5d8]} exd5 9.exd5 {White takes back with the e-pawn, so the e-file is now fully open. Black's usual plans: ...Re8 on the open file, or ...Qb6 against b2. [%cal Gf8e8,Gd8b6]}",
+        "family": "averbakh",
+        "keyIdea": "6.Bg5 makes ...e5 awkward, so Black strikes with ...c5 instead and plays on the open e-file.",
+        "contrast": "Unlike the Classical, White plays Be2 and Bg5 before Nf3, and the bishop makes ...e5 awkward. So Black strikes with ...c5, as in the Four Pawns, but here White takes back on d5 with the e-pawn and the e-file opens completely. Both this and the Four Pawns lead to Benoni-like play (the Benoni is another 1.d4 defence): White's pawn on d5 against Black's pawns on c5 and d6."
       }
     ]
   },
