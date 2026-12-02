@@ -6,12 +6,80 @@
  *   });
  *   b.set(chess, lastMove)   // chess: chess.js instance, lastMove: {from,to}
  *   b.setOrientation('white' | 'black')
- *   b.arrows([{from, to, color}])
+ *   b.arrows([{from, to, color}])     // color: 'G' | 'R' | 'B' | 'Y' or any CSS colour
+ *   b.circles([{square, color}])
  *   b.mark(square, cls)      // transient highlight ('good', 'bad', 'hint')
  */
 (function () {
   const FILES = 'abcdefgh';
   const PIECE_DIR = 'assets/pieces/';
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  const ANNOTATION_COLORS = { G: '#15781b', R: '#882020', B: '#003088', Y: '#e68f00' };
+  const DEFAULT_ARROW_COLOR = 'var(--arrow)';
+  const ANNOTATION_OPACITY = 0.8;
+  const ARROW_WIDTH = 0.17;
+  const ARROW_SHORTENED_BY = 0.42;
+  const CIRCLE_RADIUS = 0.45;
+  const CIRCLE_WIDTH = 0.07;
+
+  let boardCount = 0;
+  const nextIdPrefix = () => `board${++boardCount}-`;
+
+  const cssColor = (color) => ANNOTATION_COLORS[color] || color || DEFAULT_ARROW_COLOR;
+
+  function svgElement(name, attributes = {}) {
+    const element = document.createElementNS(SVG_NS, name);
+    Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value));
+    return element;
+  }
+
+  function arrowheadMarker(id, color) {
+    const marker = svgElement('marker', { id, orient: 'auto', markerWidth: 4, markerHeight: 4, refX: 2.05, refY: 2 });
+    const head = svgElement('path', { d: 'M0,0 V4 L3,2 Z' });
+    head.style.fill = color;
+    marker.appendChild(head);
+    return marker;
+  }
+
+  function arrowLine({ from, to }, coords, markerId, color) {
+    const start = coords(from), end = coords(to);
+    const dx = end.x - start.x, dy = end.y - start.y, length = Math.hypot(dx, dy);
+    const line = svgElement('line', {
+      x1: start.x,
+      y1: start.y,
+      x2: end.x - (dx / length) * ARROW_SHORTENED_BY,
+      y2: end.y - (dy / length) * ARROW_SHORTENED_BY,
+      'stroke-width': ARROW_WIDTH,
+      'stroke-linecap': 'round',
+      'marker-end': `url(#${markerId})`,
+    });
+    line.style.stroke = color;
+    line.style.opacity = ANNOTATION_OPACITY;
+    return line;
+  }
+
+  function circleRing({ square, color }, coords) {
+    const { x, y } = coords(square);
+    const ring = svgElement('circle', { cx: x, cy: y, r: CIRCLE_RADIUS, fill: 'none', 'stroke-width': CIRCLE_WIDTH });
+    ring.style.stroke = cssColor(color);
+    ring.style.opacity = ANNOTATION_OPACITY;
+    return ring;
+  }
+
+  // coords maps a square to its centre in the 8x8 viewBox, for the board's orientation.
+  // idPrefix keeps arrowhead marker ids unique when several boards share a page.
+  function drawAnnotations(svg, { arrows, circles }, coords, idPrefix) {
+    const markerId = (index) => `${idPrefix}arrowhead-${index}`;
+    const defs = svgElement('defs');
+    defs.append(...arrows.map((arrow, index) => arrowheadMarker(markerId(index), cssColor(arrow.color))));
+
+    svg.replaceChildren(
+      defs,
+      ...circles.map((circle) => circleRing(circle, coords)),
+      ...arrows.map((arrow, index) => arrowLine(arrow, coords, markerId(index), cssColor(arrow.color))),
+    );
+  }
 
   class Board {
     constructor(el, opts) {
@@ -24,13 +92,13 @@
       this.drag = null;
       this.marks = {};
       this.arrowList = [];
+      this.circleList = [];
+      this.idPrefix = nextIdPrefix();
 
       el.classList.add('board');
       this.grid = document.createElement('div');
       this.grid.className = 'board-grid';
-      this.svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      this.svg.setAttribute('class', 'board-arrows');
-      this.svg.setAttribute('viewBox', '0 0 8 8');
+      this.svg = svgElement('svg', { class: 'board-arrows', viewBox: '0 0 8 8' });
       el.append(this.grid, this.svg);
 
       this.squares = {};
@@ -91,7 +159,12 @@
 
     arrows(list) {
       this.arrowList = list || [];
-      this.drawArrows();
+      this.redrawAnnotations();
+    }
+
+    circles(list) {
+      this.circleList = list || [];
+      this.redrawAnnotations();
     }
 
     coords(sq) {
@@ -99,39 +172,9 @@
       return this.orientation === 'white' ? { x: f + 0.5, y: 7 - r + 0.5 } : { x: 7 - f + 0.5, y: r + 0.5 };
     }
 
-    drawArrows() {
-      const svg = this.svg;
-      svg.innerHTML = '';
-      const ns = 'http://www.w3.org/2000/svg';
-      const defs = document.createElementNS(ns, 'defs');
-      svg.appendChild(defs);
-      this.arrowList.forEach((a, i) => {
-        const color = a.color || 'var(--arrow)';
-        const id = 'ah' + i;
-        const marker = document.createElementNS(ns, 'marker');
-        marker.setAttribute('id', id);
-        marker.setAttribute('orient', 'auto');
-        marker.setAttribute('markerWidth', '4');
-        marker.setAttribute('markerHeight', '4');
-        marker.setAttribute('refX', '2.05');
-        marker.setAttribute('refY', '2');
-        marker.innerHTML = `<path d="M0,0 V4 L3,2 Z" style="fill:${color}"></path>`;
-        defs.appendChild(marker);
-        const p1 = this.coords(a.from), p2 = this.coords(a.to);
-        const dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.hypot(dx, dy);
-        const shorten = 0.42;
-        const line = document.createElementNS(ns, 'line');
-        line.setAttribute('x1', p1.x);
-        line.setAttribute('y1', p1.y);
-        line.setAttribute('x2', p2.x - (dx / len) * shorten);
-        line.setAttribute('y2', p2.y - (dy / len) * shorten);
-        line.setAttribute('stroke-width', a.width || 0.17);
-        line.setAttribute('stroke-linecap', 'round');
-        line.setAttribute('marker-end', `url(#${id})`);
-        line.style.stroke = color;
-        line.style.opacity = a.opacity || 0.8;
-        svg.appendChild(line);
-      });
+    redrawAnnotations() {
+      const annotations = { arrows: this.arrowList, circles: this.circleList };
+      drawAnnotations(this.svg, annotations, (square) => this.coords(square), this.idPrefix);
     }
 
     render() {
@@ -166,7 +209,7 @@
           img.remove();
         }
       }
-      this.drawArrows();
+      this.redrawAnnotations();
     }
 
     squareAt(x, y) {

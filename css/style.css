@@ -153,8 +153,10 @@ input[type=search], input[type=password], input[type=text], select {
 .sq.dark .coord { color: var(--light-sq); }
 .board-arrows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
 
-.board-controls { display: flex; gap: 6px; justify-content: center; margin-top: 12px; }
+.board-controls { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 12px; }
 .board-controls button { min-width: 44px; }
+.board-controls button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.board-controls button[aria-pressed="false"] { color: var(--muted); }
 
 /* completion overlay */
 .board-overlay {
@@ -266,6 +268,11 @@ input[type=search], input[type=password], input[type=text], select {
 .coach .who { font-weight: 700; }
 .fig { white-space: nowrap; }
 .fig-piece { height: 1.2em; width: auto; vertical-align: -0.25em; filter: var(--fig-outline); }
+.fig.masked {
+  display: inline-block; min-width: 1.6em; padding: 0 .3em;
+  border-radius: 5px; background: var(--line); color: var(--ink);
+  font-weight: 700; text-align: center;
+}
 .session-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
 .footer { text-align: center; font-size: 12px; color: var(--muted); padding: 16px; }

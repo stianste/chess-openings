@@ -155,6 +155,7 @@
       const last = this.position();
       board.set(this.chess, last);
       board.arrows([]);
+      board.circles([]);
       const applied = this.moves.slice(0, this.cursor);
       const d = renderOpeningCard(applied);
       this.renderMoves(detect(this.moves));
@@ -363,6 +364,20 @@
   /* ------------------------------------------------------------------ *
    * LEARN mode
    * ------------------------------------------------------------------ */
+  const REPLY_DELAY_MS = 450;
+  const ANNOTATED_REPLY_DELAY_MS = 1500;
+  const HINT_ARROW_COLOR = '#1b5fa8';
+
+  let moveAnnotationsOn = store.get('arrows', true);
+
+  const hasAnnotations = (move) => move.arrows.length > 0 || move.circles.length > 0;
+
+  function coachEntryHtml({ ply, san, comment, mark = '' }, mask) {
+    const move = san ? Notation.plyMoveHtml(ply, san, true) : '';
+    const who = [mark, move].filter(Boolean).join(' ');
+    return `<span class="who">${who}</span> ${Notation.proseHtml(comment, { mask })}`;
+  }
+
   const progress = store.get('progress', {});
   function lineStats(course, i) {
     return (progress[course.id] && progress[course.id][i]) || { attempts: 0, clean: 0, streak: 0 };
@@ -422,7 +437,7 @@
   const learn = {
     view: 'courses',   // 'courses' | 'course' | 'session'
     course: null,
-    session: null,     // { type: 'study'|'practice', lineIdx, drill, ply, mistakes, chess, history, locked, done }
+    session: null,     // { type: 'study'|'practice', lineIdx, drill, ply, mistakes, hintLevel, chess, locked, showingWrongMove, done, coach, tally }
 
     movable() {
       const s = this.session;
@@ -439,9 +454,10 @@
       if (view === 'course') this.renderCourse();
       if (view !== 'session') {
         overlay.hide();
-        this.session = null;
+        this.endSession();
         board.set(new Chess(), null);
         board.arrows([]);
+        board.circles([]);
         board.setOrientation(this.course && view === 'course' ? this.course.side : 'white');
         renderOpeningCard([]);
       }
@@ -488,7 +504,7 @@
       if (lineIdx === undefined) lineIdx = this.pickDrillLine();
       const prev = this.session;
       const tally = prev && prev.tally && prev.type === 'practice' && type === 'practice' ? prev.tally : { lines: 0, perfect: 0 };
-      this.session = { type, lineIdx, drill: !!drill, ply: 0, mistakes: 0, hintLevel: 0, locked: false, done: false, coach: null, tally };
+      this.session = { type, lineIdx, drill: !!drill, ply: 0, mistakes: 0, hintLevel: 0, locked: false, showingWrongMove: false, done: false, coach: null, tally };
       overlay.hide();
       this.view = 'session';
       $('learn-courses').hidden = $('learn-course').hidden = true;
@@ -512,6 +528,9 @@
       for (let i = 0; i < weights.length; i++) { r -= weights[i]; if (r < 0) return i; }
       return 0;
     },
+
+    // Pending reply and wrong-move timers check this.session, so ending it makes them no-ops.
+    endSession() { this.session = null; },
 
     line() { return this.course.lines[this.session.lineIdx]; },
 
@@ -540,7 +559,7 @@
       for (let i = 0; i < s.ply; i++) last = chess.move(moves[i].san);
       s.chess = chess;
       board.set(chess, last);
-      board.arrows([]);
+      this.drawAnnotations();
       renderOpeningCard(moves.slice(0, s.ply).map((m) => m.san));
       this.renderSession();
       updateNavButtons();
@@ -549,6 +568,43 @@
     isUserTurn() {
       const s = this.session;
       return s.chess.turn() === this.course.side[0];
+    },
+
+    // The move the learner has to find: only while it is their turn in an unfinished Practice/Drill.
+    answer() {
+      const s = this.session;
+      const next = this.line().moves[s.ply];
+      if (s.type !== 'practice' || s.done || !next || !this.isUserTurn()) return null;
+
+      const { from, to } = new Chess(s.chess.fen()).move(next.san);
+      return { san: next.san, from, to };
+    },
+
+    answerMask() {
+      const answer = this.answer();
+      return answer ? { san: answer.san, color: this.course.side[0] } : undefined;
+    },
+
+    // The one place that draws the board's arrows and circles for the session.
+    drawAnnotations() {
+      const s = this.session;
+      const answer = this.answer();
+      const hintArrows = answer && s.hintLevel >= 2 ? [{ from: answer.from, to: answer.to, color: HINT_ARROW_COLOR }] : [];
+
+      const { arrows, circles } = Notation.visibleAnnotations({
+        move: this.line().moves[s.ply - 1],
+        showMoveAnnotations: moveAnnotationsOn && !s.showingWrongMove,
+        answer,
+        hintArrows,
+      });
+      board.circles(circles);
+      board.arrows(arrows);
+    },
+
+    replyDelay() {
+      const learnersMove = this.line().moves[this.session.ply - 1];
+      const showsAnnotations = Boolean(learnersMove) && moveAnnotationsOn && hasAnnotations(learnersMove);
+      return showsAnnotations ? ANNOTATED_REPLY_DELAY_MS : REPLY_DELAY_MS;
     },
 
     autoReply() {
@@ -561,14 +617,14 @@
         s.ply++;
         s.locked = false;
         const m = moves[s.ply - 1];
-        const reply = `<span class="who">${Notation.plyMoveHtml(s.ply - 1, m.san, true)}</span> ${Notation.proseHtml(m.comment || '')}`;
+        const reply = { ply: s.ply - 1, san: m.san, comment: m.comment };
         // Keep the feedback on the learner's own move, then add the opponent's reply.
         s.coach = s.coach && s.coach.cls === 'good'
-          ? { cls: 'good', html: s.coach.html + '<br>' + reply }
-          : { cls: '', html: reply };
+          ? { cls: 'good', entries: [...s.coach.entries, reply] }
+          : { cls: '', entries: [reply] };
         this.sync();
         if (s.ply >= moves.length) this.finish();
-      }, 450);
+      }, this.replyDelay());
     },
 
     userMove(from, to) {
@@ -582,36 +638,41 @@
       if (m.san === expected.san) {
         s.ply++;
         s.hintLevel = 0;
-        s.coach = {
-          cls: 'good',
-          html: `<span class="who">✓ ${Notation.plyMoveHtml(s.ply - 1, m.san, true)}</span> ${Notation.proseHtml(expected.comment || 'Correct.')}`,
-        };
+        s.coach = { cls: 'good', entries: [{ mark: '✓', ply: s.ply - 1, san: m.san, comment: expected.comment || 'Correct.' }] };
         this.sync();
         board.mark(to, 'good', 500);
         if (s.ply >= moves.length) this.finish(); else this.autoReply();
       } else {
         s.mistakes++;
         const hit = lookup(test.fen());
-        const known = hit && hit.named ? ` It's a known move (${esc(hit.entry[1])}), but not the repertoire move here.` : hit ? ' It is playable theory, but not the repertoire move here.' : '';
-        s.coach = { cls: 'bad', html: `<span class="who">✗ ${Notation.plyMoveHtml(s.ply, m.san, false)}</span> is not in your repertoire.${known} Try again${s.mistakes >= 2 ? ' – or use a hint' : ''}.` };
-        board.set(test, { from: m.from, to: m.to });
-        board.mark(to, 'bad', 0);
+        const known = hit && hit.named ? ` It's a known move (${hit.entry[1]}), but not the repertoire move here.` : hit ? ' It is playable theory, but not the repertoire move here.' : '';
+        const verdict = `is not in your repertoire.${known} Try again${s.mistakes >= 2 ? ' – or use a hint' : ''}.`;
+        s.coach = { cls: 'bad', entries: [{ mark: '✗', ply: s.ply, san: m.san, comment: verdict }] };
         s.locked = true;
+        s.showingWrongMove = true;
+        board.set(test, { from: m.from, to: m.to });
+        this.drawAnnotations();
+        board.mark(to, 'bad', 0);
         this.renderSession();
-        setTimeout(() => { if (this.session === s) { s.locked = false; this.sync(); } }, 700);
+        setTimeout(() => {
+          if (this.session !== s) return;
+          s.locked = false;
+          s.showingWrongMove = false;
+          this.sync();
+        }, 700);
       }
       return true;
     },
 
     hint() {
       const s = this.session;
-      if (!s || s.done || !this.isUserTurn()) return;
-      const test = new Chess(s.chess.fen());
-      const m = test.move(this.line().moves[s.ply].san);
+      const answer = s && this.answer();
+      if (!answer) return;
+
       s.hintLevel++;
       s.mistakes = Math.max(s.mistakes, 1); // using a hint means the run isn't clean
-      if (s.hintLevel === 1) board.mark(m.from, 'hint', 0);
-      else board.arrows([{ from: m.from, to: m.to, color: '#1b5fa8' }]);
+      if (s.hintLevel === 1) board.mark(answer.from, 'hint', 0);
+      this.drawAnnotations();
       this.renderSession();
     },
 
@@ -626,11 +687,9 @@
         s.tally.lines++;
         if (clean) s.tally.perfect++;
         overlay.showResult(this, clean, st);
-        s.coach = {
-          cls: 'done',
-          html: `<span class="who">${clean ? '🎉 Perfect!' : '✔ Line complete.'}</span> ${clean ? '' : `${s.mistakes} mistake${s.mistakes > 1 ? 's' : ''}/hints. `}` +
-            (isLearned(this.course, s.lineIdx) ? 'This line is learned.' : `Clean streak: ${st.streak}/2 to mark as learned.`),
-        };
+        const mistakes = clean ? '' : `${s.mistakes} mistake${s.mistakes > 1 ? 's' : ''}/hints. `;
+        const streak = isLearned(this.course, s.lineIdx) ? 'This line is learned.' : `Clean streak: ${st.streak}/2 to mark as learned.`;
+        s.coach = { cls: 'done', entries: [{ mark: clean ? '🎉 Perfect!' : '✔ Line complete.', comment: mistakes + streak }] };
       }
       this.renderSession();
     },
@@ -649,10 +708,13 @@
         const m = moves[s.ply - 1];
         coach = s.ply === 0
           ? { cls: '', html: 'Step through the line with ▶ / → and read the explanations. Click any move to jump.' }
-          : { cls: '', html: `<span class="who">${Notation.plyMoveHtml(s.ply - 1, m.san, true)}</span> ${Notation.proseHtml(m.comment || '')}` };
+          : { cls: '', html: coachEntryHtml({ ply: s.ply - 1, san: m.san, comment: m.comment }) };
         if (s.ply === moves.length) coach.html += '<br><br><b>End of line.</b> Ready to practice it?';
       } else {
-        coach = s.coach || { cls: '', html: c.side === 'white' ? 'You have the white pieces. Make your first move.' : 'You have the black pieces. Wait for White\'s move, then reply.' };
+        const mask = this.answerMask();
+        coach = s.coach
+          ? { cls: s.coach.cls, html: s.coach.entries.map((entry) => coachEntryHtml(entry, mask)).join('<br>') }
+          : { cls: '', html: c.side === 'white' ? 'You have the white pieces. Make your first move.' : 'You have the black pieces. Wait for White\'s move, then reply.' };
         if (!s.done && !s.locked && this.isUserTurn() && s.coach && s.coach.cls !== 'bad') coach = { ...coach, html: coach.html + '<br><span class="muted">Your move.</span>' };
       }
 
@@ -732,6 +794,19 @@
   $('btn-fwd').addEventListener('click', () => nav((t) => t.ply + 1));
   $('btn-end').addEventListener('click', () => nav((t) => t.max));
   $('btn-flip').addEventListener('click', () => board.flip());
+
+  function renderAnnotationsToggle() {
+    $('btn-arrows').setAttribute('aria-pressed', String(moveAnnotationsOn));
+  }
+
+  function toggleMoveAnnotations() {
+    moveAnnotationsOn = !moveAnnotationsOn;
+    store.set('arrows', moveAnnotationsOn);
+    renderAnnotationsToggle();
+    if (learn.session) learn.drawAnnotations();
+  }
+  $('btn-arrows').addEventListener('click', toggleMoveAnnotations);
+
   document.addEventListener('keydown', (e) => {
     if (e.target.matches('input, select, textarea')) return;
     if (overlay.visible() && (e.key === 'Enter' || e.key === 'Escape')) {
@@ -739,11 +814,13 @@
       if (e.key === 'Enter') learn.goNext(); else overlay.hide();
       return;
     }
+    const withoutModifiers = !e.metaKey && !e.ctrlKey && !e.altKey;
     if (e.key === 'ArrowLeft') nav((t) => t.ply - 1);
     else if (e.key === 'ArrowRight') nav((t) => t.ply + 1);
     else if (e.key === 'Home') nav(() => 0);
     else if (e.key === 'End') nav((t) => t.max);
     else if (e.key === 'f') board.flip();
+    else if (e.key === 'a' && withoutModifiers && mode === 'learn') toggleMoveAnnotations();
     else return;
     e.preventDefault();
   });
@@ -754,7 +831,9 @@
     document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.mode === m));
     $('explore-panel').hidden = m !== 'explore';
     $('learn-panel').hidden = m !== 'learn';
+    $('btn-arrows').hidden = m !== 'learn';
     if (m === 'explore') {
+      learn.endSession();
       board.setOrientation(store.get('orientation', 'white'));
       explore.render();
     } else {
@@ -767,6 +846,7 @@
 
   // Boot
   lichess.init();
+  renderAnnotationsToggle();
   const saved = store.get('explore', null);
   if (saved && Array.isArray(saved.moves)) {
     const c = new Chess();

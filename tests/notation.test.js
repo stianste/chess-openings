@@ -133,3 +133,26 @@ test('proseHtml masks the upcoming move', () => {
   const check = Notation.proseHtml('Pins with ...Bb4.', { mask: { san: 'Bb4+', color: 'b' } });
   assert.ok(check.includes('<span class="fig masked">?</span>'));
 });
+
+test('visibleAnnotations hides the move annotations when switched off but keeps the hint arrow', () => {
+  const move = { arrows: [{ from: 'c6', to: 'd5', color: 'B' }], circles: [{ square: 'd4', color: 'Y' }] };
+  const hint = { from: 'g8', to: 'f6', color: '#1b5fa8' };
+
+  assert.deepEqual(
+    Notation.visibleAnnotations({ move, showMoveAnnotations: false, answer: null, hintArrows: [hint] }),
+    { arrows: [hint], circles: [] },
+  );
+});
+
+test('visibleAnnotations leaves out the arrow that gives the answer away, never the hint on top', () => {
+  const answerArrow = { from: 'c7', to: 'c5', color: 'G' };
+  const threat = { from: 'd8', to: 'b6', color: 'R' };
+  const keySquare = { square: 'd4', color: 'Y' };
+  const hint = { from: 'c7', to: 'c5', color: '#1b5fa8' };
+  const move = { arrows: [answerArrow, threat], circles: [keySquare] };
+
+  assert.deepEqual(
+    Notation.visibleAnnotations({ move, showMoveAnnotations: true, answer: { from: 'c7', to: 'c5' }, hintArrows: [hint] }),
+    { arrows: [threat, hint], circles: [keySquare] },
+  );
+});

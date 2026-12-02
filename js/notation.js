@@ -180,6 +180,15 @@
     return arrows.filter((arrow) => !(arrow.from === from && arrow.to === to));
   }
 
+  const NO_ANNOTATIONS = { arrows: [], circles: [] };
+
+  function visibleAnnotations({ move = NO_ANNOTATIONS, showMoveAnnotations, answer, hintArrows }) {
+    if (!showMoveAnnotations) return { arrows: hintArrows, circles: [] };
+
+    const moveArrows = answer ? withoutMoveArrows(move.arrows, answer) : move.arrows;
+    return { arrows: [...moveArrows, ...hintArrows], circles: move.circles };
+  }
+
   function plainMove(san) {
     return { san, comment: '', arrows: [], circles: [] };
   }
@@ -206,7 +215,7 @@
 
   const Notation = {
     escapeHtml, tokenizeProse, sanParts, moveHtml, plyMoveHtml, proseHtml,
-    parseAnnotations, parseLine, withoutMoveArrows,
+    parseAnnotations, parseLine, withoutMoveArrows, visibleAnnotations,
   };
 
   if (typeof module === 'object' && module.exports) module.exports = Notation;
