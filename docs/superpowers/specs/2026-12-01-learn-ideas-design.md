@@ -46,10 +46,11 @@ board with piece icons in the text.
 
 - **Walls of text.** If a novice has to read paragraphs before seeing a board, this has failed.
   Keep it short (see Content guidance).
-- **Leaking answers in Practice/Drill.** While it is the learner's turn, nothing on screen
-  (comment text or arrows) may name or draw their next repertoire move. Explaining the
-  opponent's threat or idea is fine, and is good teaching ("the bishop on g5 makes …e5
-  awkward" makes the learner work out the answer). Naming the answer is not. The line's key
+- **Leaking answers in Practice/Drill.** While it is the learner's turn, and while the
+  opponent's reply to their move is pending, nothing on screen (comment text, line name or
+  arrows) may name or draw their next repertoire move. Explaining the opponent's threat or
+  idea is fine, and is good teaching ("the bishop on g5 makes …e5 awkward" makes the learner
+  work out the answer). Naming the answer is not. The line's key
   idea must not be shown during a Drill run (the line is hidden there on purpose).
   Enforced at runtime, not by writing rules (see Board annotations, "Answer masking"). A scan
   of today's content found 9 such leaks across all three courses. Most were the learner's own
@@ -184,16 +185,20 @@ Rough shape:
   and the Explore hover previews.
 - **Practice/Drill timing** *(Claude's call)*: today the opponent replies 450 ms after a
   correct move, which would flash the learner's arrows for half a second. When the learner's
-  move has annotations, the reply waits longer (about 1.5 s) so the drawing registers. Then the
-  reply's annotations replace it, and those stay up during the learner's turn. Both sets are
+  move has annotations left after answer masking, the reply waits longer (about 1.5 s) so the
+  drawing registers. Then the reply's annotations replace it, and those stay up during the
+  learner's turn. Both sets are
   never shown at once, which would be too cluttered for a novice. Study is where the full
   picture is learned; Practice is recall. "Review" after a finished line steps through
   everything like Study.
-- **Answer masking** *(Claude's call)*: during the learner's turn in Practice/Drill, any
-  notation token in the coach text that equals the learner's next move (same move, same
-  colour) is shown as a "?" chip with no piece icon. So "Preparing …d5" reads "Preparing ?",
-  which turns the comment into a recall prompt. Any arrow on screen with the same from and to
-  squares as that move is left out. Study shows everything unmasked. This lets the content be
+- **Answer masking** *(Claude's call)*: in an unfinished Practice/Drill run, any notation
+  token in the coach text or the line name that equals the learner's next move (same move,
+  same colour) is shown as a "?" chip with no piece icon. So "Preparing …d5" reads
+  "Preparing ?", which turns the comment into a recall prompt. Any arrow on screen with the
+  same from and to squares as that move is left out. The next move is the one to find on the
+  learner's turn, and the learner's move after the reply while the opponent's reply is
+  pending (otherwise the learner's own comment would name it until the reply lands). Study
+  and the Review of a finished line show everything unmasked. This lets the content be
   written naturally, with no special rules.
 - The board needs circle/square-highlight support for `%csl` (new). It already supports arrows.
 
