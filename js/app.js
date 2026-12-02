@@ -392,6 +392,107 @@
   }
   const isLearned = (course, i) => lineStats(course, i).streak >= 2;
 
+  const learnedTickHtml = (course, lineIdx) => (isLearned(course, lineIdx) ? '<span class="tick">✓</span> ' : '');
+
+  function cleanRunsText(course, lineIdx) {
+    const stats = lineStats(course, lineIdx);
+    return stats.attempts ? `${stats.clean}/${stats.attempts} clean` : '';
+  }
+
+  const lineActionsHtml = (lineIdx) => `<div class="actions">
+    <button class="small" data-act="study" data-i="${lineIdx}">Study</button>
+    <button class="small" data-act="practice" data-i="${lineIdx}">Practice</button>
+  </div>`;
+
+  function lineListRowHtml(course, line, lineIdx) {
+    const preview = line.moves.slice(0, 8).map((m, k) => Notation.plyMoveHtml(k, m.san, k % 2 === 0)).join(' ') + (line.moves.length > 8 ? ' …' : '');
+    const cleanRuns = cleanRunsText(course, lineIdx);
+    return `<div class="line-row">
+      <div><div class="ln">${learnedTickHtml(course, lineIdx)}${Notation.proseHtml(line.name)}</div>
+      <div class="lm">${preview}${cleanRuns ? ` · ${cleanRuns}` : ''}</div></div>
+      ${lineActionsHtml(lineIdx)}
+    </div>`;
+  }
+
+  function lineListCardHtml(course) {
+    const rows = course.lines.map((line, lineIdx) => lineListRowHtml(course, line, lineIdx)).join('');
+    return `<div class="card"><div class="card-head"><h2>Lines</h2></div>${rows}</div>`;
+  }
+
+  const keyIdeaHtml = (keyIdea) => `<div class="key-idea"><b>Key idea:</b> ${Notation.proseHtml(keyIdea)}</div>`;
+
+  function mapLineRowHtml(course, { line, lineIdx }) {
+    const cleanRuns = cleanRunsText(course, lineIdx);
+    return `<div class="line-row map-line">
+      <div><div class="ln">${learnedTickHtml(course, lineIdx)}${Notation.proseHtml(line.name)}</div>
+      ${cleanRuns ? `<div class="lm">${cleanRuns}</div>` : ''}</div>
+      ${lineActionsHtml(lineIdx)}
+      ${keyIdeaHtml(line.keyIdea)}
+      <div class="contrast">${Notation.proseHtml(line.contrast)}</div>
+    </div>`;
+  }
+
+  // Lines keep their index in course.lines: progress and the Study/Practice buttons use it.
+  function linesOfFamily(course, family) {
+    return course.lines
+      .map((line, lineIdx) => ({ line, lineIdx }))
+      .filter(({ line }) => line.family === family.id);
+  }
+
+  function familyHtml(course, family, familyIdx) {
+    const { text } = Notation.parseAnnotations(family.text);
+    const lineRows = linesOfFamily(course, family).map((entry) => mapLineRowHtml(course, entry)).join('');
+    return `<div class="family">
+      <div class="family-head">
+        <div class="mini-board" data-family-board="${familyIdx}"></div>
+        <div>
+          <h3 class="family-name">${Notation.proseHtml(family.name)}</h3>
+          <div class="family-text">${Notation.proseHtml(text)}</div>
+        </div>
+      </div>
+      ${lineRows}
+    </div>`;
+  }
+
+  function courseMapCardHtml(course) {
+    const families = course.map.families.map((family, familyIdx) => familyHtml(course, family, familyIdx)).join('');
+    return `<div class="card">
+      <div class="card-head"><h2>How the lines differ</h2></div>
+      <div class="map-question">${Notation.proseHtml(course.map.question)}</div>
+      ${families}
+    </div>`;
+  }
+
+  function fenAfter(pgn) {
+    const chess = new Chess();
+    Notation.parseLine(pgn).forEach((move) => chess.move(move.san));
+    return chess.fen();
+  }
+
+  function drawFamilyBoards(course) {
+    course.map.families.forEach((family, familyIdx) => {
+      const { arrows, circles } = Notation.parseAnnotations(family.text);
+      const el = document.querySelector(`[data-family-board="${familyIdx}"]`);
+      Board.mini(el, { fen: fenAfter(family.moves), orientation: course.side, arrows, circles });
+    });
+  }
+
+  const STUDY_INTRO = 'Step through the line with ▶ / → and read the explanations. Click any move to jump.';
+
+  const studyIntroHtml = (line) => (line.contrast ? Notation.proseHtml(line.contrast) : STUDY_INTRO);
+
+  // On phones the course list and course pages hide the idle board, so a new session brings it back into view.
+  const NARROW_VIEWPORT = window.matchMedia('(max-width: 900px)');
+
+  function syncLearnOverviewLayout() {
+    document.body.classList.toggle('learn-overview', mode === 'learn' && learn.view !== 'session');
+  }
+
+  function scrollBoardIntoViewOnNarrowViewport() {
+    if (!NARROW_VIEWPORT.matches) return;
+    document.querySelector('.board-col').scrollIntoView({ block: 'start' });
+  }
+
   // Completion card shown on top of the board when a practice line ends.
   const overlay = {
     el: (() => { const d = document.createElement('div'); d.className = 'board-overlay'; d.hidden = true; $('board').appendChild(d); return d; })(),
@@ -409,6 +510,7 @@
         <div class="ov-card" role="dialog" aria-label="Line complete">
           <div class="ov-title">${clean ? '🎉 Perfect!' : '✔ Line complete'}</div>
           <div class="ov-line">${Notation.proseHtml(lr.line().name)}</div>
+          ${lr.line().keyIdea ? `<div class="ov-remember">Remember: ${Notation.proseHtml(lr.line().keyIdea)}</div>` : ''}
           <div class="ov-stat">${status}</div>
           <div class="ov-stat">${learnedCount}/${c.lines.length} lines learned${s.tally.lines > 1 ? ` · this session: ${s.tally.lines} lines, ${s.tally.perfect} perfect` : ''}</div>
           ${allLearned ? '<div class="ov-stat"><b>Every line in this course is learned – keep drilling to stay sharp!</b></div>' : ''}
@@ -447,6 +549,7 @@
 
     show(view) {
       this.view = view;
+      syncLearnOverviewLayout();
       $('learn-courses').hidden = view !== 'courses';
       $('learn-course').hidden = view !== 'course';
       $('learn-session').hidden = view !== 'session';
@@ -478,15 +581,6 @@
 
     renderCourse() {
       const c = this.course;
-      const rows = c.lines.map((l, i) => {
-        const s = lineStats(c, i);
-        const preview = l.moves.slice(0, 8).map((m, k) => Notation.plyMoveHtml(k, m.san, k % 2 === 0)).join(' ') + (l.moves.length > 8 ? ' …' : '');
-        return `<div class="line-row">
-          <div><div class="ln">${isLearned(c, i) ? '<span class="tick">✓</span> ' : ''}${Notation.proseHtml(l.name)}</div>
-          <div class="lm">${preview}${s.attempts ? ` · ${s.clean}/${s.attempts} clean` : ''}</div></div>
-          <div class="actions"><button class="small" data-act="study" data-i="${i}">Study</button><button class="small" data-act="practice" data-i="${i}">Practice</button></div>
-        </div>`;
-      }).join('');
       $('learn-course').innerHTML = `
         <button class="back-link" data-act="back">← All courses</button>
         <div class="card">
@@ -495,8 +589,10 @@
           <div>${Notation.proseHtml(c.summary)}</div>
           <div class="session-actions"><button class="primary" data-act="drill">▶ Drill all lines</button></div>
         </div>
-        <div class="card"><div class="card-head"><h2>Key ideas</h2></div><ul class="ideas">${c.ideas.map((x) => `<li>${Notation.proseHtml(x)}</li>`).join('')}</ul></div>
-        <div class="card"><div class="card-head"><h2>Lines</h2></div>${rows}</div>`;
+        <div class="card"><div class="card-head"><h2>In every line</h2></div><ul class="ideas">${c.ideas.map((x) => `<li>${Notation.proseHtml(x)}</li>`).join('')}</ul></div>
+        ${c.map ? courseMapCardHtml(c) : lineListCardHtml(c)}`;
+
+      if (c.map) drawFamilyBoards(c);
     },
 
     start(type, lineIdx, drill) {
@@ -509,8 +605,10 @@
       this.view = 'session';
       $('learn-courses').hidden = $('learn-course').hidden = true;
       $('learn-session').hidden = false;
+      syncLearnOverviewLayout();
       board.setOrientation(c.side);
       this.sync();
+      scrollBoardIntoViewOnNarrowViewport();
       if (type === 'practice') this.autoReply();
     },
 
@@ -703,15 +801,16 @@
         return num + (shown ? `<span class="mv ${i + 1 === s.ply ? 'current' : ''}" data-ply="${i + 1}">${Notation.plyMoveHtml(i, m.san, false)}</span>` : '<span class="mv muted">…</span>');
       }).join('');
 
+      const mask = this.answerMask();
+
       let coach;
       if (s.type === 'study') {
         const m = moves[s.ply - 1];
         coach = s.ply === 0
-          ? { cls: '', html: 'Step through the line with ▶ / → and read the explanations. Click any move to jump.' }
+          ? { cls: '', html: studyIntroHtml(line) }
           : { cls: '', html: coachEntryHtml({ ply: s.ply - 1, san: m.san, comment: m.comment }) };
         if (s.ply === moves.length) coach.html += '<br><br><b>End of line.</b> Ready to practice it?';
       } else {
-        const mask = this.answerMask();
         coach = s.coach
           ? { cls: s.coach.cls, html: s.coach.entries.map((entry) => coachEntryHtml(entry, mask)).join('<br>') }
           : { cls: '', html: c.side === 'white' ? 'You have the white pieces. Make your first move.' : 'You have the black pieces. Wait for White\'s move, then reply.' };
@@ -734,7 +833,8 @@
         <button class="back-link" data-act="back-course">← ${esc(c.name)}</button>
         <div class="card">
           <div class="card-head"><h2>${s.type === 'study' ? 'Study' : s.drill ? 'Drill' : 'Practice'}</h2>
-            <span class="muted small-text">${s.drill && !s.done && s.type === 'practice' ? 'line hidden' : Notation.proseHtml(line.name)}</span></div>
+            <span class="muted small-text">${s.drill && !s.done && s.type === 'practice' ? 'line hidden' : Notation.proseHtml(line.name, { mask })}</span></div>
+          ${s.type === 'study' && line.keyIdea ? keyIdeaHtml(line.keyIdea) : ''}
           <div class="coach ${coach.cls}">${coach.html}</div>
           <div class="session-actions">${actions.join('')}</div>
         </div>
@@ -839,6 +939,7 @@
     } else {
       learn.show(learn.view === 'session' ? 'course' : learn.view);
     }
+    syncLearnOverviewLayout();
     location.hash = m;
   }
   document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => setMode(t.dataset.mode)));

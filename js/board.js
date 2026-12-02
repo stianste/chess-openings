@@ -9,6 +9,8 @@
  *   b.arrows([{from, to, color}])     // color: 'G' | 'R' | 'B' | 'Y' or any CSS colour
  *   b.circles([{square, color}])
  *   b.mark(square, cls)      // transient highlight ('good', 'bad', 'hint')
+ *
+ *   Board.mini(el, { fen, orientation, arrows, circles })   // static picture: no moves, no coordinates
  */
 (function () {
   const FILES = 'abcdefgh';
@@ -27,6 +29,21 @@
   const nextIdPrefix = () => `board${++boardCount}-`;
 
   const cssColor = (color) => ANNOTATION_COLORS[color] || color || DEFAULT_ARROW_COLOR;
+
+  const pieceSrc = (piece) => PIECE_DIR + piece.color + piece.type.toUpperCase() + '.svg';
+
+  // Grid cells run from the top-left corner, row by row, as seen from `orientation`.
+  function gridSquare(index, orientation) {
+    const row = Math.floor(index / 8), column = index % 8;
+    const file = orientation === 'white' ? column : 7 - column;
+    const rank = orientation === 'white' ? 7 - row : row;
+    return { name: FILES[file] + (rank + 1), shade: (file + rank) % 2 ? 'light' : 'dark', row, column };
+  }
+
+  function squareCoords(square, orientation) {
+    const file = FILES.indexOf(square[0]), rank = +square[1] - 1;
+    return orientation === 'white' ? { x: file + 0.5, y: 7 - rank + 0.5 } : { x: 7 - file + 0.5, y: rank + 0.5 };
+  }
 
   function svgElement(name, attributes = {}) {
     const element = document.createElementNS(SVG_NS, name);
@@ -81,7 +98,37 @@
     );
   }
 
+  function pieceImage(piece) {
+    const img = document.createElement('img');
+    img.className = 'piece';
+    img.draggable = false;
+    img.alt = '';
+    img.setAttribute('src', pieceSrc(piece));
+    return img;
+  }
+
+  function staticSquare({ name, shade }, chess) {
+    const cell = document.createElement('div');
+    cell.className = `sq ${shade}`;
+
+    const piece = chess.get(name);
+    if (piece) cell.appendChild(pieceImage(piece));
+    return cell;
+  }
+
   class Board {
+    static mini(el, { fen, orientation, arrows = [], circles = [] }) {
+      const chess = new Chess(fen);
+      const grid = document.createElement('div');
+      grid.className = 'board-grid';
+      grid.append(...Array.from({ length: 64 }, (_, index) => staticSquare(gridSquare(index, orientation), chess)));
+      const svg = svgElement('svg', { class: 'board-arrows', viewBox: '0 0 8 8' });
+
+      el.classList.add('board', 'mini-board');
+      el.replaceChildren(grid, svg);
+      drawAnnotations(svg, { arrows, circles }, (square) => squareCoords(square, orientation), nextIdPrefix());
+    }
+
     constructor(el, opts) {
       this.el = el;
       this.opts = opts;
@@ -119,16 +166,13 @@
       const cells = this.grid.children;
       this.squares = {};
       for (let i = 0; i < 64; i++) {
-        const r = Math.floor(i / 8), c = i % 8;
-        const file = this.orientation === 'white' ? c : 7 - c;
-        const rank = this.orientation === 'white' ? 7 - r : r;
-        const name = FILES[file] + (rank + 1);
+        const { name, shade, row, column } = gridSquare(i, this.orientation);
         const cell = cells[i];
         cell.dataset.sq = name;
-        cell.className = 'sq ' + ((file + rank) % 2 ? 'light' : 'dark');
+        cell.className = `sq ${shade}`;
         cell.innerHTML = '';
-        if (c === 0) cell.insertAdjacentHTML('beforeend', `<span class="coord rank">${rank + 1}</span>`);
-        if (r === 7) cell.insertAdjacentHTML('beforeend', `<span class="coord file">${FILES[file]}</span>`);
+        if (column === 0) cell.insertAdjacentHTML('beforeend', `<span class="coord rank">${name[1]}</span>`);
+        if (row === 7) cell.insertAdjacentHTML('beforeend', `<span class="coord file">${name[0]}</span>`);
         this.squares[name] = cell;
       }
     }
@@ -167,14 +211,9 @@
       this.redrawAnnotations();
     }
 
-    coords(sq) {
-      const f = FILES.indexOf(sq[0]), r = +sq[1] - 1;
-      return this.orientation === 'white' ? { x: f + 0.5, y: 7 - r + 0.5 } : { x: 7 - f + 0.5, y: r + 0.5 };
-    }
-
     redrawAnnotations() {
       const annotations = { arrows: this.arrowList, circles: this.circleList };
-      drawAnnotations(this.svg, annotations, (square) => this.coords(square), this.idPrefix);
+      drawAnnotations(this.svg, annotations, (square) => squareCoords(square, this.orientation), this.idPrefix);
     }
 
     render() {
@@ -196,7 +235,7 @@
         ['good', 'bad', 'hint'].forEach((c) => cell.classList.toggle('mark-' + c, this.marks[name] === c));
         let img = cell.querySelector('img.piece');
         if (piece) {
-          const src = PIECE_DIR + piece.color + piece.type.toUpperCase() + '.svg';
+          const src = pieceSrc(piece);
           if (!img) {
             img = document.createElement('img');
             img.className = 'piece';

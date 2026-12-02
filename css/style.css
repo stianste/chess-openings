@@ -89,7 +89,10 @@ input[type=search], input[type=password], input[type=text], select {
   .layout { grid-template-columns: minmax(0, 1fr); padding: 12px 16px; }
 }
 .board-col { position: sticky; top: 16px; }
-@media (max-width: 900px) { .board-col { position: static; } }
+@media (max-width: 900px) {
+  .board-col { position: static; }
+  body.learn-overview .board-col, body.learn-overview #opening-card { display: none; }
+}
 .panel-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 #explore-panel, #learn-panel, #learn-courses, #learn-course, #learn-session { display: flex; flex-direction: column; gap: 14px; }
 
@@ -152,6 +155,11 @@ input[type=search], input[type=password], input[type=text], select {
 .sq.light .coord { color: var(--dark-sq); }
 .sq.dark .coord { color: var(--light-sq); }
 .board-arrows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+.board.mini-board {
+  flex: none; width: 120px; min-width: 0; margin: 0;
+  border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.2);
+  touch-action: auto;
+}
 
 .board-controls { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 12px; }
 .board-controls button { min-width: 44px; }
@@ -173,6 +181,7 @@ input[type=search], input[type=password], input[type=text], select {
 }
 .ov-title { font-size: 24px; font-weight: 700; }
 .ov-line { font-weight: 600; margin: 4px 0 10px; }
+.ov-remember { font-size: 14px; margin-bottom: 10px; }
 .ov-stat { font-size: 13px; color: var(--muted); margin: 2px 0; }
 .ov-next { margin: 14px 0 4px; font-size: 14px; }
 .ov-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
@@ -258,6 +267,16 @@ input[type=search], input[type=password], input[type=text], select {
 .line-row .lm { font-size: 12px; color: var(--muted); }
 .line-row .actions { display: flex; gap: 6px; }
 .tick { color: var(--accent); font-weight: 700; }
+.map-line { row-gap: 4px; }
+.map-line .key-idea, .map-line .contrast { grid-column: 1 / -1; }
+.key-idea { font-size: 13px; margin-bottom: 8px; }
+.map-line .key-idea { margin: 0; }
+.contrast { font-size: 13px; color: var(--muted); }
+.map-question { margin-bottom: 4px; }
+.family { padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--line); }
+.family-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 4px; }
+.family-name { font-size: 15px; margin: 0 0 4px; }
+.family-text { font-size: 14px; }
 .coach {
   font-size: 15px; padding: 12px 14px; border-radius: 10px;
   background: var(--bg); border-left: 4px solid var(--line); min-height: 48px;

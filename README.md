@@ -32,12 +32,13 @@ from `icon.svg`.
 - **Learn** – courses for the Caro-Kann, King's Indian and London System.
   *Study* steps through annotated lines; *Practice* makes you play your side while the
   app plays the opponent; *Drill* picks lines at random, favouring ones you haven't
-  mastered. Progress is stored in `localStorage`.
+  mastered. Progress is stored in `localStorage`. A course page shows what is true in
+  every line, then a map of how the lines differ: one mini-board per family of lines.
 
 ## Notation in course text
 
-Course summaries, ideas, line names and comments show moves with piece icons. The text
-is scanned automatically for:
+Course summaries, ideas, the map, line names, line notes and comments show moves with
+piece icons. The text is scanned automatically for:
 
 - moves with a number prefix: `1.e4`, `1...c6`, `...d5`, `…d5`
 - piece moves and castling: `Nf3`, `Bxc6+`, `O-O`
@@ -79,8 +80,42 @@ node --test 'tests/*.test.js'
 ## Adding / editing courses
 
 Edit `data/courses.js`. Each line is a PGN-ish string; `{comments}` attach to the
-preceding move. Then validate (checks legality and that your side never has two
-different repertoire moves in the same position):
+preceding move.
+
+### Course format
+
+A course has:
+
+- `id`, `name`, `side` (`white` or `black`), `eco`, `summary`
+- `ideas` – what stays true whatever the opponent does, shown as "In every line"
+- `lines` – each with a `name` and a `pgn`. Never reorder them: saved progress is keyed
+  by a line's position in this list.
+- `map` – "How the lines differ": a framing `question` and the `families`, the main
+  choices the opponent can make. Each family has:
+  - `id` – lines name their family with this
+  - `name` – the choice with its defining move, e.g. `Push past it – 3.e5`
+  - `moves` – PGN up to the family's characteristic position, without comments. It is
+    shown as a mini-board from your side.
+  - `text` – 1–3 sentences on what the choice means. Arrows and circles in it
+    (`[%cal …]`, `[%csl …]`) are drawn on the mini-board.
+
+In a course with a `map`, every line also has:
+
+- `family` – the `id` of its family
+- `keyIdea` – one short sentence, shown under the line on the map, in Study, and as
+  "Remember: …" when a Practice or Drill run ends
+- `contrast` – 2–3 sentences on where the line leaves its siblings and what that
+  changes, shown on the map and at the start of Study
+
+A family's characteristic position (after its `moves`) must occur somewhere in every one
+of its lines. Positions are compared, not move orders, so transpositions count. Courses
+without a `map` show a flat list of lines instead. `node --test 'tests/*.test.js'` checks
+these rules.
+
+### Validating
+
+Validate after every edit. This checks that the moves are legal and that your side never
+has two different repertoire moves in the same position:
 
 ```sh
 pip install chess
