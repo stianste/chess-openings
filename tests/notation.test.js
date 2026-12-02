@@ -1,0 +1,90 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const Notation = require('../js/notation.js');
+
+const move = (san, color, prefix = '') => ({ type: 'move', prefix, san, color });
+const text = (value) => ({ type: 'text', text: value });
+const movesIn = (segments) => segments.filter((segment) => segment.type === 'move');
+
+test('tokenizeProse detects black moves by ... prefix', () => {
+  assert.deepEqual(Notation.tokenizeProse('Black supports ...d5 with ...c6'), [
+    text('Black supports '),
+    move('d5', 'b', '...'),
+    text(' with '),
+    move('c6', 'b', '...'),
+  ]);
+});
+
+test('tokenizeProse detects bare piece moves as white', () => {
+  assert.deepEqual(movesIn(Notation.tokenizeProse('Stops Ne5.')), [move('Ne5', 'w')]);
+});
+
+test('tokenizeProse detects disambiguation, captures, castling and checks', () => {
+  const sans = movesIn(Notation.tokenizeProse('Nbd2, Bxf3, O-O-O, O-O, Qxf7#')).map((m) => m.san);
+  assert.deepEqual(sans, ['Nbd2', 'Bxf3', 'O-O-O', 'O-O', 'Qxf7#']);
+});
+
+test('tokenizeProse uses move numbers', () => {
+  const moves = movesIn(Notation.tokenizeProse('1...c6 prepares 2...d5 and 4.c4'));
+  assert.deepEqual(moves.map((m) => m.prefix), ['1...', '2...', '4.']);
+  assert.deepEqual(moves.map((m) => m.color), ['b', 'b', 'w']);
+});
+
+test('tokenizeProse accepts the ellipsis character', () => {
+  assert.deepEqual(movesIn(Notation.tokenizeProse('…Nd7')), [move('Nd7', 'b', '…')]);
+});
+
+test('tokenizeProse reads a reply after a numbered white move', () => {
+  assert.deepEqual(movesIn(Notation.tokenizeProse('3.exd5 cxd5 then')), [
+    move('exd5', 'w', '3.'),
+    move('cxd5', 'b'),
+  ]);
+});
+
+test('tokenizeProse leaves bare squares alone', () => {
+  for (const input of ['the d4 hole', 'B10–B19', 'the g7-bishop', 'c3-d4-e3']) {
+    assert.deepEqual(Notation.tokenizeProse(input), [text(input)]);
+  }
+});
+
+test('tokenizeProse splits a pawn route', () => {
+  assert.deepEqual(Notation.tokenizeProse('...b5-b4'), [move('b5', 'b', '...'), text('-b4')]);
+});
+
+test('tokenizeProse honours backticks', () => {
+  assert.deepEqual(movesIn(Notation.tokenizeProse('play `c4` and `...c6`')), [
+    move('c4', 'w'),
+    move('c6', 'b', '...'),
+  ]);
+  assert.deepEqual(Notation.tokenizeProse('`not a move`'), [text('not a move')]);
+});
+
+test('sanParts splits piece and rest', () => {
+  assert.deepEqual(Notation.sanParts('Nf3'), { piece: 'N', rest: 'f3' });
+  assert.deepEqual(Notation.sanParts('exd5'), { piece: 'P', rest: 'exd5' });
+  assert.deepEqual(Notation.sanParts('O-O-O'), { piece: 'K', rest: 'O-O-O' });
+  assert.deepEqual(Notation.sanParts('e8=Q'), { piece: 'P', rest: 'e8=Q' });
+});
+
+test('moveHtml renders icon with SAN letter as alt', () => {
+  const knight = Notation.moveHtml('Nf3', 'w');
+  assert.ok(knight.includes('src="assets/pieces/wN.svg"'));
+  assert.ok(knight.includes('alt="N"'));
+  assert.ok(knight.endsWith('f3</span>'));
+
+  const pawn = Notation.moveHtml('d5', 'b', '2...');
+  assert.ok(pawn.startsWith('<span class="fig">2…<img'));
+  assert.ok(pawn.includes('bP.svg'));
+  assert.ok(pawn.includes('alt=""'));
+});
+
+test('plyMoveHtml derives colour and number from the ply', () => {
+  assert.ok(Notation.plyMoveHtml(0, 'e4', true).startsWith('<span class="fig">1.<img'));
+  assert.ok(Notation.plyMoveHtml(3, 'Nf6', true).startsWith('<span class="fig">2…<img'));
+  assert.ok(Notation.plyMoveHtml(3, 'Nf6', false).includes('bN.svg'));
+  assert.ok(Notation.plyMoveHtml(3, 'Nf6', false).startsWith('<span class="fig"><img'));
+});
+
+test('proseHtml escapes text', () => {
+  assert.equal(Notation.proseHtml('a < b'), 'a &lt; b');
+});
