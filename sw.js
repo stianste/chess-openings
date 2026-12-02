@@ -14,6 +14,7 @@ const APP_FILES = [
   'data/openings.js',
   'data/courses.js',
   'js/board.js',
+  'js/notation.js',
   'js/app.js',
   'manifest.webmanifest',
   'assets/icons/icon.svg',

@@ -5,7 +5,7 @@
   const DB = window.OPENINGS_DB;
   const COURSES = window.COURSES;
   const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const esc = Notation.escapeHtml;
 
   /* ------------------------------------------------------------------ *
    * Helpers
@@ -143,7 +143,7 @@
     const hint = $('op-repertoire');
     if (rep && mode === 'explore') {
       hint.hidden = false;
-      hint.innerHTML = '📘 In your course: ' + rep.map((r) => `<b>${esc(r.course.name)}</b> – ${esc(r.line.name)}`).join('<br>');
+      hint.innerHTML = '📘 In your course: ' + rep.map((r) => `<b>${esc(r.course.name)}</b> – ${Notation.proseHtml(r.line.name)}`).join('<br>');
     } else {
       hint.hidden = true;
     }
@@ -189,7 +189,7 @@
         const cls = ['mv'];
         if (i + 1 === this.cursor) cls.push('current');
         if (!d.plyInBook[i]) cls.push('outbook');
-        html += `<span class="${cls.join(' ')}" data-ply="${i + 1}">${esc(san)}</span>`;
+        html += `<span class="${cls.join(' ')}" data-ply="${i + 1}">${Notation.plyMoveHtml(i, san, false)}</span>`;
       });
       el.innerHTML = html;
       const cur = el.querySelector('.current');
@@ -213,7 +213,7 @@
       }
       el.innerHTML = rows.map(({ m, hit }) => `
         <div class="cont" data-from="${m.from}" data-to="${m.to}" data-san="${esc(m.san)}">
-          <span class="san">${esc(moveLabel(this.cursor, m.san))}</span>
+          <span class="san">${Notation.plyMoveHtml(this.cursor, m.san, true)}</span>
           <span class="nm ${hit.named ? '' : 'leads'}">${hit.named ? '' : 'leads to '}${esc(hit.entry[1])}</span>
         </div>`).join('');
     },
@@ -404,11 +404,11 @@
       const status = isLearned(c, s.lineIdx)
         ? 'Line learned ✓'
         : `Clean streak ${st.streak}/2${clean ? '' : ` · ${s.mistakes} mistake${s.mistakes > 1 ? 's' : ''}/hints`}`;
-      const next = s.drill ? 'a random line (weaker lines come up more often)' : `<b>${esc(c.lines[lr.nextLineIdx()].name)}</b>`;
+      const next = s.drill ? 'a random line (weaker lines come up more often)' : `<b>${Notation.proseHtml(c.lines[lr.nextLineIdx()].name)}</b>`;
       this.el.innerHTML = `
         <div class="ov-card" role="dialog" aria-label="Line complete">
           <div class="ov-title">${clean ? '🎉 Perfect!' : '✔ Line complete'}</div>
-          <div class="ov-line">${esc(lr.line().name)}</div>
+          <div class="ov-line">${Notation.proseHtml(lr.line().name)}</div>
           <div class="ov-stat">${status}</div>
           <div class="ov-stat">${learnedCount}/${c.lines.length} lines learned${s.tally.lines > 1 ? ` · this session: ${s.tally.lines} lines, ${s.tally.perfect} perfect` : ''}</div>
           ${allLearned ? '<div class="ov-stat"><b>Every line in this course is learned – keep drilling to stay sharp!</b></div>' : ''}
@@ -469,7 +469,7 @@
         return `<div class="card course-card" data-id="${c.id}">
           <div class="course-meta"><span class="side-badge ${c.side}">You play ${c.side}</span><span>${esc(c.eco)}</span><span>${c.lines.length} lines</span></div>
           <h3>${esc(c.name)}</h3>
-          <div class="muted">${esc(c.summary)}</div>
+          <div class="muted">${Notation.proseHtml(c.summary)}</div>
           <div class="progress" title="${learned}/${c.lines.length} lines learned"><div style="width:${(learned / c.lines.length) * 100}%"></div></div>
         </div>`;
       }).join('') + `<div class="muted small-text">A line counts as learned after two clean (mistake-free) runs in a row. Progress is saved in this browser.</div>`;
@@ -479,10 +479,10 @@
       const c = this.course;
       const rows = c.lines.map((l, i) => {
         const s = lineStats(c, i);
-        const preview = l.moves.slice(0, 8).map((m, k) => (k % 2 === 0 ? `${k / 2 + 1}.${m.san}` : m.san)).join(' ') + (l.moves.length > 8 ? ' …' : '');
+        const preview = l.moves.slice(0, 8).map((m, k) => Notation.plyMoveHtml(k, m.san, k % 2 === 0)).join(' ') + (l.moves.length > 8 ? ' …' : '');
         return `<div class="line-row">
-          <div><div class="ln">${isLearned(c, i) ? '<span class="tick">✓</span> ' : ''}${esc(l.name)}</div>
-          <div class="lm">${esc(preview)}${s.attempts ? ` · ${s.clean}/${s.attempts} clean` : ''}</div></div>
+          <div><div class="ln">${isLearned(c, i) ? '<span class="tick">✓</span> ' : ''}${Notation.proseHtml(l.name)}</div>
+          <div class="lm">${preview}${s.attempts ? ` · ${s.clean}/${s.attempts} clean` : ''}</div></div>
           <div class="actions"><button class="small" data-act="study" data-i="${i}">Study</button><button class="small" data-act="practice" data-i="${i}">Practice</button></div>
         </div>`;
       }).join('');
@@ -491,10 +491,10 @@
         <div class="card">
           <div class="course-meta"><span class="side-badge ${c.side}">You play ${c.side}</span><span>${esc(c.eco)}</span></div>
           <h3 style="margin:0 0 6px;font-size:20px">${esc(c.name)}</h3>
-          <div>${esc(c.summary)}</div>
+          <div>${Notation.proseHtml(c.summary)}</div>
           <div class="session-actions"><button class="primary" data-act="drill">▶ Drill all lines</button></div>
         </div>
-        <div class="card"><div class="card-head"><h2>Key ideas</h2></div><ul class="ideas">${c.ideas.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="card"><div class="card-head"><h2>Key ideas</h2></div><ul class="ideas">${c.ideas.map((x) => `<li>${Notation.proseHtml(x)}</li>`).join('')}</ul></div>
         <div class="card"><div class="card-head"><h2>Lines</h2></div>${rows}</div>`;
     },
 
@@ -576,7 +576,7 @@
         s.ply++;
         s.locked = false;
         const m = moves[s.ply - 1];
-        const reply = `<span class="who">${esc(moveLabel(s.ply - 1, m.san))}</span> ${esc(m.comment || '')}`;
+        const reply = `<span class="who">${Notation.plyMoveHtml(s.ply - 1, m.san, true)}</span> ${Notation.proseHtml(m.comment || '')}`;
         // Keep the feedback on the learner's own move, then add the opponent's reply.
         s.coach = s.coach && s.coach.cls === 'good'
           ? { cls: 'good', html: s.coach.html + '<br>' + reply }
@@ -599,7 +599,7 @@
         s.hintLevel = 0;
         s.coach = {
           cls: 'good',
-          html: `<span class="who">✓ ${esc(moveLabel(s.ply - 1, m.san))}</span> ${esc(expected.comment || 'Correct.')}`,
+          html: `<span class="who">✓ ${Notation.plyMoveHtml(s.ply - 1, m.san, true)}</span> ${Notation.proseHtml(expected.comment || 'Correct.')}`,
         };
         this.sync();
         board.mark(to, 'good', 500);
@@ -608,7 +608,7 @@
         s.mistakes++;
         const hit = lookup(test.fen());
         const known = hit && hit.named ? ` It's a known move (${esc(hit.entry[1])}), but not the repertoire move here.` : hit ? ' It is playable theory, but not the repertoire move here.' : '';
-        s.coach = { cls: 'bad', html: `<span class="who">✗ ${esc(m.san)}</span> is not in your repertoire.${known} Try again${s.mistakes >= 2 ? ' – or use a hint' : ''}.` };
+        s.coach = { cls: 'bad', html: `<span class="who">✗ ${Notation.plyMoveHtml(s.ply, m.san, false)}</span> is not in your repertoire.${known} Try again${s.mistakes >= 2 ? ' – or use a hint' : ''}.` };
         board.set(test, { from: m.from, to: m.to });
         board.mark(to, 'bad', 0);
         s.locked = true;
@@ -656,7 +656,7 @@
       const list = moves.map((m, i) => {
         const shown = s.type === 'study' || i < s.ply || s.done;
         const num = i % 2 === 0 ? `<span class="num">${i / 2 + 1}.</span>` : '';
-        return num + (shown ? `<span class="mv ${i + 1 === s.ply ? 'current' : ''}" data-ply="${i + 1}">${esc(m.san)}</span>` : '<span class="mv muted">…</span>');
+        return num + (shown ? `<span class="mv ${i + 1 === s.ply ? 'current' : ''}" data-ply="${i + 1}">${Notation.plyMoveHtml(i, m.san, false)}</span>` : '<span class="mv muted">…</span>');
       }).join('');
 
       let coach;
@@ -664,7 +664,7 @@
         const m = moves[s.ply - 1];
         coach = s.ply === 0
           ? { cls: '', html: 'Step through the line with ▶ / → and read the explanations. Click any move to jump.' }
-          : { cls: '', html: `<span class="who">${esc(moveLabel(s.ply - 1, m.san))}</span> ${esc(m.comment || '')}` };
+          : { cls: '', html: `<span class="who">${Notation.plyMoveHtml(s.ply - 1, m.san, true)}</span> ${Notation.proseHtml(m.comment || '')}` };
         if (s.ply === moves.length) coach.html += '<br><br><b>End of line.</b> Ready to practice it?';
       } else {
         coach = s.coach || { cls: '', html: c.side === 'white' ? 'You have the white pieces. Make your first move.' : 'You have the black pieces. Wait for White\'s move, then reply.' };
@@ -675,7 +675,7 @@
       if (s.type === 'study') {
         actions.push('<button class="primary" data-act="to-practice">Practice this line</button>');
       } else if (s.done) {
-        actions.push(`<button class="primary" data-act="next">${s.drill ? 'Next line ▶' : 'Next: ' + esc(c.lines[this.nextLineIdx()].name) + ' ▶'}</button>`);
+        actions.push(`<button class="primary" data-act="next">${s.drill ? 'Next line ▶' : 'Next: ' + Notation.proseHtml(c.lines[this.nextLineIdx()].name) + ' ▶'}</button>`);
         actions.push('<button data-act="retry">Retry this line</button>');
         actions.push('<button data-act="to-study">Study this line</button>');
         if (!s.drill) actions.push('<button data-act="drill">Drill all lines</button>');
@@ -687,7 +687,7 @@
         <button class="back-link" data-act="back-course">← ${esc(c.name)}</button>
         <div class="card">
           <div class="card-head"><h2>${s.type === 'study' ? 'Study' : s.drill ? 'Drill' : 'Practice'}</h2>
-            <span class="muted small-text">${s.drill && !s.done && s.type === 'practice' ? 'line hidden' : esc(line.name)}</span></div>
+            <span class="muted small-text">${s.drill && !s.done && s.type === 'practice' ? 'line hidden' : Notation.proseHtml(line.name)}</span></div>
           <div class="coach ${coach.cls}">${coach.html}</div>
           <div class="session-actions">${actions.join('')}</div>
         </div>

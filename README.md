@@ -34,6 +34,25 @@ from `icon.svg`.
   app plays the opponent; *Drill* picks lines at random, favouring ones you haven't
   mastered. Progress is stored in `localStorage`.
 
+## Notation in course text
+
+Course summaries, ideas, line names and comments show moves with piece icons. The text
+is scanned automatically for:
+
+- moves with a number prefix: `1.e4`, `1...c6`, `...d5`, `…d5`
+- piece moves and castling: `Nf3`, `Bxc6+`, `O-O`
+- Black's reply directly after a numbered White move: `3.exd5 cxd5`
+
+A bare pawn move such as `d4` is never detected, because it looks like a square. Wrap it
+in backticks to mark it as a move: `` `d4` `` is White's, `` `...c5` `` is Black's. Anything
+else in backticks that is not a move is shown as plain text without the backticks.
+
+Run the tests with:
+
+```sh
+node --test 'tests/*.test.js'
+```
+
 ## Data
 
 | File | Source |
