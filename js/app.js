@@ -6,6 +6,7 @@
   const COURSES = window.COURSES;
   const COURSE_SECTIONS = [
     { level: 'basics', heading: 'Basics – start here' },
+    { level: 'traps', heading: 'Traps – punish the cheap tricks' },
     { level: 'advanced', heading: 'Advanced – go deeper once the basics are learned' },
   ];
   const $ = (id) => document.getElementById(id);

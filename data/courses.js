@@ -203,6 +203,73 @@ window.COURSES = [
     ]
   },
   {
+    "id": "traps-black",
+    "name": "Traps as Black",
+    "level": "traps",
+    "side": "black",
+    "eco": "A00, C20–C23",
+    "summary": "Here you answer 1.e4 with 1...e5, not your usual 1...c6, because that is where these tricks live – so in this course 1...c6 counts as a mistake. White brings the queen out early and aims at f7, the square only your king guards. You practise the answer to each trick and see the quick mates, Scholar's mate and Fool's mate, so you never fall for them.",
+    "ideas": [
+      "Against Qh5, block with ...g6. Against Qf3, block with ...Nf6. Then develop your pieces and kick the queen.",
+      "At the start, f7 is your weak spot: only your king guards it. When White's queen and bishop both aim at it, stop Qxf7 before anything else.",
+      "Kick White's queen with moves that also bring out a piece. Every time she has to move again, you gain time.",
+      "Don't push both your f- and g-pawns early: they shield the diagonal next to your king, and a queen on h5 could mate you."
+    ],
+    "map": {
+      "question": "White aims at f7, the square only your king guards. How?",
+      "families": [
+        {
+          "id": "queen-h5",
+          "name": "Queen to h5 – 2.Qh5",
+          "moves": "1.e4 e5 2.Qh5",
+          "text": "The queen comes out on move two and attacks e5 while eyeing f7. Guard e5 first. When the bishop joins on c4, block with ...g6, which also kicks the queen. [%cal Rh5e5,Rh5f7]"
+        },
+        {
+          "id": "queen-f3",
+          "name": "Queen to f3 – 3.Qf3",
+          "moves": "1.e4 e5 2.Bc4 Nc6 3.Qf3",
+          "text": "The bishop comes out first, then the queen lines up with it against f7, down the f-file. Block the file with ...Nf6, which also brings out a knight. [%cal Rf3f7,Bc4f7]"
+        },
+        {
+          "id": "fools-mate",
+          "name": "Fool's mate – 1.f3 and 2.g4",
+          "moves": "1.f3 e5 2.g4",
+          "text": "White pushes both pawns next to the king, so nothing can block the diagonal from h4 to e1. Your queen ends the game at once. [%cal Gd8h4,Rh4e1]"
+        }
+      ]
+    },
+    "lines": [
+      {
+        "name": "Queen to h5 – 2.Qh5",
+        "pgn": "1.e4 {In this course you meet 1.e4 with ...e5, where the cheap tricks live.} e5 {Your pawn takes a share of the centre and opens lines for your queen and bishop.} 2.Qh5 {White's queen comes out early. She attacks your pawn on e5 and eyes f7, the square only your king guards. [%cal Rh5e5,Rh5f7]} Nc6 {The knight guards e5 and comes out at the same time. [%cal Bc6e5]} 3.Bc4 {Now the bishop joins the queen against f7: Qxf7 would be checkmate. That's Scholar's mate. Kicking the queen with ...Nf6?? fails: 4.Qxf7#. [%cal Rh5f7,Bc4f7] [%csl Rf7]} g6 {The pawn blocks the queen's path to f7 and attacks her at the same time. [%cal Rg6h5]} 4.Qf3 {The queen steps back but still aims at f7, this time down the f-file. Qxf7 would be mate again. [%cal Rf3f7,Bc4f7]} Nf6 {The knight blocks the f-file and comes out at the same time.} 5.Ne2 {White finally brings out a knight. It goes to e2, because White's own queen stands on f3.} Bg7 {Your bishop comes out on the long diagonal, and you're ready to castle. You stopped every trick, and your position is already slightly better. The plan from here: castle, play ...d6, and kick White's queen whenever a move also brings out a piece. [%cal Ge8g8]}",
+        "family": "queen-h5",
+        "keyIdea": "Against Qh5, guard e5 with ...Nc6, then block f7 with ...g6, which also kicks the queen.",
+        "contrast": "The classic Scholar's mate attempt: queen and bishop team up against f7. You guard e5, block with ...g6, and when the queen moves to f3, block again with ...Nf6. White gives up the attack and develops."
+      },
+      {
+        "name": "The queen keeps going – 5.Qb3",
+        "pgn": "1.e4 {In this course you meet 1.e4 with ...e5, where the cheap tricks live.} e5 {Your pawn takes a share of the centre and opens lines for your queen and bishop.} 2.Qh5 {White's queen comes out early. She attacks your pawn on e5 and eyes f7, the square only your king guards. [%cal Rh5e5,Rh5f7]} Nc6 {The knight guards e5 and comes out at the same time. [%cal Bc6e5]} 3.Bc4 {Now the bishop joins the queen against f7: Qxf7 would be checkmate. That's Scholar's mate. Kicking the queen with ...Nf6?? fails: 4.Qxf7#. [%cal Rh5f7,Bc4f7] [%csl Rf7]} g6 {The pawn blocks the queen's path to f7 and attacks her at the same time. [%cal Rg6h5]} 4.Qf3 {The queen steps back but still aims at f7, this time down the f-file. Qxf7 would be mate again. [%cal Rf3f7,Bc4f7]} Nf6 {The knight blocks the f-file and comes out at the same time.} 5.Qb3 {The queen moves a third time and lines up behind the bishop. Both aim at f7: Bxf7+ would win a pawn and chase your king. Don't just defend – your pieces are out, so hit back. [%cal Rc4f7,Bb3c4]} Nd4 {The knight attacks White's queen and eyes c2, where it would check the king and attack the rook on a1. If 6.Bxf7+ Ke7, the bishop is trapped: the queen must protect it and escape your attacks at the same time. 7.Qc4 b5! 8.Qd3 Kxf7 wins the bishop. White's queen has moved three times, and you are winning. [%cal Rd4b3,Rd4c2]}",
+        "family": "queen-h5",
+        "keyIdea": "When White's queen keeps moving, hit back: ...Nd4 attacks her and eyes c2.",
+        "contrast": "Same start as Queen to h5, but White's queen moves a third time, to b3, and lines up with the bishop against f7. Instead of defending, you hit back with ...Nd4. If the bishop grabs f7 now, it gets trapped."
+      },
+      {
+        "name": "Queen to f3 – 3.Qf3",
+        "pgn": "1.e4 {In this course you meet 1.e4 with ...e5, where the cheap tricks live.} e5 {Your pawn takes a share of the centre and opens lines for your queen and bishop.} 2.Bc4 {The bishop aims straight at f7, the square only your king guards. [%cal Rc4f7]} Nc6 {The knight comes out towards the centre and guards e5. [%cal Bc6e5]} 3.Qf3 {The queen joins the bishop: Qxf7 would be checkmate, Scholar's mate down the f-file. A careless ...d6?? loses at once to 4.Qxf7#. [%cal Rf3f7,Bc4f7] [%csl Rf7]} Nf6 {The knight blocks the f-file, so the queen no longer sees f7, and it comes out at the same time. You stopped the trick, and the game is level. The plan from here: bring out your other bishop, castle, and kick White's queen whenever a move also brings out a piece.}",
+        "family": "queen-f3",
+        "keyIdea": "Against Qf3 and Bc4, block the f-file with ...Nf6.",
+        "contrast": "Here the bishop comes out before the queen, and the queen aims at f7 down the f-file from f3 instead of from h5. One move, ...Nf6, blocks the file and brings out a piece."
+      },
+      {
+        "name": "Fool's mate – 1.f3 and 2.g4",
+        "pgn": "1.f3 {A weak first move: the pawn on f2 used to shield White's king along the diagonal from h4. Your reply is the same as against 1.e4. [%cal Rh4e1]} e5 {Your pawn takes a share of the centre and opens lines for your queen and bishop.} 2.g4 {A blunder: White's king is wide open, and no pawn can step in front of it anymore. Find the move that ends the game. [%csl Re1]} Qh4# {Checkmate! Your queen checks along the diagonal, and White can't block it, take your queen, or move the king. This is Fool's mate, the fastest mate in chess. Watch your own king too: 1.e4 f6? 2.d4 g5?? 3.Qh5# is the same mistake made by Black. Never push your f- and g-pawns early. [%cal Rh4e1]}",
+        "family": "fools-mate",
+        "keyIdea": "When White pushes `f3` and `g4`, Qh4# ends the game. Never push your own f- and g-pawns early.",
+        "contrast": "The only line where White doesn't bring the queen out. White pushes both pawns next to the king instead, and your queen mates on move two. The same mate can happen to you if you push your own f- and g-pawns."
+      }
+    ]
+  },
+  {
     "id": "caro-kann",
     "name": "Caro-Kann Defense",
     "level": "advanced",

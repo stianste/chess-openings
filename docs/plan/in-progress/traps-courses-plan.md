@@ -10,7 +10,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-02-traps-courses-design.md`. Read it first: the Content section holds every move, family, showcase and engine number this plan refers to.
 
-**Status:** not started.
+**Status:** Task 1 done (Traps section, checks, Traps as Black). Task 2 next.
 
 ## Global Constraints
 
@@ -49,15 +49,15 @@
 **Interfaces:**
 - Produces: course field value `level: "traps"`. Test helpers `trapsCourses(courses)`, `trapsEndingProblems(course) -> string[]` (reuses the existing `learnerMovesLast`), and `sanSpellingProblems(course) -> string[]`. Tool function `checkTrapLine(course, line) -> boolean`.
 
-- [ ] **Step 1: Write the failing tests** in `tests/courses.test.js`:
+- [x] **Step 1: Write the failing tests** in `tests/courses.test.js`:
   - Change `every course has a level` to accept `['basics', 'traps', 'advanced']`.
   - `every line move is spelled the way chess.js writes it`: `sanSpellingProblems(course)` is `[]` for every course. It replays each line with chess.js and reports `${course.id} / ${line.name}: ${written} should be written ${move.san}` for each move whose spelling differs.
   - `the spelling check catches a missing mate mark`: for `{ id: 'test-traps', side: 'black', lines: [{ name: 'Fool', pgn: '1.f3 e5 2.g4 Qh4' }] }`, assert `['test-traps / Fool: Qh4 should be written Qh4#']`.
   - `there is at least one Traps course`: fails until the data lands.
   - `every Traps line ends on the learner's move, with a comment`: `trapsEndingProblems(course)` is `[]` for every Traps course. Messages: `${where}: ends on the opponent's move` and `${where}: last move has no comment`.
   - `the Traps ending check catches a line that stops on the trick`: for `{ id: 'test-traps', side: 'black', lines: [{ name: 'Stops on the trick', pgn: '1.e4 e5 2.Qh5 {White eyes f7.}' }] }`, assert `["test-traps / Stops on the trick: ends on the opponent's move"]`.
-- [ ] **Step 2:** Run `node --test 'tests/*.test.js'`. Expected: only `there is at least one Traps course` fails. Today's data already matches chess.js spelling (checked: 0 mismatches).
-- [ ] **Step 3:** Add the `traps-black` course: `side: "black"`, `eco: "A00, C20–C23"`, the spec's map question, and three families:
+- [x] **Step 2:** Run `node --test 'tests/*.test.js'`. Expected: only `there is at least one Traps course` fails. Today's data already matches chess.js spelling (checked: 0 mismatches).
+- [x] **Step 3:** Add the `traps-black` course: `side: "black"`, `eco: "A00, C20–C23"`, the spec's map question, and three families:
 
   | id | name | moves |
   |---|---|---|
@@ -66,24 +66,24 @@
   | `fools-mate` | Fool's mate – 1.f3 and 2.g4 | `1.f3 e5 2.g4` |
 
   Four lines, in this order: `Queen to h5 – 2.Qh5` (queen-h5), `The queen keeps going – 5.Qb3` (queen-h5), `Queen to f3 – 3.Qf3` (queen-f3), `Fool's mate – 1.f3 and 2.g4` (fools-mate). Use the spec's moves and put each spec showcase in the comment at the point it names. The summary opens by saying that this course answers 1.e4 with 1...e5, because that is where these tricks live. "In every line" carries the spec's one-line lesson: block with ...g6 against Qh5 and with ...Nf6 against Qf3, then develop and chase the queen.
-- [ ] **Step 4:** In `js/app.js`, add `{ level: 'traps', heading: 'Traps – punish the cheap tricks' }` to `COURSE_SECTIONS`, between basics and advanced.
-- [ ] **Step 5:** In `tools/check_master_games.js`, call `checkTrapLine` for courses with `level === 'traps'` and `checkLine` for the rest. `checkTrapLine` replays the line with chess.js:
+- [x] **Step 4:** In `js/app.js`, add `{ level: 'traps', heading: 'Traps – punish the cheap tricks' }` to `COURSE_SECTIONS`, between basics and advanced.
+- [x] **Step 5:** In `tools/check_master_games.js`, call `checkTrapLine` for courses with `level === 'traps'` and `checkLine` for the rest. `checkTrapLine` replays the line with chess.js:
   - Checkmate on the board → `✅ checkmate  <label>`.
   - Otherwise GET `https://lichess.org/api/cloud-eval?fen=<encodeURIComponent(fen)>` through the same `curl` pattern as `fetchExplorer`. `pvs[0].cp` is in centipawns from White's side, and `pvs[0].mate` is positive when White mates. Flip both for a Black learner, and count a mate as ±100 pawns.
   - Learner eval ≥ `MIN_TRAP_EVAL_FOR_LEARNER = -0.3` → `✅ engine +0.23 for you  <label>`. Below it → `⚠️ engine −0.80 for you  <label>`.
   - HTTP 404 → `⚠️ no cloud eval  <label>`. HTTP 429 → wait `RATE_LIMIT_WAIT_MS` and retry, as the explorer does.
   - The closing summary names both rules (10 master games, or for Traps: mate or engine ≥ −0.3 for you).
-- [ ] **Step 6:** Update `README.md`:
+- [x] **Step 6:** Update `README.md`:
   - The Learn bullet names the three sections.
   - "Course format": `level` is `basics`, `traps` or `advanced`. Traps lines play the trick for the opponent and the answer for you, end on your move with a comment, show blunders only in comments, and are exempt from the master-games rule.
   - A move must be spelled as chess.js writes it, `+` and `#` included.
   - "Validating and tests" describes the Traps engine check.
 
   In `CLAUDE.md`, extend the "Real lines only" rule: Traps courses (`level: "traps"`) are exempt. Instead, each line must end in checkmate or in a position the Lichess cloud engine rates ≥ −0.3 for the learner (checked by `tools/check_master_games.js`). Every mate shown in a comment is verified with chess.js.
-- [ ] **Step 7:** Run all three checks. Expected:
+- [x] **Step 7:** Run all three checks. Expected:
   - Tests pass, and the validator prints no `!!`.
   - The master-games tool exits 0 and prints for *Traps as Black*: Queen to h5 ≈ +0.23 for you, 5.Qb3 ≈ +3.39, Queen to f3 ≈ 0.00, and Fool's mate as checkmate. The other courses are unchanged.
-- [ ] **Step 8:** Commit `feat: Traps section, starting with Traps as Black` and push.
+- [x] **Step 8:** Commit `feat: Traps section, starting with Traps as Black` and push.
 
 ### Task 2: Traps as White, then file the plan
 

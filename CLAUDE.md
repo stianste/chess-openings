@@ -29,6 +29,9 @@ node tools/check_master_games.js                                           # nee
 - `data/courses.js` must stay JSON after `window.COURSES =` (the validator parses it).
 - Never reorder a course's `lines`. Progress is stored by line index.
 - Real lines only: each line's final position must appear in at least 10 master games.
+  Traps courses (`level: "traps"`) are exempt. Instead, each Traps line must end in checkmate
+  or in a position the Lichess cloud engine rates ≥ −0.3 for the learner (checked by
+  `tools/check_master_games.js`). Every mate shown in a comment is verified with chess.js.
 - The user is a chess novice and leaves chess and teaching calls to Claude. Keep theory real and
   verified (Lichess masters explorer), and explain choices in plain words.
 - Plans live in `docs/plan/in-progress/` and move to `docs/plan/completed/` when done. Keep their

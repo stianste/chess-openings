@@ -62,6 +62,16 @@ function lineMoveProblems(course) {
     .map(({ line, illegalMove }) => `${course.id} / ${line.name}: illegal move ${illegalMove}`);
 }
 
+function sanSpellingProblems(course) {
+  return course.lines.flatMap((line) => {
+    const chess = new Chess();
+    return Notation.parseLine(line.pgn)
+      .map(({ san: written }) => ({ written, move: chess.move(written) }))
+      .filter(({ written, move }) => move !== null && move.san !== written)
+      .map(({ written, move }) => `${course.id} / ${line.name}: ${written} should be written ${move.san}`);
+  });
+}
+
 function familyMoveProblems(course) {
   return course.map.families.flatMap((family) => {
     const where = `${course.id}: family ${family.id}`;
@@ -133,6 +143,18 @@ test('every line move is legal', () => {
   });
 });
 
+test('every line move is spelled the way chess.js writes it', () => {
+  loadCourses().forEach((course) => {
+    assert.deepEqual(sanSpellingProblems(course), []);
+  });
+});
+
+test('the spelling check catches a missing mate mark', () => {
+  const missingMateMark = { id: 'test-traps', side: 'black', lines: [{ name: 'Fool', pgn: '1.f3 e5 2.g4 Qh4' }] };
+
+  assert.deepEqual(sanSpellingProblems(missingMateMark), ['test-traps / Fool: Qh4 should be written Qh4#']);
+});
+
 test('every family move is legal and the moves leave the start position', () => {
   loadCourses().forEach((course) => {
     assert.deepEqual(familyMoveProblems(course), []);
@@ -201,9 +223,23 @@ function basicsEndingProblems(course) {
   });
 }
 
+const trapsCourses = (courses) => courses.filter((course) => course.level === 'traps');
+
+function trapsEndingProblems(course) {
+  return course.lines.flatMap((line) => {
+    const where = `${course.id} / ${line.name}`;
+    const lastComment = Notation.parseLine(line.pgn).at(-1).comment;
+
+    return [
+      ...(learnerMovesLast(course, line) ? [] : [`${where}: ends on the opponent's move`]),
+      ...(isNonEmptyString(lastComment) ? [] : [`${where}: last move has no comment`]),
+    ];
+  });
+}
+
 test('every course has a level', () => {
   loadCourses().forEach((course) => {
-    assert.ok(['basics', 'advanced'].includes(course.level), `${course.id}: level ${course.level}`);
+    assert.ok(['basics', 'traps', 'advanced'].includes(course.level), `${course.id}: level ${course.level}`);
   });
 });
 
@@ -255,4 +291,24 @@ test('the plan check catches a Basics line that ends without the plan', () => {
   };
 
   assert.deepEqual(basicsEndingProblems(cutShort), ['test-basics / Cut short: last comment has no "The plan from here"']);
+});
+
+test('there is at least one Traps course', () => {
+  assert.ok(trapsCourses(loadCourses()).length > 0);
+});
+
+test("every Traps line ends on the learner's move, with a comment", () => {
+  trapsCourses(loadCourses()).forEach((course) => {
+    assert.deepEqual(trapsEndingProblems(course), []);
+  });
+});
+
+test('the Traps ending check catches a line that stops on the trick', () => {
+  const stopsOnTheTrick = {
+    id: 'test-traps',
+    side: 'black',
+    lines: [{ name: 'Stops on the trick', pgn: '1.e4 e5 2.Qh5 {White eyes f7.}' }],
+  };
+
+  assert.deepEqual(trapsEndingProblems(stopsOnTheTrick), ["test-traps / Stops on the trick: ends on the opponent's move"]);
 });
