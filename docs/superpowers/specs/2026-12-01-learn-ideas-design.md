@@ -242,7 +242,7 @@ Rough shape:
 |---|---|---|
 | Defend it – the centre opens | 3.Nc3 dxe4 4.Nxe4 | Classical |
 | Push past it – a locked centre | 3.e5 | Short System, Van der Wiel |
-| Trade it – symmetric or isolated pawn | 3.exd5 cxd5 | Exchange, Panov-Botvinnik |
+| Trade it – balanced or isolated pawn (not symmetric: White keeps the c-pawn, Black the e-pawn) | 3.exd5 cxd5 | Exchange, Panov-Botvinnik |
 | Prop it up with a pawn | 3.f3 | Fantasy |
 | Don't play d4 at all | 2.Nc3 d5 3.Nf3 | Two Knights |
 
