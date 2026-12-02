@@ -11,10 +11,10 @@ window.COURSES = [
     "name": "Caro-Kann Defense",
     "side": "black",
     "eco": "B10–B19",
-    "summary": "A rock-solid reply to 1.e4: ...c6 and ...d5 attack White's centre at once, and Black keeps a healthy pawn structure that often pays off in the endgame. The lines differ in how White deals with the attack on e4.",
+    "summary": "A rock-solid reply to 1.e4: ...c6 prepares ...d5, which attacks White's centre at once, and Black keeps a healthy pawn structure that often pays off in the endgame. The lines differ in how White deals with the attack on e4.",
     "ideas": [
       "1...c6 prepares 2...d5: Black attacks White's pawn on e4 at once, with the c6-pawn as back-up. How White deals with that attack decides the line.",
-      "Unlike the French (1...e6), the c8-bishop isn't shut in from the start. If it has a good square (...Bf5 or ...Bg4), it comes out before ...e6; if not (Panov, Fantasy), ...e6 comes first and the bishop waits.",
+      "Unlike the French (1...e6), the c8-bishop isn't shut in from the start. When it can, it comes out to ...Bf5 or ...Bg4 before ...e6; in the Panov and the Fantasy, ...e6 comes first and the bishop waits.",
       "...e6 arrives in every line: it guards d5 and opens the road for the f8-bishop. What changes is only when it comes."
     ],
     "map": {
@@ -24,7 +24,7 @@ window.COURSES = [
           "id": "defend",
           "name": "Defend it – 3.Nc3",
           "moves": "1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4",
-          "text": "White guards e4 with a knight, Black takes anyway, and the centre opens up. Black gets the bishop out to ...Bf5 before ...e6 and keeps a sound pawn structure, while White keeps a bit more space. [%cal Gc8f5]"
+          "text": "White guards e4 with a knight (3.Nc3, or 3.Nd2 – same idea), Black takes anyway, and the centre opens up. Black gets the bishop out to ...Bf5 before ...e6 and keeps a sound pawn structure, while White keeps a bit more space. [%cal Gc8f5]"
         },
         {
           "id": "push",
@@ -36,13 +36,13 @@ window.COURSES = [
           "id": "trade",
           "name": "Trade it – 3.exd5 cxd5",
           "moves": "1.e4 c6 2.d4 d5 3.exd5 cxd5",
-          "text": "The centre pawns swap off, and Black's knight comes to c6 to press on d4, White's last centre pawn. If White adds `c4` (the Panov), that pawn ends up isolated; if not (the Exchange), the pawns stay symmetric and the game stays calm. [%cal Gb8c6] [%csl Yd4]"
+          "text": "The centre pawns swap off, and Black's knight comes to c6 to press on d4, White's last centre pawn. If White adds `c4` (the Panov), the pawn on d4 ends up isolated – no White pawns on the files next to it; if not (the Exchange), the d-pawns stay face to face and the game stays calm. [%cal Gb8c6] [%csl Yd4]"
         },
         {
           "id": "prop",
           "name": "Prop it up – 3.f3",
           "moves": "1.e4 c6 2.d4 d5 3.f3",
-          "text": "White guards e4 with a pawn, so taking on e4 lets White take back with a pawn. The cost: the g1-knight loses f3, and White's kingside is a little looser. Black answers with ...e6 and ...Bb4, then takes on e4 and hits d4 with ...c5. [%cal Bf3e4,Ge7e6,Gf8b4]"
+          "text": "White guards e4 with a pawn, so if Black takes on e4, a pawn takes back and White keeps a pawn in the centre. The cost: the g1-knight loses f3, and White's kingside is a little looser. Black answers with ...e6 and ...Bb4, then takes on e4 and hits d4 with ...c5. [%cal Bf3e4,Ge7e6,Gf8b4]"
         },
         {
           "id": "no-d4",
@@ -71,15 +71,15 @@ window.COURSES = [
         "name": "Advance – Van der Wiel Attack (4.Nc3 e6 5.g4)",
         "pgn": "1.e4 c6 {Preparing ...d5, which the pawn on c6 will back up. Moving the c-pawn (not the e-pawn) keeps the road open for the c8-bishop. [%cal Gd7d5,Bc6d5]} 2.d4 {White takes the centre with two pawns.} d5 {The point: ...d5 attacks the pawn on e4. What will White do about it? [%cal Rd5e4,Bc6d5]} 3.e5 {The Advance: White pushes past and locks the centre. The pawn on e5 grabs space and keeps Black's knight off f6. [%cal Re5f6]} Bf5 {The bishop gets out before ...e6 shuts it in.} 4.Nc3 {White develops the knight and gets ready to chase the bishop with pawns.} e6 {Now ...e6 is safe, because the bishop is already outside its pawns. The pawn backs up d5. [%cal Be6d5]} 5.g4 {The Van der Wiel: White's kingside pawns chase the bishop. [%cal Rg4f5]} Bg6 {The bishop steps back and keeps its open diagonal.} 6.Nge2 {White plans `h4` and `h5` to hunt the bishop, and the knight can jump to f4 to help. [%cal Gh2h4,Ge2f4]} c5 {When White attacks on the side of the board, strike back in the centre. ...c5 hits d4, the base of White's pawn chain. [%cal Rc5d4]} 7.h4 {White threatens `h5`, chasing the bishop off g6 with almost no good square left. [%cal Rh4h5]} h5 {Black puts a pawn on h5 first, so White can never push `h5`. White's h-pawn is blocked, and the pawn on g4 is under attack. [%cal Rh5g4]} 8.Nf4 {The knight attacks the bishop on g6 and the pawn on h5. [%cal Rf4g6,Rf4h5]} Bh7 {The bishop steps out of the knight's reach and keeps its diagonal.} 9.Nxh5 {White grabs the pawn on h5. The price: the knight has wandered to the edge of the board, far from the centre.} cxd4 {Black strikes in the centre while White is busy on the kingside. Next comes ...Nc6, and Black's quick development makes up for the pawn. [%cal Gb8c6]}",
         "family": "push",
-        "keyIdea": "Meet White's flank pawn storm in the centre with ...c5, and stop White's `h5` with ...h5.",
+        "keyIdea": "Meet White's g- and h-pawn attack with ...c5 in the centre, and stop White's `h5` with ...h5.",
         "contrast": "Same locked centre as the Short System, but White throws the g- and h-pawns at the bishop instead of developing quietly. Black tucks the bishop away on h7, strikes in the centre with ...c5, and lets the h-pawn go in return for quick development."
       },
       {
         "name": "Exchange Variation",
         "pgn": "1.e4 c6 {Preparing ...d5, which the pawn on c6 will back up. Moving the c-pawn (not the e-pawn) keeps the road open for the c8-bishop. [%cal Gd7d5,Bc6d5]} 2.d4 {White takes the centre with two pawns.} d5 {The point: ...d5 attacks the pawn on e4. What will White do about it? [%cal Rd5e4,Bc6d5]} 3.exd5 {White trades pawns in the centre.} cxd5 {Black takes back towards the centre. The d-pawns now face each other and neither side has a weak pawn: a calm, balanced structure.} 4.Bd3 {The bishop covers f5, so Black's bishop can't come out there without being traded. [%cal Rd3f5]} Nc6 {Developing and putting pressure on d4. [%cal Rc6d4]} 5.c3 {A pawn now supports d4. [%cal Bc3d4]} Nf6 6.Bf4 {White's other bishop takes an active diagonal.} Bg4 {Out comes the c8-bishop before the e-pawn shuts it in, and it attacks the queen on d1. [%cal Rg4d1]} 7.Qb3 {The queen steps away and attacks the pawn on b7. [%cal Rb3b7]} Qd7 {The queen guards b7. [%cal Bd7b7]} 8.Nd2 e6 {Now ...e6 is fine: the bishop is already out. The pawn backs up d5. [%cal Be6d5]} 9.Ngf3 {The knight eyes e5, a strong square in Black's half. [%cal Gf3e5]} Bxf3 {Black's centre pawns stand on light squares (d5, e6), which makes this bishop the less useful one in the long run. So Black happily trades it for a knight.} 10.Nxf3 Bd6 {Black challenges White's active bishop, offering a trade. The long-term plan is the 'minority attack': ...b5 and ...b4 against the pawn on c3, using two queenside pawns to break up White's three. [%cal Rd6f4,Gb7b4] [%csl Yc3]}",
         "family": "trade",
-        "keyIdea": "Calm and symmetric: get the bishop out to ...Bg4 before ...e6, then aim for ...b5 and ...b4.",
-        "contrast": "Unlike the Panov, White doesn't play `c4`, so the pawns stay symmetric and nobody has a weakness. Black's c8-bishop gets out freely, and the long-term plan is the 'minority attack' – ...b5 and ...b4 against White's pawn on c3."
+        "keyIdea": "Calm and balanced: get the bishop out to ...Bg4 before ...e6, then aim for ...b5 and ...b4.",
+        "contrast": "Unlike the Panov, White doesn't play `c4`, so the d-pawns stay face to face and nobody has a weak pawn. Black's c8-bishop gets out freely, and the long-term plan is the 'minority attack': ...b5 and ...b4 against the pawn on c3, two queenside pawns against White's three."
       },
       {
         "name": "Panov-Botvinnik Attack",
