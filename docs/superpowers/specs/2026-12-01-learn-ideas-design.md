@@ -253,7 +253,7 @@ Rough shape:
 | Normal development – then a decision about …e5 | …5.Nf3 O-O 6.Be2 e5 | Mar del Plata, Bayonet, Petrosian, Exchange |
 | Reinforce the centre, attack your king | …5.f3 | Sämisch |
 | The biggest possible centre | …5.f4 | Four Pawns |
-| Pin to stop …e5 | …5.Be2 O-O 6.Bg5 | Averbakh |
+| Make …e5 awkward (6.Bg5 is not yet a pin: the e7-pawn blocks the diagonal) | …5.Be2 O-O 6.Bg5 | Averbakh |
 | Quiet: White fianchettoes too | …4.Nf3 d6 5.g3 | Fianchetto |
 
 **London**: *"You always build the same setup. Black's choice decides your one adjustment."*
